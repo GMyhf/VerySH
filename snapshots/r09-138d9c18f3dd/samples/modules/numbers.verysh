@@ -1,0 +1,6 @@
+Prefix
+
+Def Int Factorial Int N EndDef
+    If <= N 1
+        Return 1
+        Return * N Factorial ( - N 1 )

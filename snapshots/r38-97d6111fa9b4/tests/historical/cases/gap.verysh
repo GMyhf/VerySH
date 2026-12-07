@@ -1,0 +1,12 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int I
+For Sf 0 Ef 4 Vf I
+(
+If == I 1
+(
+Gap
+)
+- Echo ( $ I )
+)
+Exit

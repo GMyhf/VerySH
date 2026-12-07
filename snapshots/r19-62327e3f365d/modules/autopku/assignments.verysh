@@ -1,0 +1,9 @@
+Prefix
+Document Library & "通过 pku3b 查询、下载和提交作业。仅显式调用对应函数时执行。"
+Def String List ( Bool AllTerms ) ( Return Native Python ( & "autopku_assignments" AllTerms ) )
+Document List & "列出按截止日期排序的作业，True 查询全部学期。"
+Def String Download ( String Id String Directory ) ( Return Native Python ( & "autopku_download" @ Id @ Directory ) )
+Document Download & "下载指定作业要求和附件到 Directory，返回命令输出。"
+Def String Submit ( String Id String File ) ( Return Native Python ( & "autopku_submit" @ Id @ File ) )
+Document Submit & "将指定本地文件提交到教学网；这是实际提交操作，仅在你确定提交时调用。"
+Export ( List Download Submit )

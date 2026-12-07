@@ -1,0 +1,11 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int X
+Assign X 7
+(
+Var Int X
+Assign X 9
+- Echo ( $ X )
+)
+- Echo ( $ X )
+Exit

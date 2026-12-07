@@ -1,0 +1,40 @@
+Prefix 2
+
+Def Int DrawTank ( Int X Int Y Int Dir Int Hp Int Color ) (
+    Do Call GLBox ( X 9 Y 34 18 34 Color )
+    Do Call GLBox ( X 19 Y 20 9 20 Color )
+    If == Dir 0 (
+        Do Call GLBox ( X 20 - Y 22 7 7 36 Color )
+    ) ()
+    If == Dir 1 (
+        Do Call GLBox ( + X 22 20 Y 36 7 7 Color )
+    ) ()
+    If == Dir 2 (
+        Do Call GLBox ( X 20 + Y 22 7 7 36 Color )
+    ) ()
+    If == Dir 3 (
+        Do Call GLBox ( - X 22 20 Y 36 7 7 Color )
+    ) ()
+    Do Call GLBox ( X 42 Y * Hp 11 4 5 65450 )
+    Return 0
+)
+Def Int DrawWorld ( String State Int Self ) (
+    Do Call GLBeginFrame ( 1120304 )
+    Do Call GLCamera ( 400 680 860 400 0 300 )
+    Do Call GLBox ( 400 -8 300 800 12 600 2639440 )
+    Do Call GLBox ( 400 16 0 820 32 16 6319221 )
+    Do Call GLBox ( 400 16 600 820 32 16 6319221 )
+    Do Call GLBox ( 0 16 300 16 32 600 6319221 )
+    Do Call GLBox ( 800 16 300 16 32 600 6319221 )
+    Do Call GLBox ( 400 25 160 60 50 140 8754338 )
+    Do Call GLBox ( 400 25 440 60 50 140 8754338 )
+    Do Call DrawTank ( Call IntField ( @ State 2 ) Call IntField ( @ State 3 ) Call IntField ( @ State 4 ) Call IntField ( @ State 5 ) 43775 )
+    Do Call DrawTank ( Call IntField ( @ State 7 ) Call IntField ( @ State 8 ) Call IntField ( @ State 9 ) Call IntField ( @ State 10 ) 16739179 )
+    Var Int J 0
+    While < J Call IntField ( @ State 12 ) (
+        Do Call GLBox ( Call IntField ( @ State + 13 * J 2 ) 16 Call IntField ( @ State + 14 * J 2 ) 9 9 9 16772690 )
+        Assign J + J 1
+    )
+    Do Call GLTitle ( + & "VerySh Tanks | You: " + $ + Self 1 + & " | Blue " + Call Field ( @ State 6 ) + & " : " + Call Field ( @ State 11 ) & " Orange | WASD/arrows + SPACE | ESC quits" )
+    Return 0
+)

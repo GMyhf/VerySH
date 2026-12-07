@@ -1,0 +1,27 @@
+[
+  {
+    "case": "graphics_final",
+    "code": 0,
+    "stdout": "GRAPHICS_OK",
+    "stderr": ""
+  },
+  {
+    "case": "graphics_cleanup",
+    "code": 0,
+    "stdout": "CLEANUP_OK",
+    "stderr": ""
+  },
+  {
+    "case": "graphics_reopen",
+    "code": 0,
+    "stdout": "REOPEN_OK",
+    "stderr": ""
+  },
+  {
+    "case": "unmodified_easyx_sample",
+    "code": 0,
+    "elapsed_seconds": 32.166,
+    "stdout": "请按任意键继续. . . \r\n",
+    "stderr": ""
+  }
+]

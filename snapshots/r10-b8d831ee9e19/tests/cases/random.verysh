@@ -1,0 +1,6 @@
+- Load ( & "output" )
+- Load ( & "math" )
+- Echo ( $ Random )
+- Echo ( & "|" )
+- Echo ( $ Random )
+Exit

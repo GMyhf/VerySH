@@ -1,0 +1,7 @@
+- Load ( & "output" )
+- Load ( & "math" )
+If True
+- Echo ( & "Y" )
+Else
+- Echo ( & "N" )
+Exit

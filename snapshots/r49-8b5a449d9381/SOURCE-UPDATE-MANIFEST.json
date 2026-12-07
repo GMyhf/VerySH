@@ -1,0 +1,105 @@
+{
+  "changed": [
+    {
+      "path": "editor/package-lock.json",
+      "before_sha256": "fb0b3ee27a6ceba82e1b280a9816f6ed93a754d8411993858fa958e39a6cda26",
+      "sha256": "bc3f8920be1715323d4106ab71f2fc191cdb947df5b19ba37c90b3d537906de9"
+    },
+    {
+      "path": "editor/package.json",
+      "before_sha256": "fedf551af0f44b00614d251da01e4023c7499052448f8137e4ab33aec590087f",
+      "sha256": "7b694a333c7844b02398b9a0287d723b2f45e8bfafcf5ab08957037919ffc165"
+    },
+    {
+      "path": "editor/public/verysh_syntax.wasm",
+      "before_sha256": "88f8869a3487b8c69157e4162d224c693ca7972729de845ce2147c06b1199fee",
+      "sha256": "0fbf3ba802c4d53eacdc8d72c65b34eed9bbd37ae300464e513713558aa46f0c"
+    },
+    {
+      "path": "editor/server/Cargo.lock",
+      "before_sha256": "b344540ca7fb7e622269ffce04ea9976a98b4b6b77e11be53a96051047dbd64b",
+      "sha256": "8209646d447cba4b14d458bf0007b860f82b64a8d4116baa17924abfb31f642a"
+    },
+    {
+      "path": "editor/server/Cargo.toml",
+      "before_sha256": "adb4cc6f6e10dfd46d53ad1b7f2ca9c8926ec11a2f53c99081dbfdf954a7118c",
+      "sha256": "325289370e3cc3bbaee70bbdbf4b9eda60a3123b90a94b08e8b40c921d2179b5"
+    },
+    {
+      "path": "editor/src/backend.ts",
+      "before_sha256": "0d1bf73f8513ebfde1068628c24ed4aa18b3de1c506177e5ea275da0ce3afaba",
+      "sha256": "c758210793e2ff5c5c11ba1f8134fcec3b8daceb3de486667cc92250e69dfbc9"
+    },
+    {
+      "path": "editor/src/blocks.ts",
+      "before_sha256": "69cb082d3c38bb97bd67d2c07051991cc0201de25de311ecb855719e46a791df",
+      "sha256": "55d4a656135e7d0167b16fa6e29b66a77789534cc313dfc830dda251bc2fb38b"
+    },
+    {
+      "path": "editor/src/language.ts",
+      "before_sha256": "a77711e676fe62f445ca9542e76b3368ad4b4e1c91e4b118501011b5acda5ced",
+      "sha256": "4499710c72ab0e80c23d1368ba177e2cecdd8872f106a52221cfa39fb614689a"
+    },
+    {
+      "path": "editor/src/main.ts",
+      "before_sha256": "da7eb942e12ac3315a38259160ce41e37146cd7f53df38ab5483be42dbaf9152",
+      "sha256": "630b2293c2379bf5804321054d124802be0a6d4aa6f509578c689cc2b53de6a5"
+    },
+    {
+      "path": "editor/src/model.ts",
+      "before_sha256": "41a2a2d39a8f5daf38d88498132061aa250c39f95ca1b182fa09191826c4893c",
+      "sha256": "2d2bc636749c5436b9c87c3fc2e3b695104ec5e93482555a2713ccfa5fe16540"
+    },
+    {
+      "path": "editor/src/syntax_tree.ts",
+      "before_sha256": "ab4e54d7eb7ded487d5e758e69b9aaee4027773b99b2c0016ca4731e3bd67662",
+      "sha256": "85e8fdd544ed200166953ec1c14d4bb8655ad9c11f7e01486d561492feb640af"
+    },
+    {
+      "path": "editor/src/ui.ts",
+      "before_sha256": "8c9c18b0b018dcafc1903e0c6ea794987f55dc9295518f705b7f83a457be6c5d",
+      "sha256": "f2ec748cd7fd048aa0ca74988fe06436dc19ee54425bed555c570e0c9e499a61"
+    },
+    {
+      "path": "editor/src-tauri/Cargo.lock",
+      "before_sha256": "0262b31ad22f04183b9e423178103484130cf3403f3fdf284c2032cc6a04a48f",
+      "sha256": "1714c4397fdaf2d2d82640d56e858e4b950a22bd69d7081e41941472cacb021d"
+    },
+    {
+      "path": "editor/src-tauri/Cargo.toml",
+      "before_sha256": "2d4b367d6e6bc0cc8123dc6f182498a78f82b3bb0a1f521e8cdd75b7fc5218f0",
+      "sha256": "c711e0d19c20e70911c49908e9781caa9746b462dd644098d0eded835a603504"
+    },
+    {
+      "path": "editor/src-tauri/tauri.conf.json",
+      "before_sha256": "321a6358e38f0cf8acb17ebee3612207a25634ef4e40826e2b1554892ffa42af",
+      "sha256": "14ba02b4bfd926add6ddd9f0b5500983dec800e274b319437c34e66583ed2698"
+    },
+    {
+      "path": "editor/src-tauri/src/engine.rs",
+      "before_sha256": "279635ff69a4fda5817e577a38319e38ea7190af9099de3db8facabc492df5f4",
+      "sha256": "15c8591a8e1a1f39d44f925e735fe4983b9cb6bac37916dd30a364eafac18d1d"
+    },
+    {
+      "path": "src/prefix.cpp",
+      "before_sha256": "f827b6c6b760d19aa198ff0b7088432f8e4e681b45c99809bca402dbe15f2c56",
+      "sha256": "41556c5dba6bee3b4b667440bfa0b74240f2a7f41392e4e0b311c1f4fdef53bf"
+    },
+    {
+      "path": "syntax/src/lib.rs",
+      "before_sha256": "bb3eb0febd0bc46ea3e74cef8b3f02d03958d51503a4530091241985c55ada10",
+      "sha256": "9340c983088a7c1e2deee29a0ecd668b0ee5ce3195ccfed901e93cb3b891fd56"
+    }
+  ],
+  "added": [
+    "STUDIO-RELEASE-UBUNTU.md",
+    "docs/VerySH-OJ-reference.md",
+    "SYNTAX-CONTEXT-FIX.md",
+    "tests/syntax_context_check.py",
+    "tests/cases/tree_sum_target.verysh"
+  ],
+  "wasm": {
+    "path": "editor/public/verysh_syntax.wasm",
+    "sha256": "0fbf3ba802c4d53eacdc8d72c65b34eed9bbd37ae300464e513713558aa46f0c"
+  }
+}

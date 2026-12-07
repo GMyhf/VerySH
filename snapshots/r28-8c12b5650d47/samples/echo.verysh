@@ -1,0 +1,6 @@
+Prefix
+Compile True
+
+Do Call Load ( & "io" )
+Do Call Echo ( & "ECHO_OK" )
+Exit

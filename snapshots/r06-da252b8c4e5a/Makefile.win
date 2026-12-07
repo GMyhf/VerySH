@@ -1,0 +1,26 @@
+# Project: VeryShG
+# Compatible with Dev-C++ 5.x project builds.
+CPP = g++.exe
+WINDRES = windres.exe
+OBJ = main.o native.o package.o docs.o objects.o compiler.o prefix.o .cache/runtime_resource.o
+BIN = vwtcc.exe
+CXXFLAGS = -m32 -std=c++11 -O2 -ffunction-sections -fdata-sections -finput-charset=GBK -fexec-charset=GBK
+LIBS = -m32 -static-libgcc -static-libstdc++ -s -Wl,--gc-sections -luser32 -lgdi32 -lshell32 -ladvapi32
+.PHONY: all clean
+all: $(BIN)
+clean:
+	rm.exe -f $(OBJ) $(BIN) .cache/runtime.exe .cache/main.runtime.o .cache/native.runtime.o .cache/package.runtime.o .cache/docs.runtime.o .cache/objects.runtime.o
+$(BIN): $(OBJ)
+	$(CPP) $(OBJ) -o $(BIN) $(LIBS)
+%.o: %.cpp verysh.h plugin.h lex.h native.h package.h docs.h objects.h language_docs.h
+	$(CPP) -c $< -o $@ $(CXXFLAGS)
+.cache:
+	mkdir .cache
+.cache/%.runtime.o: %.cpp verysh.h plugin.h lex.h native.h package.h docs.h objects.h language_docs.h | .cache
+	$(CPP) -c $< -o $@ $(CXXFLAGS) -DVERYSH_RUNTIME_ONLY
+.cache/runtime.exe: .cache/main.runtime.o .cache/native.runtime.o .cache/package.runtime.o .cache/docs.runtime.o .cache/objects.runtime.o
+	$(CPP) $^ -o $@ $(LIBS)
+.cache/module.dll: .cache/main.runtime.o .cache/native.runtime.o .cache/package.runtime.o .cache/docs.runtime.o .cache/objects.runtime.o .cache/module.runtime.o
+	$(CPP) -shared $^ -o $@ $(LIBS)
+.cache/runtime_resource.o: runtime.rc .cache/runtime.exe .cache/module.dll
+	$(WINDRES) --target=pe-i386 runtime.rc -O coff -o $@

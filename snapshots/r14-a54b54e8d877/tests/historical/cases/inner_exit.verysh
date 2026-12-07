@@ -1,0 +1,8 @@
+- Load ( & "output" )
+- Load ( & "math" )
+(
+Exit
+- Echo ( & "INNER" )
+)
+- Echo ( & "AFTER" )
+Exit

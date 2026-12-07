@@ -1,0 +1,19 @@
+Prefix
+
+Do Call Load ( & "io" )
+Import Actors & "modules/actors.verysh"
+Var From Actors Tank Player New From Actors Tank ( 100 300 )
+Var From Actors Actor Entity Player
+Do Call EchoLine ( Call Member Name Entity () )
+Do Call Member Move Player ( 4 -2 )
+Var From Actors Vec2 Position Call Member GetPosition Entity ()
+Do Call EchoLine ( + & "position=" + $ Member X Position + & "," $ Member Y Position )
+# Struct values copy; the snapshot cannot mutate the tank's position.
+Assign Member X Position 999
+Do Call EchoLine ( + & "tank.x=" $ Member X Call Member GetPosition Player () )
+# Class references share the same object, including when typed as the base.
+Var From Actors Tank Alias Player
+Do Call EchoLine ( + & "health=" $ Call Member Hit Alias ( 1 ) )
+Do Call Require ( == Player Alias & "Class identity was lost" )
+Do Call Require ( IsA From Actors Tank Entity & "Dynamic type was lost" )
+Do Call Help ( & "From Actors Tank" )

@@ -1,0 +1,3 @@
+- Load ( & "io" )
+- Echo ( & "ECHO_OK" )
+Exit

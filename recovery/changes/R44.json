@@ -1,0 +1,52 @@
+{
+  "snapshot": "R44",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "docs/NATIVE_TIER.md",
+    "docs/benchmarks/native-2026-10-25.json",
+    "docs/licenses/PCRE2-10.49.md",
+    "samples/native_tier.verysh",
+    "tests/native_cpp_check.py",
+    "tests/native_thread_guard_check.py",
+    "tests/performance_check.py",
+    "tests/regex_check.py"
+  ],
+  "removed": [],
+  "modified": [
+    "THIRD_PARTY.md",
+    "cmake/Posix.cmake",
+    "cmake/Regex.cmake",
+    "docs/OPTIMIZATION_PLAN.md",
+    "docs/PERFORMANCE.md",
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/reference/runtime.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/generated/catalog.json",
+    "include/io_abi.h",
+    "include/native_kernel_runtime.h",
+    "include/regex_engine.h",
+    "src/native.cpp",
+    "src/native_cpp_build.h",
+    "src/native_cpp_tier.h",
+    "src/objects.cpp",
+    "src/runtime_extensions.h",
+    "syntax/runtime.documentation.verysh",
+    "tests/benchgame/support.cpp",
+    "tests/benchmarks_game.py",
+    "tools/fetch_pcre2.py",
+    "tools/native_codegen.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 8,
+    "removed": 0,
+    "modified": 28,
+    "identical": 447
+  }
+}

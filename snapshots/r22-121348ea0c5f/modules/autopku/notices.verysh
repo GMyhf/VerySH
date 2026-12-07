@@ -1,0 +1,7 @@
+Prefix
+Document Library & "通过 pku3b 查询课程公告。"
+Def String List ( Bool AllTerms ) ( Return Native Python ( & "autopku_announcements" AllTerms ) )
+Document List & "列出公告；True 查询全部学期。返回真实文本，不虚构结构化字段。"
+Def String Show ( String Id ) ( Return Native Python ( & "autopku_announcement" @ Id ) )
+Document Show & "按公告 ID 获取正文。"
+Export ( List Show )

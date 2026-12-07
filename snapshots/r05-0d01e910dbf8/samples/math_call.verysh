@@ -1,0 +1,9 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Double X
+Assign X sqrt ( 9 )
+If == X 3
+(
+- Echo ( & "MATH_OK" )
+)
+Exit

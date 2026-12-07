@@ -1,0 +1,47 @@
+{
+  "baseline_commit": "563b20e39d13b71035ed4b4a40cf51f9c7df1ad7",
+  "recovered_at": "2026-12-08T00:51:10.174904+08:00",
+  "snapshot_count": 49,
+  "original_unreachable_trees": 469,
+  "original_unreachable_blobs": 1080,
+  "mapped_original_blobs": 1047,
+  "unmapped_original_blobs": 33,
+  "observed_object_mtime_range": [
+    "2026-10-22T00:01:26.172586+08:00",
+    "2026-10-26T03:12:59.724972+08:00"
+  ],
+  "snapshot_object_mtimes_unavailable": 1,
+  "unique_declared_studio_versions": [
+    "0.2.0",
+    "0.3.0",
+    "0.4.0",
+    "0.4.1",
+    "0.7.0",
+    "0.7.1",
+    "0.7.2",
+    "0.7.3",
+    "0.7.4",
+    "0.7.5",
+    "0.7.6",
+    "0.7.7",
+    "0.7.8",
+    "0.7.9",
+    "0.7.10",
+    "0.7.11",
+    "0.7.12",
+    "0.7.13",
+    "0.7.14",
+    "0.7.15",
+    "0.7.16",
+    "0.7.17",
+    "0.7.18",
+    "0.7.19",
+    "0.7.20",
+    "0.7.21"
+  ],
+  "partial_version_only_in_unmapped_blobs": [
+    "0.6.0"
+  ],
+  "original_commit_history": "No original commit objects; no original authors, dates, messages or parent links recovered. Snapshot ordering uses observed local object mtimes only.",
+  "validation_scope": "Hash and graph integrity; no historical version was rebuilt or executed."
+}

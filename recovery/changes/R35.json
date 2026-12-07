@@ -1,0 +1,40 @@
+{
+  "snapshot": "R35",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "editor/src/format_checks.ts",
+    "lib/io/format.h",
+    "samples/io_format.verysh",
+    "tests/io_format_blocks_check.ts",
+    "tests/io_format_cases.json",
+    "tests/io_format_check.py",
+    "tests/io_format_editor_check.ts"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "docs/reference/native/io.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/scripts/catalog.mjs",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/generated/catalog.json",
+    "editor/src/language.ts",
+    "lib/io/documentation.verysh",
+    "lib/io/main.cpp"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 7,
+    "removed": 0,
+    "modified": 17,
+    "identical": 395
+  }
+}

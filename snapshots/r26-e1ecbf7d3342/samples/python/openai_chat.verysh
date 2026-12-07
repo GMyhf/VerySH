@@ -1,0 +1,21 @@
+Prefix
+Do Call Load ( & "io" )
+Import AI & "openai"
+Import Text & "python/text"
+Var PythonObject Client Call From AI CreateClient ( Map () )
+Var List History List ()
+Do Call EchoLine ( & "输入消息开始对话，输入 /exit 退出。" )
+Try (
+    While True (
+        Do Call Echo ( & "你：" )
+        Var String Question Call ReadLine ()
+        If Call From Text Equals ( @ Question & "/exit" ) ( Break ) ( Nop )
+        Do ListPush History Map ( Pair & "role" & "user" Pair & "content" @ Question )
+        Var String Answer Call From AI Respond ( Client History Map () )
+        Do Call EchoLine ( @ Answer )
+        Do ListPush History Map ( Pair & "role" & "assistant" Pair & "content" @ Answer )
+    )
+) Catch Error E (
+    Do Call EchoLine ( Member Message E )
+)
+Do Call From AI Close ( Client )

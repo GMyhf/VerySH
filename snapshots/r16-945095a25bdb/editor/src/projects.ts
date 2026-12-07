@@ -1,0 +1,6 @@
+export const projectTemplates=[
+ {name:'控制台程序',description:'输入、输出与函数',files:{'main.verysh':'Prefix\nDo Call Load ( & "io" )\nDef Int Add ( Int A Int B ) ( Return + A B )\nDo Call EchoLine ( & "Hello, VerySh!" )\nDo Call EchoLine ( $ Call Add ( 2 3 ) )\n'}},
+ {name:'多文件模块',description:'显式导入与公开函数',files:{'main.verysh':'Prefix\nDo Call Load ( & "io" )\nImport Calc & "calc.verysh"\nDo Call EchoLine ( $ Call From Calc Add ( 2 3 ) )\n','calc.verysh':'Prefix\nDocument Library & "计算模块"\nDef Int Add ( Int A Int B ) ( Return + A B )\nDocument Add & "返回两个整数之和。"\nExport ( Add )\n'}},
+ {name:'类与闭包',description:'对象、捕获与函数值',files:{'main.verysh':'Prefix\nDo Call Load ( & "io" )\nClass Counter (\n Public Field Int N\n Public Init ( Int Start ) ( Assign Member N Self Start )\n Public Def Int Next () ( Assign Member N Self + Member N Self 1 Return Member N Self )\n)\nVar Counter C New Counter ( 10 )\nVar Func Next Lambda Int () ( C ) ( Return Call Member Next C () )\nDo Call EchoLine ( $ Call Value Next () )\n'}},
+ {name:'动态导出 DLL',description:'在 VerySh 代码内 Compile 和加载',files:{'main.verysh':'Prefix\nDo Call Load ( & "io" )\nVar Code Unit Code (\n Def Int Add ( Int A Int B ) ( Return + A B )\n Export ( Add )\n)\nVar Artifact Built Compile DLL Unit ( Output & "calc.dll" Target X64 )\nVar Module Calc LoadArtifact Built\nDo Call EchoLine ( $ Call From Calc Add ( 2 3 ) )\n'}}
+];

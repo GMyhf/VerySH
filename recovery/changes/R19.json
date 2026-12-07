@@ -1,0 +1,23 @@
+{
+  "snapshot": "R19",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "tests/release_retention_check.ps1",
+    "tools/clean_releases.ps1"
+  ],
+  "removed": [],
+  "modified": [
+    "build.ps1",
+    "docs/RELEASE.md",
+    "tools/build_portable.py",
+    "tools/package_studio.py",
+    "tools/release_studio.ps1"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 2,
+    "removed": 0,
+    "modified": 5,
+    "identical": 336
+  }
+}

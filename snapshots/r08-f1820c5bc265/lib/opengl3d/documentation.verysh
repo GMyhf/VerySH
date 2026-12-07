@@ -1,0 +1,15 @@
+Prefix
+# Documentation source embedded into this library at build time.
+Document Library & "Fixed-function OpenGL 3D boxes, perspective camera, keyboard input and BMP capture. All calls belong to the creating main thread."
+Document Eeg & "Internal cleanup."
+Document GLBeginFrame & "GLBeginFrame(0xRRGGBB-as-decimal) clears color/depth and sets perspective projection."
+Document GLBox & "GLBox(x,y,z,width,height,depth,rgb) draws a shaded, depth-tested box centered at the position."
+Document GLCamera & "GLCamera(x,y,z,targetX,targetY,targetZ) sets a camera with +Y up; call after GLBeginFrame."
+Document GLClose & "GLClose() releases the window and context; repeated calls are safe."
+Document GLKey & "GLKey(virtualKey) tests a held key only while this window is foreground."
+Document GLOpen & "GLOpen(width,height,title) creates one depth-buffered OpenGL window on the calling thread."
+Document GLPixel & "GLPixel(x,y) returns an RGB pixel using top-left screen coordinates; read before GLPresent."
+Document GLPoll & "GLPoll() processes window events and returns False after the user closes the window."
+Document GLPresent & "GLPresent() swaps the completed frame."
+Document GLSave & "GLSave(path) saves the frame before GLPresent to a 24-bit BMP."
+Document GLTitle & "GLTitle(text) updates the window title, useful for scores and status."

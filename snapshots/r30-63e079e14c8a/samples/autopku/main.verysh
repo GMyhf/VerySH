@@ -1,0 +1,19 @@
+Prefix
+Do Call Load ( & "io" )
+Import PKU & "autopku"
+Do Call EchoLine ( $ Call From PKU Info () )
+Do Call EchoLine ( $ Call From PKU Available () )
+If Call From PKU Available () ( Do Call EchoLine ( Call From PKU Version () ) ) ()
+ForEach ( Path ) Call From From PKU Workflows List () (
+    Do Call EchoLine ( $ Path )
+)
+# 通常无需 Configure。只想调整等待时间时，可取消下一行注释（不会登录或联网）：
+# Do Call From PKU Configure ( Map ( Pair & "timeout" 90 ) )
+# config 是 pku3b init 生成的 TOML 登录文件的路径，不是必须另写的文件。
+# 要选择自定义路径，先在系统终端执行：pku3b --config "D:/PKU/cfg.toml" init
+# 再使用同一路径（改成自己的实际位置）：
+# Do Call From PKU Configure ( Map ( Pair & "config" & "D:/PKU/cfg.toml" ) )
+# 下面是主动联网读取的示例，按需取消注释：
+# Do Call EchoLine ( Call From From PKU Notices List ( False ) )
+# Do Call EchoLine ( Call From From PKU Assignments List ( False ) )
+# Do Call EchoLine ( $ Call From From PKU Courses Timetable () )

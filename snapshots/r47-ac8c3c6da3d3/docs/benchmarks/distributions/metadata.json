@@ -1,0 +1,199 @@
+{
+  "source": "docs\\benchmarks\\native-2026-10-25.json",
+  "sha256": "dd96d6d66444c91c23b5d07e10bd1dc24c759a74b86806a6db7e8ebe64948617",
+  "languages": {
+    "verysh": [
+      "VerySH 原生",
+      "#087f8c"
+    ],
+    "vm": [
+      "VerySH 普通运行时",
+      "#ba6831"
+    ],
+    "javascript": [
+      "Node.js",
+      "#4267b2"
+    ],
+    "python": [
+      "Python",
+      "#9565ac"
+    ],
+    "cpp": [
+      "C++ / MSVC",
+      "#63746b"
+    ]
+  },
+  "profiles": {
+    "verify": "校验档",
+    "assess": "中档",
+    "throughput": "较大档",
+    "cold": "首次构建"
+  },
+  "metrics": {
+    "body_ms": [
+      "程序体耗时",
+      "ms",
+      1
+    ],
+    "wall_ms": [
+      "整进程耗时",
+      "ms",
+      1
+    ],
+    "cpu_ms": [
+      "进程族 CPU 时间",
+      "ms",
+      1
+    ],
+    "peak_job_committed_bytes": [
+      "峰值提交内存",
+      "MiB",
+      1048576
+    ],
+    "processes": [
+      "进程族进程数",
+      "个",
+      1
+    ],
+    "heap_objects": [
+      "普通堆对象分配",
+      "次",
+      1
+    ],
+    "pooled_objects": [
+      "局部池对象分配",
+      "次",
+      1
+    ],
+    "struct_copies": [
+      "结构体复制",
+      "次",
+      1
+    ],
+    "elided_copies": [
+      "结构体转移 / 省去复制",
+      "次",
+      1
+    ],
+    "pool_upstream_blocks": [
+      "局部池申请系统内存块",
+      "块",
+      1
+    ],
+    "pool_upstream_bytes": [
+      "局部池申请系统字节",
+      "MiB",
+      1048576
+    ],
+    "collections": [
+      "普通运行时 GC",
+      "次",
+      1
+    ],
+    "gc_scanned": [
+      "普通运行时扫描对象",
+      "个",
+      1
+    ],
+    "gc_edges": [
+      "普通运行时扫描引用边",
+      "条",
+      1
+    ],
+    "gc_reclaimed": [
+      "普通运行时回收对象",
+      "个",
+      1
+    ],
+    "gc_ms": [
+      "普通运行时 GC 时间",
+      "ms",
+      1
+    ],
+    "native_objects": [
+      "原生区域逻辑对象分配",
+      "个",
+      1
+    ],
+    "native_aux": [
+      "原生区域辅助对象分配",
+      "个",
+      1
+    ],
+    "native_collections": [
+      "原生区域 GC",
+      "次",
+      1
+    ],
+    "native_scanned": [
+      "原生区域扫描对象",
+      "个",
+      1
+    ],
+    "native_reclaimed": [
+      "原生区域回收对象",
+      "个",
+      1
+    ],
+    "native_gc_ms": [
+      "原生区域 GC 时间",
+      "ms",
+      1
+    ],
+    "build_ms": [
+      "原生代码生成 / 编译时间",
+      "ms",
+      1
+    ]
+  },
+  "tasks": [
+    "fannkuchredux",
+    "nbody",
+    "spectralnorm",
+    "mandelbrot",
+    "fasta",
+    "knucleotide",
+    "revcomp",
+    "binarytrees",
+    "pidigits",
+    "regexredux"
+  ],
+  "counts": {
+    "warm": 420,
+    "cold": 10
+  },
+  "system": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus": 16,
+    "compiler": {
+      "CMAKE_CXX_COMPILER": "D:/VS/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+      "CMAKE_CXX_COMPILER_ID": "MSVC",
+      "CMAKE_CXX_COMPILER_VERSION": "19.44.35228.0"
+    },
+    "measurement": "Separate processes, high-resolution body timer, Windows Job CPU and peak committed memory; no fixed CPU frequency or cleared caches."
+  },
+  "renderers": {
+    "matplotlib": "3.10.6",
+    "plotly": "6.3.0"
+  },
+  "versions": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "node": "v24.22.1",
+    "verysh_sha256": "2845d0613a0e18e7c66fcd948bce547e483297ae57e3ff54b702a8f5d73c7ee8"
+  },
+  "reused_samples": {
+    "languages": [
+      "vm",
+      "python",
+      "cpp"
+    ],
+    "reason": "Typed SDK, code generator and native dispatch thread guard changed; VM samples ran with native dispatch disabled before that guard. Reference binaries, inputs, source and support DLL are unchanged. VerySh and Node.js were remeasured together for all three profiles."
+  },
+  "notes": [
+    "只有四种语言；VM 是 VerySH 对照执行模式。",
+    "每配置仅三轮，展示经验样本，不做密度估计或显著性推断。",
+    "没有采集其他语言 GC，缺失值不是零。",
+    "提交内存不是 RSS；CPU 计量的零值可能来自粒度限制。",
+    "首构建仅 VerySH、每任务一轮，与缓存后样本分开。"
+  ]
+}

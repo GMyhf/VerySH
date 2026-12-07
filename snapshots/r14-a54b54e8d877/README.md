@@ -1,0 +1,110 @@
+# VerySh：前缀语言与双模式编辑器
+
+VerySh 是面向 Windows 的前缀脚本语言。源码与运行时字符串使用 UTF-8；括号统一表示不定长度列表，模块使用显式 `From` 选择，成员使用 `Member` 前缀。
+
+本轮加入 Windows x64 原生后端，x86 为独立构建目标。脚本先经过共享 Rust 语法组件和 C++ 语义降低，再通过 IR 生成机器码。函数、闭包、异常、容器和动态导出共用运行时。Tauri 2 + Rust + WebView2 编辑器与静态网页版共用 CodeMirror 6、Blockly 和同一份 WASM 语法组件。
+
+```text
+Prefix
+Do Call Load ( & "io" )
+Var Int Offset 10
+Var Func AddOffset Lambda Int ( Int X ) ( Offset ) (
+    Return + X Offset
+)
+Do Call EchoLine ( $ Call Value AddOffset ( 5 ) )
+```
+
+## 构建与启动
+
+需要 MSVC Build Tools 2022、CMake 3.22+、Rust MSVC 稳定工具链、Node.js 及构建用 Python。Rust 安装 `i686-pc-windows-msvc`、`wasm32-unknown-unknown` 目标。原 `.dev` 配置是历史 IDE 文件；现代构建统一走 CMake。
+
+```powershell
+# 两种架构的运行时
+.\build.ps1 -NoEditor
+# 完整编辑器、安装包、便携包、静态网站，附独立 Python 工作进程
+.\build.ps1 -Release -WithPython
+# 仅本阶段的定向检查
+.\build.ps1 -Check
+
+.\dist\runtime\vwtcc.exe --repl
+.\dist\runtime\vwtcc.exe samples\cpp_bindings.verysh
+.\dist\portable\verysh-studio.exe
+# 同源本地网页版，供浏览器编辑和执行
+.\dist\portable\verysh-studio.exe --serve --web .\dist\website --port 32123
+```
+
+`-Arch x64` / `-Arch x86` 选择目标；`-RustBin`、`-CMake`、`-Python` 可指定工具位置。构建会验证 EasyX 26.9.25 与 freeglut 3.6.0 的固定版本。生成文件保存在 `.cache` 和 `dist`。
+
+## 语言
+
+- 基础值：Bool、Char（字节）、Int、Long（64 位）、Double、String；`Any` 保存动态类型。
+- 函数：`Def Int Add ( Int A Int B ) ( Return + A B )`。
+- 函数值：`Function Add`、`Call Value F ( 2 3 )`；具名函数值使用稳定名称，REPL 重定义后调用新定义。
+- 闭包：`Lambda 返回类型 ( 参数 ) ( 显式捕获名 ) ( 正文 )`。基础值和结构体复制，类、容器及函数环境保留引用。离开原作用域后仍可调用；赋值更新独立捕获环境。
+- 模块：`Import Net & "net.verysh"`，`Export ( Connect )`，`Call From Net Connect ( ... )`。
+- 对象：`Struct`、`Class`、`Field`、`Init`、`New`、`Member`、`Call Member`、`Self`、`Base`、`Extends`、`Override` 及访问控制。
+- 容器：`List ( ... )`、`Map ( Pair 键 值 ... )`；`ForEach` 使用快照遍历。
+- 错误：`Try ( ... ) Catch Error E ( ... )`、`Throw`，错误附来源位置和调用栈。
+- 文档：每个库文件里的 `Document 主题 & "说明"`，主程序基础语法内嵌在运行时；通过 `Call Help ( & "From Net" )` 查看。
+
+括号不表示算术分组；列表用空白分隔。没有旧结束词语法、点号访问或 `Import … As …`。
+
+## 随时导出 EXE / DLL
+
+```text
+Var Code Unit Code (
+    Def Int AddOffset ( Int X ) ( Return + X Offset )
+    Export ( AddOffset )
+)
+Var Artifact Built Compile DLL Unit (
+    Output & "calc.dll"
+    Target X64
+    Capture ( Pair Offset Offset )
+)
+Var Module M LoadArtifact Built
+Do Call EchoLine ( $ Call From M AddOffset ( 5 ) )
+```
+
+`Code` 不执行正文；`ParseCode 源字符串 来源路径` 支持动态文本。`Compile EXE|DLL` 支持 Output、Target、Entry、Capture，默认 X64/Main。完整语句或表达式可包装成入口，无需设置 `Compile True` 或 `Library`。快照保留共享与循环引用；原生/Python 对象及带标记的窗口、网络、队列等资源句柄不能捕获。所需全局按源码初始化，显式捕获替代初始化值。
+
+命令行、REPL 和编辑器调用同一个编译服务：
+
+```powershell
+.\dist\runtime\vwtcc.exe --export EXE samples\closures.verysh --output hello.exe
+.\dist\runtime\vwtcc.exe --export DLL calc.verysh --target X86 --output calc.dll
+```
+
+DLL 同时提供 VerySh 插件入口和版本化 C ABI 2，外部调用方不需要 C++ ABI。详情见 [动态编译与绑定](docs/NEXT_STAGE.md)。
+
+## 库与绑定
+
+原有 `io`、math、dailysystem、EasyX、threads、websocket2、opengl3d 均按 x86/x64 独立构建；输入和输出放在 io。
+
+- `modules/gl.verysh`：着色器、缓冲区、顶点数组、纹理、uniform 与基本绘制。
+- `modules/glut.verysh`：窗口、键鼠、计时和绘制回调，`Poll` 可返回。
+- `modules/python.verysh`：独立 64 位 CPython，位置/关键字参数、属性、方法、迭代器、异步、显式对象释放。
+- `modules/openai.verysh`：官方 OpenAI SDK **2.47.0**，Responses 文本、多轮历史、流式输出、取消和关闭。
+
+```powershell
+python tools/bind_cpp.py --header samples/cpp/counter.hpp --name sample_cpp --output generated/sample_cpp --manifest samples/cpp/bindings.json
+python tools/bind_python.py math --output generated/python_math.verysh --manifest samples/python/math.bindings.json
+```
+
+C++ 生成器读取真实 Clang AST，生成 C ABI 包装、前缀模块、库内文档与未支持项报告；支持简单公开类、POD Map、枚举、明确重载，以及清单标注的缓冲区、所有权和回调。复杂模板、继承布局和未标注指针不会生成假实现。
+
+Python 包通过接口绑定接入，复杂实例留在工作进程中。它不是把任意 C++/Python 实现源码翻译成 VerySh。默认使用 `VERYSH_PYTHON` 指定的 64 位解释器或附带解释器；发布包不会复制整个 Anaconda。
+
+AI 只从本地 `OPENAI_API_KEY` 读取密钥；模型使用 `OPENAI_MODEL` 或 Options Map。密钥不写入源码、网页或生成产物。没有配置密钥与模型时只运行本地模拟测试。
+
+## 示例与文档
+
+| 文件 | 内容 |
+|---|---|
+| [closures.verysh](samples/closures.verysh) | 离开作用域的闭包、函数容器、Long |
+| [dynamic_export.verysh](samples/dynamic_export.verysh) | 显式快照、EXE/DLL 与加载调用 |
+| [cpp_bindings.verysh](samples/cpp_bindings.verysh) | Clang 生成类、POD、缓冲区、回调 |
+| [python_bindings.verysh](samples/python_bindings.verysh) | Python 关键字参数、迭代与释放 |
+| [freeglut.verysh](samples/freeglut.verysh) | 现代 GLSL 三角形与回调退出 |
+| [openai_chat.verysh](samples/openai_chat.verysh) | AI 流式文本与多轮历史 |
+
+基础语法见 [PREFIX.md](docs/PREFIX.md)，对象见 [OBJECTS.md](docs/OBJECTS.md)，模块、错误与容器见 [EXTENSIONS.md](docs/EXTENSIONS.md)，本轮接口、构建和边界见 [NEXT_STAGE.md](docs/NEXT_STAGE.md)。实际检查记录见 [VALIDATION.md](docs/VALIDATION.md)。

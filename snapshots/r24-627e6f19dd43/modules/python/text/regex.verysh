@@ -1,0 +1,11 @@
+Prefix
+Document Library & "Python re 正则表达式子库。"
+Def List FindAll ( String Pattern String Text ) ( Return Native Python ( & "invoke_path" & "re" List ( & "findall" ) List ( @ Pattern @ Text ) Map () ) )
+Document FindAll & "返回全部匹配；多捕获组返回列表。"
+Def String Substitute ( String Pattern String Replacement String Text ) ( Return Native Python ( & "invoke_path" & "re" List ( & "sub" ) List ( @ Pattern @ Replacement @ Text ) Map () ) )
+Document Substitute & "正则替换。"
+Def Bool IsMatch ( String Pattern String Text ) ( Return Native Python ( & "regex_match" @ Pattern @ Text ) )
+Document IsMatch & "是否完全匹配。"
+Def Any Search ( String Pattern String Text ) ( Return Native Python ( & "regex_search" @ Pattern @ Text ) )
+Document Search & "返回 Map(text,start,end,groups)，不匹配返回 Null。"
+Export ( FindAll Substitute IsMatch Search )

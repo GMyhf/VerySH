@@ -1,0 +1,19 @@
+Prefix
+Document Library & "Python 文本总库，包含 Regex 正则子库。"
+Import Regex & "regex.verysh"
+Def String Lower ( String Text ) ( Return Native Python ( & "string_method" & "lower" @ Text List () ) )
+Document Lower & "转为小写。"
+Def String Upper ( String Text ) ( Return Native Python ( & "string_method" & "upper" @ Text List () ) )
+Document Upper & "转为大写。"
+Def String Strip ( String Text ) ( Return Native Python ( & "string_method" & "strip" @ Text List () ) )
+Document Strip & "去除首尾空白。"
+Def List Split ( String Text String Separator ) ( Return Native Python ( & "string_method" & "split" @ Text List ( @ Separator ) ) )
+Document Split & "按分隔符拆分。"
+Def String Join ( String Separator List Values ) ( Return Native Python ( & "string_method" & "join" @ Separator List ( Values ) ) )
+Document Join & "连接字符串列表。"
+Def String Replace ( String Text String Old String NewValue ) ( Return Native Python ( & "string_method" & "replace" @ Text List ( @ Old @ NewValue ) ) )
+Document Replace & "替换字符串内容。"
+Export ( Regex Equals Lower Upper Strip Split Join Replace )
+Document Regex & "正则子库：From From Py Text Regex。"
+Def Bool Equals ( String Left String Right ) ( Return Native Python ( & "invoke_path" & "operator" List ( & "eq" ) List ( @ Left @ Right ) Map () ) )
+Document Equals & "比较两个字符串是否完全相同。"

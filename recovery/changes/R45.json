@@ -1,0 +1,27 @@
+{
+  "snapshot": "R45",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "docs/NATIVE_PERFORMANCE.md",
+    "docs/benchmarks/native-2026-10-25.png",
+    "docs/benchmarks/native-2026-10-25.svg",
+    "docs/benchmarks/runtime-checks-2026-10-25.json"
+  ],
+  "removed": [],
+  "modified": [
+    "build.ps1",
+    "docs/BENCHMARKS_GAME.md",
+    "docs/NATIVE_TIER.md",
+    "docs/VALIDATION.md",
+    "docs/benchmarks/native-2026-10-25.json",
+    "tests/benchgame/plot.py",
+    "tests/performance_check.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "modified": 7,
+    "identical": 476
+  }
+}

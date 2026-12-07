@@ -1,0 +1,9 @@
+Prefix
+
+Do Call Load ( & "io" )
+Var Int X 0
+Assign X + 2 3
+If == X 5 (
+    Do Call Echo ( & "ARITHMETIC_OK" )
+) ()
+Exit

@@ -1,0 +1,56 @@
+{
+  "snapshot": "R03",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "THIRD_PARTY.md",
+    "docs.cpp",
+    "docs.h",
+    "docs/EASYX.md",
+    "docs/PLUGINS.md",
+    "docs/VALIDATION.md",
+    "lib/output/channels.h",
+    "lib/output/console.h",
+    "lib/teasyx/bindings.inc",
+    "lib/teasyx/bridge.h",
+    "lib/teasyx/standard_streams.h",
+    "samples/console.verysh",
+    "samples/easyx_full.verysh",
+    "samples/help.verysh",
+    "tests/io_easyx_check.py",
+    "tools/easyx_catalog.py",
+    "tools/fetch_easyx.py"
+  ],
+  "removed": [
+    "lib/teasyx/dll.h",
+    "lib/teasyx/graphics.h"
+  ],
+  "modified": [
+    ".gitignore",
+    "Makefile.win",
+    "PERFORMANCE.md",
+    "README.md",
+    "RECOVERY.md",
+    "VeryShG.dev",
+    "build.ps1",
+    "lib/math/main.cpp",
+    "lib/output/Makefile.win",
+    "lib/output/dll.h",
+    "lib/output/main.cpp",
+    "lib/output/output.dev",
+    "lib/teasyx/Makefile.win",
+    "lib/teasyx/main.cpp",
+    "lib/teasyx/teasyx.dev",
+    "main.cpp",
+    "native.cpp",
+    "package.cpp",
+    "plugin.h",
+    "tests/native_check.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 17,
+    "removed": 2,
+    "modified": 20,
+    "identical": 69
+  }
+}

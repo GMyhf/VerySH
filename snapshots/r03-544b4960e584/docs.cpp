@@ -1,0 +1,59 @@
+#include "verysh.h"
+#include "docs.h"
+#include <iostream>
+
+std::string registering_library;
+namespace {
+struct Document {std::string owner,text;};
+std::map<std::string,Document> documents;
+std::map<std::string,std::string> function_owners;
+std::map<std::string,std::string> constant_owners;
+const char* type_name(int t){switch(t){case N_BOOL:return "Bool";case N_CHAR:return "Char";case N_INT:return "Int";case N_DOUBLE:return "Double";case N_STRING:return "String";}return "Unknown";}
+std::string signature(const std::string& name,const funcstru& f){
+    std::string result=name+" ( ";
+    for(size_t i=0;i<f.parameters->size();++i){int t=f.parameters->at(i);if(i)result+=" , ";result+=type_name(std::abs(t));if(t<0)result+="&";}
+    return result+" ) -> "+type_name(f.result_type);
+}
+bool __cdecl help(void* a[],void* result){std::cout<<FormatHelp(*static_cast<std::string*>(a[0]));*static_cast<bool*>(result)=false;return false;}
+bool __cdecl get_doc(void* a[],void* result){*static_cast<std::string*>(result)=FormatHelp(*static_cast<std::string*>(a[0]));return false;}
+bool __cdecl register_doc(void* a[],void* result){
+    RegisterDocument(*static_cast<std::string*>(a[0]),*static_cast<std::string*>(a[1]));*static_cast<bool*>(result)=false;return false;
+}
+}
+std::string CanonicalLibrary(const std::string& name){
+    std::string alias=name;for(char& c:alias)c=(char)std::tolower((unsigned char)c);
+    return alias=="console"||alias=="output"?"output":name;
+}
+void ForgetFunctionDocument(const std::string& name,const std::string& owner){documents.erase(name);function_owners[name]=owner;}
+void RegisterDocument(std::string name,std::string documentation){
+    if(name.empty())throw std::runtime_error("Documentation name cannot be empty");
+    Document entry={registering_library,documentation};documents[name]=std::move(entry);
+}
+void RegisterLibraryConstant(std::string name,int value){if(name.empty())throw std::runtime_error("Constant name cannot be empty");constants[name]=value;constant_owners[name]=registering_library;}
+std::string FormatHelp(const std::string& name){
+    auto function=functions.find(name);auto doc=documents.find(name);
+    if(function!=functions.end()){
+        std::string result=signature(name,function->second)+"\n";
+        result+=doc==documents.end()?"No extended documentation registered.\n":doc->second.text+"\n";
+        return result;
+    }
+    if(doc!=documents.end())return name+"\n"+doc->second.text+"\n";
+    auto constant=constants.find(name);
+    if(constant!=constants.end())return name+" = "+std::to_string(constant->second)+"\n";
+    std::string module=CanonicalLibrary(name),result;
+    for(const auto& f:functions){
+        auto owner=function_owners.find(f.first);
+        if(name.empty()||(owner!=function_owners.end()&&owner->second==module))result+=signature(f.first,f.second)+"\n";
+    }
+    for(const auto& c:constant_owners)if(name.empty()||c.second==module)result+=c.first+" = "+std::to_string(constants.at(c.first))+"\n";
+    if(!result.empty())return result;
+    throw std::runtime_error("No registered help topic or library: "+name);
+}
+void RegisterHelpFunctions(){
+    Create_func("Help","bs",help);Create_func("Doc","ss",get_doc);Create_func("RegisterDoc","bss",register_doc);
+    RegisterDocument("Help","Help ( & \"function-or-library\" ) prints registered help. Use an empty string to list loaded functions.");
+    RegisterDocument("Doc","Doc ( & \"topic\" ) returns the formatted documentation as a String. Use $ Doc (...) to format it in string expressions.");
+    RegisterDocument("RegisterDoc","RegisterDoc ( & \"topic\" , & \"description, parameters, and example\" ) registers or replaces a session help topic.");
+    RegisterDocument("Load","Load ( & \"library\" [, Bool pack] ) loads a DLL; packing defaults to the initial Compile setting. console and output refer to the same combined I/O module.");
+}
+void ClearDocuments(){for(const auto& c:constant_owners)constants.erase(c.first);documents.clear();function_owners.clear();constant_owners.clear();registering_library.clear();}

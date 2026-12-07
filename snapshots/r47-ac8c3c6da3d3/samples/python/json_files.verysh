@@ -1,0 +1,12 @@
+Prefix
+Do Call Load ( & "io" )
+# 也可以单独导入一个子库。
+Import Json & "python/json"
+Import Files & "python/files"
+Var Map Data Map ( Pair & "language" & "VerySh" Pair & "unicode" & "中文😀" )
+Do Call From Json SaveFile ( & "python-demo.json" Data )
+Var Map Loaded Call From Json LoadFile ( & "python-demo.json" )
+Do Call EchoLine ( Call From Json DumpsOptions ( Loaded Map ( Pair & "indent" 2 ) ) )
+Do Call From Files WriteText ( & "python-demo.txt" & "UTF-8 文件$n" )
+Do Call From Files AppendText ( & "python-demo.txt" & "第二行😀$n" )
+Do Call EchoLine ( Call From Files ReadText ( & "python-demo.txt" ) )

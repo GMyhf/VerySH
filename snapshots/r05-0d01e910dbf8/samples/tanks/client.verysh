@@ -1,0 +1,88 @@
+Prefix
+Do Load ( & "console" )
+Do Load ( & "websocket2" )
+Do Load ( & "opengl3d" )
+Import & "render.verysh"
+Var String Url & "ws://127.0.0.1:19876/tanks"
+Var Bool Auto False
+Var Int Frames 0
+If > ArgCount ( ) 0
+    Assign Url Arg ( 0 )
+    Nop
+If > ArgCount ( ) 1
+    Assign Auto TextEqual ( Arg ( 1 ) , & "headless" )
+    Nop
+If > ArgCount ( ) 2
+    Assign Frames IntField ( Arg ( 2 ) , 0 )
+    Nop
+Var Int Socket WsConnect ( @ Url , 5000 )
+Var String Message & ""
+Do Require ( WsReceive ( Socket , Message , 5000 ) , & "welcome timeout" )
+Var Int Id IntField ( @ Message , 1 )
+Do EchoLine ( + & "CONNECTED " $ Id )
+If ! Auto
+    Do GLOpen ( 960 , 720 , & "VerySh Tanks - waiting for another player" )
+    Nop
+Var Bool Running True
+Var Int Seq 0
+Var Int Received 0
+Var String State & ""
+Var Int Last TickMs ( )
+While && Running WsAlive ( Socket )
+    =-= Var Int FrameStart TickMs ( )
+    =-= If ! Auto
+            Assign Running GLPoll ( )
+            Nop
+    =-= Var Int Mask 0
+    =-= If Auto
+            Assign Mask 16
+            =-= If || GLKey ( 87 ) GLKey ( 38 )
+                    Assign Mask | Mask 1
+                    Nop
+            =-= If || GLKey ( 68 ) GLKey ( 39 )
+                    Assign Mask | Mask 2
+                    Nop
+            =-= If || GLKey ( 83 ) GLKey ( 40 )
+                    Assign Mask | Mask 4
+                    Nop
+            =-= If || GLKey ( 65 ) GLKey ( 37 )
+                    Assign Mask | Mask 8
+                    Nop
+            =-= If GLKey ( 32 )
+                    Assign Mask | Mask 16
+                    Nop
+                If GLKey ( 27 )
+                    Assign Running False
+                    Nop
+    =-= Assign Seq + Seq 1
+    =-= Do WsSend ( Socket , + & "input|" + $ Mask + & "|" $ Seq )
+    =-= While WsReceive ( Socket , Message , 0 )
+            If TextEqual ( Field ( @ Message , 0 ) , & "state" )
+                =-= Assign State @ Message
+                =-= Assign Received + Received 1
+                    Assign Last TickMs ( )
+                Nop
+    =-= If && ! Auto > TextLength ( @ State ) 0
+            =-= Do DrawWorld ( @ State , Id )
+                Do GLPresent ( )
+            Nop
+    =-= If && > Frames 0 >= Received Frames
+            Assign Running False
+            Nop
+    =-= If > - TickMs ( ) Last 30000
+            =-= Do EchoLine ( & "SERVER TIMEOUT" )
+                Assign Running False
+            Nop
+    =-= Var Int Delay - 33 - TickMs ( ) FrameStart
+        If > Delay 0
+            Do SleepMs ( Delay )
+            Nop
+If && ! Auto && > ArgCount ( ) 3 > TextLength ( @ State ) 0
+    =-= Do DrawWorld ( @ State , Id )
+        Do GLSave ( Arg ( 3 ) )
+    Nop
+If ! Auto
+    Do GLClose ( )
+    Nop
+Do WsClose ( Socket )
+Do EchoLine ( + & "RECEIVED|" + $ Received + & "|" @ State )

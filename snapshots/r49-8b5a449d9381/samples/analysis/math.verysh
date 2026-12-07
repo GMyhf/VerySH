@@ -1,0 +1,6 @@
+Prefix
+Document Add & "用途：计算两个整数的和。参数 Left、Right 均为必填 Int，无默认值。返回 Int。完整使用示例见同目录 main.verysh。"
+Def Int Add ( Int Left Int Right ) (
+    Return + Left Right
+)
+Export ( Add )

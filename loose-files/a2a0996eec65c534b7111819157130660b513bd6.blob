@@ -1,0 +1,391 @@
+"""Portable VerySh interpreter, using the shared Rust/WASM syntax frontend.
+
+Python 3.10+ and Node 18+ are required. Native PE compilation and Windows
+plugins deliberately produce an explicit platform error. No legacy grammar.
+"""
+from pathlib import Path
+import argparse,json,math,operator,os,platform,random,subprocess,sys
+
+ROOT=Path(__file__).resolve().parents[1]
+class VshError(Exception):pass
+class Flow(BaseException):
+    def __init__(self,kind,value=None):self.kind=kind;self.value=value
+class Handle(dict):pass
+class Code:
+    def __init__(self,nodes,origin):self.nodes=nodes;self.origin=origin
+
+class Pipe:
+    def __init__(self,command):
+        self.child=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf8',bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+    def request(self,data):
+        self.child.stdin.write(json.dumps(data,ensure_ascii=False,allow_nan=False)+'\n');self.child.stdin.flush()
+        line=self.child.stdout.readline()
+        if not line:raise VshError('Worker closed unexpectedly')
+        reply=json.loads(line)
+        if not reply['ok']:raise VshError(reply.get('error','Worker error')+'\n'+reply.get('traceback',''))
+        return reply
+    def close(self):
+        self.child.stdin.close()
+        try:self.child.wait(timeout=2)
+        except subprocess.TimeoutExpired:self.child.kill();self.child.wait()
+
+def encode(v):
+    if isinstance(v,Handle):return v
+    if isinstance(v,dict):
+        if set(v)&{'$object','$function','$vsh_map'}:return {'$vsh_map':[[k,encode(x)] for k,x in v.items()]}
+        return {k:encode(x) for k,x in v.items()}
+    if isinstance(v,list):return [encode(x) for x in v]
+    if v is None or isinstance(v,(str,int,float,bool)):return v
+    raise VshError('Value cannot be passed through the Python bridge')
+def decode(v):
+    if isinstance(v,dict):
+        if set(v)=={'$vsh_map'}:return {k:decode(x) for k,x in v['$vsh_map']}
+        if '$object' in v:return Handle(v)
+        return {k:decode(x) for k,x in v.items()}
+    if isinstance(v,list):return [decode(x) for x in v]
+    return v
+def text(v):
+    if v is None:return 'Null'
+    if isinstance(v,bool):return 'True' if v else 'False'
+    if isinstance(v,float):return format(v,'.15g')
+    if isinstance(v,(dict,list)):
+        def literal(x,seen):
+            if isinstance(x,str):return '& "'+x.replace('$','$$').replace('"','$"').replace('\n','$n')+'"'
+            if isinstance(x,(dict,list)):
+                if id(x) in seen:return '<cycle>'
+                seen=seen|{id(x)}
+                if isinstance(x,list):return 'List ( '+' '.join(literal(a,seen) for a in x)+' )'
+                return 'Map ( '+' '.join('Pair '+literal(k,seen)+' '+literal(a,seen) for k,a in x.items())+' )'
+            return text(x)
+        return literal(v,set())
+    return str(v)
+def value_copy(v):
+    if isinstance(v,Instance) and v.type.kind=='Struct':
+        result=Instance(v.type);result.fields={k:value_copy(x) for k,x in v.fields.items()};return result
+    return v
+
+class Env:
+    def __init__(self,parent=None,origin=None):
+        self.parent=parent;self.origin=origin or (parent.origin if parent else ROOT/'main.verysh');self.values={};self.types={};self.exports=set();self.documents={}
+    def owner(self,name):
+        if name in self.values:return self
+        if self.parent:return self.parent.owner(name)
+        raise VshError('Undefined symbol: '+name)
+    def get(self,name):return self.owner(name).values[name]
+    def define(self,name,value,type_='Any'):self.values[name]=value;self.types[name]=type_
+
+class Function:
+    def __init__(self,node,env):
+        c=node['children'];self.env=env;self.result=c[0]['text'] if node['kind']!='Init' else 'Any'
+        param=c[1] if node['kind']=='Lambda' else c[0] if node['kind']=='Init' else c[2];words=param['children'];self.params=[];i=0
+        while i<len(words):
+            type_=words[i]['text'];i+=1
+            if type_=='From':raise VshError('Portable backend does not yet support module-qualified parameter types')
+            if i>=len(words):raise VshError('Missing parameter name')
+            self.params.append((type_,words[i]['text']));i+=1
+        self.body=c[-1]['children']
+class FunctionRef:
+    def __init__(self,env,name):self.env=env;self.name=name;self.signature=None
+class Type:
+    def __init__(self,node,env):
+        c=node['children'];self.name=c[0]['text'];self.kind=node['kind'];self.env=env;self.fields={};self.methods={};self.init=None
+        if len(c)!=2:raise VshError('Portable backend does not yet support class inheritance')
+        for member in c[-1]['children']:
+            access='Public' if self.kind=='Struct' else 'Private'
+            while member['kind'] in ('Public','Private','Protected','Override'):
+                if member['kind']=='Override':raise VshError('Portable backend does not yet support method overrides')
+                access=member['kind'];member=member['children'][0]
+            if access!='Public':raise VshError('Portable backend currently requires Public class members')
+            m=member['children']
+            if member['kind']=='Field':self.fields[m[1]['text']]=m[0]['text']
+            elif member['kind']=='Def':self.methods[m[1]['text']]=Function(member,env)
+            elif member['kind']=='Init':self.init=Function(member,env)
+            else:raise VshError('Invalid class member: '+member['kind'])
+class Instance:
+    def __init__(self,type_):self.type=type_;self.fields={k:0 if t in ('Int','Long','Double','Char') else '' if t=='String' else False if t=='Bool' else None for k,t in type_.fields.items()}
+
+class Runtime:
+    def __init__(self):
+        self.syntax=Pipe([os.environ.get('VERYSH_NODE','node'),str(ROOT/'portable/syntax.mjs')]);self.worker=None;self.modules={};self.loading=set();self.loop=0;self.depth=0
+        self.global_=Env();self.global_.define('Load',self.load_library)
+        self.global_.define('Help',lambda topic:print(self.global_.documents.get(topic,'See docs/CROSS_PLATFORM.md and library Document entries')) or True)
+    def close(self):
+        if self.worker:self.worker.close()
+        self.syntax.close()
+    def parse(self,source):return self.syntax.request({'source':source})['nodes']
+    def python(self,op,args):
+        if self.worker is None:self.worker=Pipe([os.environ.get('VERYSH_PYTHON',sys.executable),'-u',str(ROOT/'interop/python_worker.py')])
+        return decode(self.worker.request({'op':op,'args':encode(args)})['value'])
+    def load_library(self,name):
+        if name!='io':raise VshError('Portable runtime cannot load native library '+str(name)+'; use portable modules such as python/math, system, openai or autopku')
+        def line():
+            value=sys.stdin.readline()
+            if value=='':raise VshError('Input EOF')
+            return value.rstrip('\r\n')
+        funcs={'Echo':lambda s:print(s,end='',flush=True) or True,'EchoLine':lambda s:print(s,flush=True) or True,'Flush':lambda:sys.stdout.flush() or True,'ReadLine':line,'ReadInt':lambda:int(line()),'ReadDouble':lambda:float(line())}
+        for key,value in funcs.items():self.global_.define(key,value)
+        return True
+    def coerce(self,type_,value,env):
+        if type_=='Any':return value_copy(value)
+        if type_ in ('Int','Long','Char'):
+            if not isinstance(value,(int,float,bool)):raise VshError(type_+' requires a number')
+            n=int(value);bits={'Int':32,'Long':64,'Char':8}[type_];return (n+(1<<(bits-1)))%(1<<bits)-(1<<(bits-1))
+        if type_=='Double':return float(value)
+        if type_=='Bool':return bool(value)
+        classes={'String':str,'List':list,'Map':dict,'Error':VshError,'Code':Code,'Module':Env,'PythonObject':Handle}
+        if type_=='Func':
+            if not isinstance(value,(Function,FunctionRef)):raise VshError('Expected Func')
+        elif type_ in classes:
+            if not isinstance(value,classes[type_]) or type_=='Map' and isinstance(value,Handle):raise VshError('Expected '+type_)
+        else:
+            ty=env.get(type_)
+            if not isinstance(value,Instance) or value.type!=ty:raise VshError('Expected '+type_)
+        return value_copy(value)
+    def import_(self,path,env):
+        folders=[env.origin.parent,Path(os.environ.get('VERYSH_MODULE_DIR',ROOT/'modules'))]
+        candidates=[candidate for folder in folders for candidate in [folder/path,folder/path/'module.verysh',folder/path/'index.verysh',folder/(path+'.verysh')]]
+        file=next((p.resolve() for p in candidates if p.is_file()),None)
+        if file is None:raise VshError('Module not found: '+path)
+        if file in self.loading:raise VshError('Circular module import: '+str(file))
+        if file not in self.modules:
+            module=Env(self.global_,file);self.loading.add(file)
+            try:self.execute(file.read_text(encoding='utf-8-sig'),module);self.modules[file]=module
+            finally:self.loading.remove(file)
+        return self.modules[file]
+    def select(self,node,env):
+        if node['kind']!='From':return env.get(node['text'])
+        c=node['children'];module=self.select(c[0],env);name=c[1]['text']
+        if not isinstance(module,Env) or name not in module.exports:raise VshError('Module does not export '+name)
+        return module.get(name)
+    def function_ref(self,node,env):
+        if node['kind']=='From':
+            module=self.select(node['children'][0],env);name=node['children'][1]['text']
+            if name not in module.exports:raise VshError('Module does not export '+name)
+            ref=FunctionRef(module,name)
+        else:ref=FunctionRef(env.owner(node['text']),node['text'])
+        fn=ref.env.get(ref.name)
+        if not isinstance(fn,Function):raise VshError('Function requires a named VerySh function')
+        ref.signature=(fn.result,tuple(t for t,_ in fn.params));return ref
+    def call(self,fn,args,self_=None):
+        if isinstance(fn,FunctionRef):
+            latest=fn.env.get(fn.name)
+            if not isinstance(latest,Function) or fn.signature!=(latest.result,tuple(t for t,_ in latest.params)):raise VshError('Function signature changed: '+fn.name)
+            fn=latest
+        if callable(fn):return fn(*args)
+        if not isinstance(fn,Function):raise VshError('Value is not callable')
+        if len(args)!=len(fn.params):raise VshError(f'Expected {len(fn.params)} arguments, got {len(args)}')
+        scope=Env(fn.env)
+        if self_ is not None:scope.define('Self',self_)
+        for (type_,name),value in zip(fn.params,args):scope.define(name,self.coerce(type_,value,scope),type_)
+        old_loop=self.loop;self.loop=0;self.depth+=1
+        try:
+            try:self.sequence(fn.body,scope)
+            except Flow as result:
+                if result.kind=='Return':return self.coerce(fn.result,result.value,scope)
+                raise
+            return self.coerce(fn.result,0 if fn.result in ('Int','Long','Double','Char','Bool') else None,scope)
+        finally:self.loop=old_loop;self.depth-=1
+    def system(self,op,args):
+        if op=='platform':return platform.system()
+        if op=='architecture':return 'ARM64' if platform.machine().lower() in ('arm64','aarch64') else 'X64' if sys.maxsize>2**32 else 'X86'
+        name=args[0]
+        if not isinstance(name,str) or not name or '=' in name or '\0' in name:raise VshError('Invalid environment variable name')
+        if op=='get_env':return os.environ.get(name)
+        if op=='has_env':return name in os.environ
+        if op=='set_env':
+            if not isinstance(args[1],str) or '\0' in args[1]:raise VshError('Invalid environment value')
+            os.environ[name]=args[1]
+        elif op=='unset_env':os.environ.pop(name,None)
+        else:raise VshError('Unknown System operation: '+op)
+        if self.worker:self.python('environment',[name,args[1] if op=='set_env' else None])
+        return True
+    def eval(self,node,env):
+        k=node['kind'];c=node['children'];e=lambda n:self.eval(n,env);values=lambda ns:[e(n) for n in ns]
+        if k=='number':return float(node['text']) if any(x in node['text'].lower() for x in ('.','e')) else int(node['text'])
+        if k=='string':
+            s=node['text'][1:-1];out='';i=0
+            while i<len(s):
+                ch=s[i];i+=1
+                if ch=='$' and i<len(s):ch={'n':'\n','t':'\t','a':'\a','b':'\b'}.get(s[i],s[i]);i+=1
+                out+=ch
+            return out
+        if k=='symbol':
+            name=node['text']
+            if name in ('True','False','Null'):return {'True':True,'False':False,'Null':None}[name]
+            if name=='Random':return random.randint(0,32767)
+            if name in ('Prefix','Nop'):return None
+            if name in ('Break','Gap','Exit'):
+                if name!='Exit' and not self.loop:raise VshError(name+' requires a loop')
+                raise Flow(name)
+            return env.get(name)
+        if k=='From':return self.select(node,env)
+        if k=='Function':return self.function_ref(c[0],env)
+        if k=='Lambda':
+            captured=Env(self.global_,env.origin)
+            for name in c[2]['children']:captured.define(name['text'],value_copy(env.get(name['text'])))
+            return Function(node,captured)
+        if k=='Call':
+            receiver=None
+            if c[0]['text']=='Value':fn=e(c[1])
+            elif c[0]['kind']=='Member':receiver=e(c[0]['children'][1]);fn=receiver.type.methods[c[0]['children'][0]['text']]
+            else:fn=self.select(c[0],env)
+            return self.call(fn,values(c[-1]['children']),receiver)
+        if k=='Native':
+            a=values(c[1]['children']);backend=c[0]['text']
+            if not a or not isinstance(a[0],str):raise VshError('Native requires an operation String')
+            if backend=='Python':return self.python(a[0],a[1:])
+            if backend=='System':return self.system(a[0],a[1:])
+            raise VshError('Native '+backend+' is unavailable in the portable interpreter')
+        if k in ('Compile','LoadArtifact'):
+            raise VshError('EXE/DLL native export and LoadArtifact currently require the Windows native backend')
+        if k=='Code':return Code(c[0]['children'],env.origin)
+        if k=='ParseCode':return Code(self.parse(e(c[0])),Path(e(c[1])))
+        if k=='Member':
+            obj=e(c[1]);name=c[0]['text']
+            if isinstance(obj,VshError):return {'Message':str(obj),'Location':str(env.origin),'Stack':'','Code':0}[name]
+            return obj.fields[name]
+        if k=='New':
+            ty=self.select(c[0],env);obj=Instance(ty);args=values(c[1]['children'])
+            if ty.init:self.call(ty.init,args,obj)
+            else:
+                if len(args)!=len(ty.fields):raise VshError('Constructor field count mismatch')
+                for (name,type_),value in zip(ty.fields.items(),args):obj.fields[name]=self.coerce(type_,value,env)
+            return obj
+        if k=='IsA':return isinstance(e(c[1]),Instance) and e(c[1]).type==self.select(c[0],env)
+        if k=='&':return e(c[0]) if len(c)==1 else int(e(c[0]))&int(e(c[1]))
+        if k=='@':return e(c[0])
+        if k=='$':return text(e(c[0]))
+        if k=='!':return not e(c[0])
+        if k=='IsNull':return e(c[0]) is None
+        if k=='Error':return VshError(text(e(c[0])))
+        if k in ('Int','Long','Double','Char','Bool','String','Any'):return text(e(c[0])) if k=='String' else self.coerce(k,e(c[0]),env)
+        ops={'+':operator.add,'-':operator.sub,'*':operator.mul,'|':operator.or_,'^':operator.xor,'>':operator.gt,'>=':operator.ge,'<':operator.lt,'<=':operator.le,'==':operator.eq,'!=':operator.ne}
+        if k in ops:
+            a,b=values(c)
+            if not isinstance(a,(int,float)) or not isinstance(b,(int,float)):raise VshError('Arithmetic and comparisons require numeric values; use python/text Equals for strings')
+            return ops[k](a,b)
+        if k in ('/','%'):
+            a,b=values(c)
+            if not b:raise VshError('Division by zero')
+            return (int(a/b) if isinstance(a,int) and isinstance(b,int) else a/b) if k=='/' else a-int(a/b)*b
+        if k=='&&':return bool(e(c[0])) and bool(e(c[1]))
+        if k=='||':return bool(e(c[0])) or bool(e(c[1]))
+        if k=='List':return [value_copy(v) for v in values(c[0]['children'])]
+        if k=='Pair':return (e(c[0]),value_copy(e(c[1])))
+        if k=='Map':
+            pairs=values(c[0]['children'])
+            if any(not isinstance(x,tuple) or not isinstance(x[0],str) for x in pairs):raise VshError('Map requires Pair String Value')
+            return dict(pairs)
+        if k in ('ListSize','MapSize'):return len(e(c[0]))
+        if k=='ListPop':return e(c[0]).pop()
+        if k in ('ListGet','ListSet','ListPush'):
+            a=values(c);lst=a[0]
+            if not isinstance(lst,list):raise VshError('Expected List')
+            if k=='ListPush':lst.append(value_copy(a[1]));return len(lst)
+            index=a[1]
+            if not isinstance(index,int) or index<0 or index>=len(lst):raise VshError('List index out of range')
+            if k=='ListGet':return value_copy(lst[index])
+            lst[index]=value_copy(a[2]);return True
+        if k in ('MapGet','MapSet','MapHas','MapRemove'):
+            a=values(c);mapping,key=a[:2]
+            if not isinstance(mapping,dict) or not isinstance(key,str):raise VshError('Expected Map and String key')
+            if k=='MapGet':
+                if key not in mapping:raise VshError('Missing Map key: '+key)
+                return value_copy(mapping[key])
+            if k=='MapHas':return key in mapping
+            if k=='MapSet':mapping[key]=value_copy(a[2]);return True
+            found=key in mapping;mapping.pop(key,None);return found
+        if k=='Var':
+            if c[1]['text']=='@':raise VshError('Portable backend does not yet support fixed-size arrays; use List')
+            env.define(c[1]['text'],self.coerce(c[0]['text'],e(c[2]),env),c[0]['text']);return None
+        if k=='Assign':
+            value=e(c[1]);target=c[0]
+            if target['kind']=='Member':
+                name=target['children'][0]['text'];obj=e(target['children'][1]);obj.fields[name]=self.coerce(obj.type.fields[name],value,env)
+            elif target['kind']=='symbol':
+                name=target['text'];owner=env.owner(name);owner.values[name]=self.coerce(owner.types[name],value,owner)
+            else:raise VshError('Unsupported assignment target')
+            return None
+        if k in ('Def','Class','Struct'):return None
+        if k=='Import':env.define(c[0]['text'],self.import_(e(c[1]),env),'Module');return None
+        if k=='Export':env.exports.update(n['text'] for n in c[0]['children']);return None
+        if k=='Document':env.documents[c[0]['text']]=e(c[1]);return None
+        if k=='Library':return None
+        if k=='Do':return e(c[0])
+        if k=='Return':
+            if not self.depth:raise VshError('Return requires a function')
+            raise Flow('Return',e(c[0]))
+        if k=='Throw':raise VshError(text(e(c[0])))
+        if k=='Scope':return self.sequence(c[0]['children'],Env(env))
+        if k=='If':return self.sequence(c[1 if e(c[0]) else 2]['children'],Env(env))
+        if k=='Try':
+            try:return self.sequence(c[0]['children'],Env(env))
+            except Exception as error:
+                scope=Env(env);scope.define(c[3]['text'],error if isinstance(error,VshError) else VshError(str(error)),'Error');return self.sequence(c[4]['children'],scope)
+        if k in ('For','ForEach','While'):
+            scope=Env(env);self.loop+=1
+            try:
+                if k=='For':
+                    start,end=e(c[3]),e(c[5]);step=e(c[7]) if len(c)>7 else 1
+                    if not step:raise VshError('For Step cannot be zero')
+                    # Native VerySh For excludes its upper/lower bound.
+                    iterable=((i,) for i in range(start,end,step));names=[c[1]['text']]
+                elif k=='ForEach':
+                    items=e(c[1]);names=[n['text'] for n in c[0]['children']]
+                    if isinstance(items,dict):iterable=list(items.items()) if len(names)==2 else [(v,) for v in items.keys()]
+                    else:iterable=list(enumerate(items)) if len(names)==2 else [(v,) for v in items]
+                else:iterable=iter(lambda:bool(e(c[0])),False);names=[]
+                for entry in iterable:
+                    for name,value in zip(names,entry if names else []):scope.define(name,value_copy(value))
+                    try:self.sequence(c[-1]['children'],Env(scope))
+                    except Flow as flow:
+                        if flow.kind=='Break':break
+                        if flow.kind=='Gap':continue
+                        raise
+            finally:self.loop-=1
+            return None
+        raise VshError('Unsupported portable syntax: '+k)
+    def sequence(self,nodes,env):
+        for node in nodes:
+            if node['kind']=='Def':env.define(node['children'][1]['text'],Function(node,env),'Func')
+            elif node['kind'] in ('Class','Struct'):env.define(node['children'][0]['text'],Type(node,env),'Type')
+        result=None
+        for node in nodes:
+            try:result=self.eval(node,env)
+            except VshError:raise
+            except Exception as error:raise VshError(f'{env.origin}: {node["kind"]}: {error}') from error
+        return result
+    def execute(self,source,env=None):
+        nodes=self.parse(source);env=env or self.global_
+        if not nodes or nodes[0]['text']!='Prefix':raise VshError('Files must begin with Prefix')
+        if any(n['text']=='Prefix' for n in nodes[1:]):raise VshError('Each file has exactly one Prefix')
+        return self.sequence(nodes[1:],env)
+
+def main():
+    for stream in (sys.stdin,sys.stdout,sys.stderr):
+        if hasattr(stream,'reconfigure'):stream.reconfigure(encoding='utf8')
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('file',nargs='?');ap.add_argument('--repl',action='store_true');args=ap.parse_args();runtime=Runtime()
+    try:
+        if args.repl:
+            print('VerySh portable REPL · :quit to exit',flush=True);pending=''
+            while True:
+                try:line=input('... ' if pending else '>>> ')
+                except EOFError:break
+                if not pending and line.strip()==':quit':break
+                pending+=line+'\n'
+                try:
+                    result=runtime.sequence(runtime.parse(pending),runtime.global_)
+                    if result is not None:print(text(result))
+                    pending=''
+                except VshError as error:
+                    if 'Unexpected end' in str(error):continue
+                    print('Error: '+str(error),file=sys.stderr);pending=''
+        elif args.file:
+            file=Path(args.file).resolve();runtime.global_.origin=file;runtime.execute(file.read_text(encoding='utf-8-sig'))
+        else:ap.error('Provide a .verysh file or --repl')
+    except Flow as flow:
+        if flow.kind!='Exit':raise
+    except Exception as error:print('Error: '+str(error),file=sys.stderr);return 1
+    finally:runtime.close()
+    return 0
+if __name__=='__main__':sys.exit(main())

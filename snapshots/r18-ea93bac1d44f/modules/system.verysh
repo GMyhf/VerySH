@@ -1,0 +1,15 @@
+Prefix
+Document Library & "跨平台系统接口。环境变量作用于当前 VerySh 进程、它之后启动的子进程及已启动的 Python 工作进程；不会修改操作系统永久设置。"
+Def Any GetEnv ( String Name ) ( Return Native System ( & "get_env" @ Name ) )
+Document GetEnv & "GetEnv ( String Name ) → Any。读取 UTF-8 环境变量；不存在返回 Null，已设置为空则返回空字符串。"
+Def Bool HasEnv ( String Name ) ( Return Native System ( & "has_env" @ Name ) )
+Document HasEnv & "HasEnv ( String Name ) → Bool。判断变量是否存在，空字符串也算存在。"
+Def Bool SetEnv ( String Name String Value ) ( Return Native System ( & "set_env" @ Name @ Value ) )
+Document SetEnv & "SetEnv ( String Name String Value ) → Bool。设置进程环境并同步到 Python 工作进程；失败抛出 Error。支持 Unicode，禁止空名称、等号名称和 NUL。"
+Def Bool UnsetEnv ( String Name ) ( Return Native System ( & "unset_env" @ Name ) )
+Document UnsetEnv & "UnsetEnv ( String Name ) → Bool。删除当前进程变量并同步 Python；删除不存在的名称也成功。"
+Def String Platform () ( Return Native System ( & "platform" ) )
+Document Platform & "Platform () → String。返回 Windows、Linux 或 Darwin（macOS）。"
+Def String Architecture () ( Return Native System ( & "architecture" ) )
+Document Architecture & "Architecture () → String。返回当前运行时架构 X64、X86 或 ARM64。"
+Export ( GetEnv HasEnv SetEnv UnsetEnv Platform Architecture )

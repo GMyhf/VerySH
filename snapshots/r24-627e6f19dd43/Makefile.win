@@ -1,0 +1,13 @@
+.PHONY: all x64 x86 release check clean
+all:
+	powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -NoEditor
+x64:
+	powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Arch x64 -NoEditor
+x86:
+	powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Arch x86 -NoEditor
+release:
+	powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Release -WithPython
+check:
+	powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -Check
+clean:
+	@echo Build outputs live in .cache and dist; remove only the output directory you intend to rebuild.

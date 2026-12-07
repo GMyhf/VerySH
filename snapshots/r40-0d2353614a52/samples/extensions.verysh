@@ -1,0 +1,30 @@
+Prefix
+
+Do Call Load ( & "io" )
+Import Counter & "modules/counter.verysh"
+Import Again & "modules/counter.verysh"
+
+# Both names refer to one module instance; Count remains private.
+Do Call EchoLine ( $ Call From Counter Next () )
+Do Call EchoLine ( $ Call From Again Next () )
+
+Var List Items List ( 3 5 8 )
+Do ListPush Items 13
+ForEach ( Index Item ) Items (
+    Do Call EchoLine ( + $ Index + & ": " $ Item )
+)
+
+Var Map Scores Map ( Pair & "blue" 2 Pair & "orange" 1 )
+Do MapSet Scores & "blue" + MapGet Scores & "blue" 1
+ForEach ( Team Score ) Scores (
+    Do Call EchoLine ( + @ Team + & "=" $ Score )
+)
+
+Try (
+    Do MapGet Scores & "unknown"
+) Catch Error E (
+    Do Call EchoLine ( Member Message E )
+    Do Call EchoLine ( Member Trace E )
+)
+
+Do Call Help ( & "From Counter Next" )

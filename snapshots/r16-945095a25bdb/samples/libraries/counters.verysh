@@ -1,0 +1,18 @@
+Prefix
+
+Library & "counters"
+Document Library & "Counter DLL written entirely in VerySh. State and implementation classes remain inside the DLL."
+Class Counter (
+    Private Field Int Value
+    Public Def Int Add ( Int N ) (
+        Assign Member Value Self + Member Value Self N
+        Return Member Value Self
+    )
+)
+Var Counter Shared New Counter ()
+Def Int CounterAdd ( Int N ) ( Return Call Member Add Shared ( N ) )
+Document CounterAdd & "Add N to the module's persistent counter; return the total. Parameters: Int N. Example: Call CounterAdd ( 3 )."
+Export ( CounterAdd )
+Def String CounterGreeting ( String Name ) ( Return + & "Hello, " @ Name )
+Document CounterGreeting & "Return a greeting. Parameter: String Name. Example: Call CounterGreeting ( & $"VerySh$" )."
+Export ( CounterGreeting )

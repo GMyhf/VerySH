@@ -1,0 +1,37 @@
+{
+  "snapshot": "R32",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "interop/autopku/runtime.json",
+    "samples/autopku/login.verysh",
+    "tests/autopku_managed_check.py",
+    "tools/package_autopku.py"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/AUTOPKU.md",
+    "docs/reference/modules/autopku/assignments.md",
+    "docs/reference/modules/autopku/courses.md",
+    "docs/reference/modules/autopku/module.md",
+    "docs/reference/modules/autopku/notices.md",
+    "editor/src/projects.ts",
+    "interop/autopku/package.json",
+    "interop/autopku_bridge.py",
+    "modules/autopku/assignments.verysh",
+    "modules/autopku/courses.verysh",
+    "modules/autopku/module.verysh",
+    "modules/autopku/notices.verysh",
+    "samples/autopku/configure.verysh",
+    "samples/autopku/main.verysh",
+    "tests/library_services_check.py",
+    "tools/fetch_pku3b.py",
+    "tools/package_studio.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "modified": 17,
+    "identical": 390
+  }
+}

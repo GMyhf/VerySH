@@ -1,0 +1,8 @@
+- Load ( & "output" )
+- Load ( & "math" )
+- Echo ( $ + 2 0.25 )
+- Echo ( & "|" )
+- Echo ( $ * 2.5 4 )
+- Echo ( & "|" )
+- Echo ( $ Int / 9.0 2 )
+Exit

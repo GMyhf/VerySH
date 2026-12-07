@@ -1,0 +1,17 @@
+Prefix
+Document Library & "Python os.path 路径处理。"
+Def String Join ( List Parts ) ( Return Native Python ( & "invoke_path" & "os.path" List ( & "join" ) Parts Map () ) )
+Document Join & "拼接路径片段列表。"
+Def Bool Exists ( String Path ) ( Return Native Python ( & "invoke_path" & "os.path" List ( & "exists" ) List ( @ Path ) Map () ) )
+Document Exists & "路径是否存在。"
+Def Bool IsFile ( String Path ) ( Return Native Python ( & "invoke_path" & "os.path" List ( & "isfile" ) List ( @ Path ) Map () ) )
+Document IsFile & "是否是文件。"
+Def Bool IsDirectory ( String Path ) ( Return Native Python ( & "invoke_path" & "os.path" List ( & "isdir" ) List ( @ Path ) Map () ) )
+Document IsDirectory & "是否是目录。"
+Def String Absolute ( String Path ) ( Return Native Python ( & "invoke_path" & "os.path" List ( & "abspath" ) List ( @ Path ) Map () ) )
+Document Absolute & "转换绝对路径。"
+Def String Name ( String Path ) ( Return Native Python ( & "invoke_path" & "os.path" List ( & "basename" ) List ( @ Path ) Map () ) )
+Document Name & "末尾文件或目录名。"
+Def String Parent ( String Path ) ( Return Native Python ( & "invoke_path" & "os.path" List ( & "dirname" ) List ( @ Path ) Map () ) )
+Document Parent & "父目录路径。"
+Export ( Join Exists IsFile IsDirectory Absolute Name Parent )

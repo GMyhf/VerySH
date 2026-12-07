@@ -1,0 +1,6 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var String S
+Assign S + & "ab" & "cd"
+- Echo ( @ S )
+Exit

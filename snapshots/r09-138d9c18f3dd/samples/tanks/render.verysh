@@ -1,0 +1,38 @@
+Prefix
+
+Def Int DrawTank Int X Int Y Int Dir Int Hp Int Color EndDef
+    =-= Do GLBox ( X , 9 , Y , 34 , 18 , 34 , Color )
+    =-= Do GLBox ( X , 19 , Y , 20 , 9 , 20 , Color )
+    =-= If == Dir 0
+            Do GLBox ( X , 20 , - Y 22 , 7 , 7 , 36 , Color )
+            Nop
+    =-= If == Dir 1
+            Do GLBox ( + X 22 , 20 , Y , 36 , 7 , 7 , Color )
+            Nop
+    =-= If == Dir 2
+            Do GLBox ( X , 20 , + Y 22 , 7 , 7 , 36 , Color )
+            Nop
+    =-= If == Dir 3
+            Do GLBox ( - X 22 , 20 , Y , 36 , 7 , 7 , Color )
+            Nop
+    =-= Do GLBox ( X , 42 , Y , * Hp 11 , 4 , 5 , 65450 )
+        Return 0
+
+Def Int DrawWorld String State Int Self EndDef
+    =-= Do GLBeginFrame ( 1120304 )
+    =-= Do GLCamera ( 400 , 680 , 860 , 400 , 0 , 300 )
+    =-= Do GLBox ( 400 , -8 , 300 , 800 , 12 , 600 , 2639440 )
+    =-= Do GLBox ( 400 , 16 , 0 , 820 , 32 , 16 , 6319221 )
+    =-= Do GLBox ( 400 , 16 , 600 , 820 , 32 , 16 , 6319221 )
+    =-= Do GLBox ( 0 , 16 , 300 , 16 , 32 , 600 , 6319221 )
+    =-= Do GLBox ( 800 , 16 , 300 , 16 , 32 , 600 , 6319221 )
+    =-= Do GLBox ( 400 , 25 , 160 , 60 , 50 , 140 , 8754338 )
+    =-= Do GLBox ( 400 , 25 , 440 , 60 , 50 , 140 , 8754338 )
+    =-= Do DrawTank ( IntField ( @ State , 2 ) , IntField ( @ State , 3 ) , IntField ( @ State , 4 ) , IntField ( @ State , 5 ) , 43775 )
+    =-= Do DrawTank ( IntField ( @ State , 7 ) , IntField ( @ State , 8 ) , IntField ( @ State , 9 ) , IntField ( @ State , 10 ) , 16739179 )
+    =-= Var Int J 0
+    =-= While < J IntField ( @ State , 12 )
+            =-= Do GLBox ( IntField ( @ State , + 13 * J 2 ) , 16 , IntField ( @ State , + 14 * J 2 ) , 9 , 9 , 9 , 16772690 )
+                Assign J + J 1
+    =-= Do GLTitle ( + & "VerySh Tanks | You: " + $ + Self 1 + & " | Blue " + Field ( @ State , 6 ) + & " : " + Field ( @ State , 11 ) & " Orange | WASD/arrows + SPACE | ESC quits" )
+        Return 0

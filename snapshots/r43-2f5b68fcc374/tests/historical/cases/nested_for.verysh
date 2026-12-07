@@ -1,0 +1,12 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int I J
+For Sf 0 Ef 2 Vf I
+(
+For Sf 0 Ef 3 Vf J
+(
+- Echo ( $ + * I 10 J )
+- Echo ( & "|" )
+)
+)
+Exit

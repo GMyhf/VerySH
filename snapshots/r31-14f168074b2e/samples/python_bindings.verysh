@@ -1,0 +1,11 @@
+Prefix
+Do Call Load ( & "io" )
+Import Math & "../generated/python_math.verysh"
+Import Py & "../modules/python.verysh"
+Do Call EchoLine ( $ Call From Math sqrt ( List ( 81 ) Map () ) )
+Do Call EchoLine ( $ Call From Math isclose ( List ( 1 1.000001 ) Map ( Pair & "rel_tol" 0.001 ) ) )
+Var PythonObject Builtins Call From Py ImportModule ( & "builtins" )
+Var PythonObject Iterator Native Python ( & "iter" List ( 10 20 ) )
+Do Call EchoLine ( $ Call From Py Next ( Iterator ) )
+Do Call From Py Release ( Iterator )
+Do Call From Py Release ( Builtins )

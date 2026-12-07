@@ -1,0 +1,9 @@
+Prefix 2
+
+Do Call Load ( & "io" )
+Import & "modules/numbers.verysh"
+Def String Greeting ( String Name ) ( Return + & "Hello, " @ Name )
+Var Int Answer Call Factorial ( 6 )
+Do Call EchoLine ( Call Greeting ( & "VerySh" ) )
+Do Call EchoLine ( + & "6! = " $ Answer )
+Do Call Help ( & "Factorial" )

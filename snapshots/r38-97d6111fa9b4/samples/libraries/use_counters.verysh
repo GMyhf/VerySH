@@ -1,0 +1,9 @@
+Prefix
+
+Do Call Load ( & "io" )
+Do Call Load ( & "counters" )
+Do Call EchoLine ( $ Call CounterAdd ( 2 ) )
+Do Call EchoLine ( $ Call CounterAdd ( 3 ) )
+Do Call EchoLine ( Call CounterGreeting ( & "VerySh" ) )
+Do Call Help ( & "counters" )
+Do Call Help ( & "CounterAdd" )

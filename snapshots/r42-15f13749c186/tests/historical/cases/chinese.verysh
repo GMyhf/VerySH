@@ -1,0 +1,4 @@
+- Load ( & "output" )
+- Load ( & "math" )
+- Echo ( & "中文测试" )
+Exit

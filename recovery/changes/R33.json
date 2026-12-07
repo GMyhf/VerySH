@@ -1,0 +1,19 @@
+{
+  "snapshot": "R33",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "tools/stage_autopku.py"
+  ],
+  "removed": [],
+  "modified": [
+    "tools/package_autopku.py",
+    "tools/release_studio.ps1"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 1,
+    "removed": 0,
+    "modified": 2,
+    "identical": 409
+  }
+}

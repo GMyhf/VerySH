@@ -1,0 +1,44 @@
+#include "objects.h"
+#include <set>
+static DWORD object_types_tls=TlsAlloc();
+const std::vector<native::ObjectType>* SetObjectTypes(const std::vector<native::ObjectType>* types){auto old=static_cast<const std::vector<native::ObjectType>*>(TlsGetValue(object_types_tls));TlsSetValue(object_types_tls,const_cast<std::vector<native::ObjectType>*>(types));return old;}
+bool ObjectIsA(const N_Object& o,int type){int actual=o.dynamic_type;while(actual>=6){if(actual==type)return true;actual=o.types->at(actual-6).base;}return false;}
+N_Value ObjectConvert(const N_Value& value,int type){
+    if(type<6||(value.type>0&&value.type<6))throw std::runtime_error("Object and primitive types cannot be implicitly converted");
+    if(!value.object){auto types=static_cast<const std::vector<native::ObjectType>*>(TlsGetValue(object_types_tls));if(!types||!types->at(type-6).is_class)throw std::runtime_error("Null requires a class type");N_Value result(type);return result;}
+    if(!ObjectIsA(*value.object,type))throw std::runtime_error("Incompatible object type");
+    N_Value result=value;result.type=type;
+    if(!value.object->definition().is_class){
+        if(value.type!=type)throw std::runtime_error("Struct types must match exactly");
+        result.object.reset(new N_Object(*value.object));
+        for(N_Value& field:result.object->fields)if(field.type>=6)field=ObjectConvert(field,field.type);
+    }
+    return result;
+}
+std::string ObjectText(const N_Value& value){if(!value.object)return "Null";return value.object->definition().name+(value.object->definition().is_class?"#":"{value}#")+std::to_string(value.object->identity);}
+bool ObjectEqual(const N_Value& a,const N_Value& b){
+    if((a.type>0&&a.type<6)||(b.type>0&&b.type<6))throw std::runtime_error("Object comparison requires objects or Null");
+    if(!a.object||!b.object)return !a.object&&!b.object;
+    if(a.object->definition().is_class||b.object->definition().is_class)return a.object==b.object;
+    if(a.type!=b.type)return false;for(size_t i=0;i<a.object->fields.size();++i){const N_Value& x=a.object->fields[i];const N_Value& y=b.object->fields[i];if(x.type>=6){if(!ObjectEqual(x,y))return false;}else if(x.type==N_STRING?x.s!=y.s:x.number()!=y.number())return false;}return true;
+}
+ObjectHeap::~ObjectHeap(){collect();for(auto& object:objects)object->fields.clear();}
+N_Value ObjectHeap::make(int type,int depth){
+    if(type<6)return N_Value(type);if(depth>128)throw std::runtime_error("Struct nesting exceeds 128");
+    if(objects.size()>=1024&&(objects.size()%256)==0)collect();
+    std::shared_ptr<N_Object> object(new N_Object);object->types=&types;object->dynamic_type=type;object->identity=next++;objects.push_back(object);
+    const native::ObjectType& definition=types.at(type-6);for(const auto& field:definition.fields){
+        N_Value value(field.type);if(field.type>=6&&!types.at(field.type-6).is_class)value=make(field.type,depth+1);object->fields.push_back(value);}
+    N_Value result(type);result.object=object;return result;
+}
+void ObjectHeap::collect(){
+    std::map<N_Object*,long> internal;for(auto& o:objects)internal[o.get()]=1;
+    // Value structs may have been cloned outside the arena. Discover their
+    // internal links too, so cycle tracing accounts for every owned edge.
+    for(size_t i=0;i<objects.size();++i)for(const N_Value& f:objects[i]->fields)if(f.object&&!internal.count(f.object.get())){internal[f.object.get()]=1;objects.push_back(f.object);}
+    std::map<N_Object*,long> incoming;for(auto& o:objects)for(const N_Value& f:o->fields)if(f.object)++incoming[f.object.get()];
+    std::set<N_Object*> live;std::vector<N_Object*> stack;for(auto& o:objects)if(o.use_count()>1+incoming[o.get()]){live.insert(o.get());stack.push_back(o.get());}
+    while(!stack.empty()){N_Object* o=stack.back();stack.pop_back();for(const N_Value& f:o->fields)if(f.object&&live.insert(f.object.get()).second)stack.push_back(f.object.get());}
+    for(auto& o:objects)if(!live.count(o.get()))o->fields.clear();
+    objects.erase(std::remove_if(objects.begin(),objects.end(),[&](const std::shared_ptr<N_Object>& o){return !live.count(o.get());}),objects.end());
+}

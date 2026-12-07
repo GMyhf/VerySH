@@ -1,0 +1,15 @@
+Prefix
+Do Call Load ( & "io" )
+Var List Items List ( 1 2 )
+Var Map Player Map ( Pair & "name" & "小明" Pair & "hp" 100 )
+Struct Point ( Field Int X Field Int Y )
+Var Point Position New Point ( 3 4 )
+Def Int Increment ( Int Value ) (
+    Var Int Next + Value 1
+    Do ListPush Items Next
+    Return Next
+)
+Var Int Result Call Increment ( 4 )
+Do Call EchoLine ( Call Format ( & "结果：{}" List ( Result ) ) )
+# 故意触发异常：文本与积木应同时高亮 / 1 0
+Do / 1 0

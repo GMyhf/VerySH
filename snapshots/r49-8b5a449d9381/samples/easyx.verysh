@@ -1,0 +1,34 @@
+Prefix
+Compile True
+
+Do Call Load ( & "teasyx" )
+Do Call Load ( & "dailysystem" )
+Do Call Load ( & "math" )
+Do Call Load ( & "io" )
+Do Call initg ( 500 500 )
+Do Call clearcolor ( Call makergbcolor ( 0 255 255 ) )
+Do Call clearg ()
+Var Int Theta 0
+Var Int S 0
+For Int S From 0 To 150 Step 10 (
+    For Int Theta From 0 To 630 Step 2 (
+        Var Double T 0
+        Var Double Z 0
+        Assign T * Theta 0.01
+        Assign Z * S - 1 Call sin ( T )
+        Var Int x 0
+        Var Int y 0
+        Var Int i 0
+        Var Int j 0
+        Assign x * Call sin ( T ) Z
+        Assign y * Call cos ( T ) Z
+        For Int i From - - 249 x S To - - 252 x S Step 1 (
+            For Int j From - 249 y To - 252 y Step 1 (
+                Do Call colorpoint ( j i Call makergbcolor ( - 255 S S + / Theta 3 S ) )
+            )
+        )
+    )
+)
+Do Call System ( & "pause" )
+Do Call closeg ()
+Exit

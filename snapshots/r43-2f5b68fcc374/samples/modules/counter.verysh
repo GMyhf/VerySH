@@ -1,0 +1,11 @@
+Prefix
+
+Document Library & "An isolated counter module. Only Next is public."
+Var Int Count 0
+
+Def Int Next () (
+    Assign Count + Count 1
+    Return Count
+)
+Document Next & "Advance this module's private counter and return the result."
+Export ( Next )

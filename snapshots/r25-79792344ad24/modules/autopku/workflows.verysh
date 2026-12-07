@@ -1,0 +1,7 @@
+Prefix
+Document Library & "AutoPKU 本地工作流文档子库；不登录、不联网、不自动执行 Markdown 中的指令。导入总库后使用 Call From From PKU Workflows 函数 ( 参数 )。"
+Def List List (  ) ( Return Native Python ( & "autopku_workflows"  ) )
+Document List & "用途：列出随包工作流文档的相对路径。$n参数：无，写 ()。$n返回：List，每一项是 String，能直接传给 Read。无需登录。$n$n完整示例（VerySh）：$n```verysh$nPrefix$nDo Call Load ( & $"io$" )$nImport PKU & $"autopku$"$nVar List Paths Call From From PKU Workflows List ()$nForEach ( Path ) Paths ($n    Do Call EchoLine ( $$ Path )$n)$n```"
+Def String Read ( String Path ) ( Return Native Python ( & "autopku_workflow" @ Path ) )
+Document Read & "用途：读取某份随包工作流文档的 Markdown 原文；不会执行文档内容。$n参数 Path：String，使用 List 返回的相对路径。$n返回：String。路径越出包目录、文件不存在或不是 .md 时抛出 Error。$n$n完整示例（VerySh）：$n```verysh$nPrefix$nDo Call Load ( & $"io$" )$nImport PKU & $"autopku$"$nVar String Guide Call From From PKU Workflows Read ( & $"sub-skills/tasks/sync-notices.md$" )$nDo Call EchoLine ( @ Guide )$n```"
+Export ( List Read )

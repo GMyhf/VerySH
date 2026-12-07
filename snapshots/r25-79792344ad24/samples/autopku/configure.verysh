@@ -1,0 +1,11 @@
+Prefix
+Do Call Load ( & "io" )
+Import PKU & "autopku"
+# Options 是 Map 配置表。这里只改变子命令超时，不创建文件、不登录、不联网。
+Var Map Options Map ( Pair & "timeout" 90 )
+Var Bool Accepted Call From PKU Configure ( Options )
+Do Call EchoLine ( $ Accepted )
+# 应输出 True。
+# config 是 pku3b init 创建的 TOML 登录配置的路径，可选。
+# 如需指定，请先在系统终端生成该文件，再改成实际路径并取消注释：
+# Do Call From PKU Configure ( Map ( Pair & "config" & "D:/PKU/cfg.toml" ) )

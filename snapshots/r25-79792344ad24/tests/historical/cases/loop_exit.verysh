@@ -1,0 +1,10 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int I
+For Sf 0 Ef 2 Vf I
+(
+Exit
+- Echo ( $ I )
+)
+- Echo ( & "AFTER" )
+Exit

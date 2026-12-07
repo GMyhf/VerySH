@@ -1,0 +1,15 @@
+Prefix
+Document Library & "Official OpenAI Python SDK 2.47.0. Configure OPENAI_API_KEY and OPENAI_MODEL locally."
+Def PythonObject CreateClient ( Map Options ) ( Return Native Python ( & "openai_client" Options ) )
+Def String Respond ( PythonObject Client Any Input Map Options ) ( Return Native Python ( & "openai_response" Client Input Options ) )
+Def PythonObject StartStream ( PythonObject Client Any Input Map Options ) ( Return Native Python ( & "openai_stream" Client Input Options ) )
+Def Any NextEvent ( PythonObject Stream Int TimeoutMs ) ( Return Native Python ( & "next_event" Stream TimeoutMs ) )
+Def Bool Cancel ( PythonObject Stream ) ( Return Native Python ( & "cancel" Stream ) )
+Def Bool Close ( PythonObject Object ) ( Return Native Python ( & "release" Object ) )
+Document Respond & "Responses API text output. Options may contain model and previous_response_id; credentials stay in the Python process."
+Document StartStream & "Start a background stream; NextEvent returns delta, completed, error or closed events."
+Export ( CreateClient Respond StartStream NextEvent Cancel Close )
+Document CreateClient & "Create the official SDK client. Credentials are read only from local OPENAI_API_KEY; no key option is accepted."
+Document NextEvent & "Poll one delta/completed/error/closed event with a timeout in milliseconds; Null means no event."
+Document Cancel & "Cancel the local HTTP stream and stop generating local stream events."
+Document Close & "Release a stream or close its OpenAI client."

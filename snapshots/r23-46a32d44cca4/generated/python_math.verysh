@@ -1,0 +1,9 @@
+Prefix
+Document Library & "Generated Python module: math; CPython 64-bit worker, UTF-8 values and explicit object handles."
+Def Any sqrt ( List Args Map Keywords ) ( Return Native Python ( & "invoke_path" & "math" List ( & "sqrt" ) Args Keywords ) )
+Document sqrt & "(x, /)$nReturn the square root of x."
+Def Any pow ( List Args Map Keywords ) ( Return Native Python ( & "invoke_path" & "math" List ( & "pow" ) Args Keywords ) )
+Document pow & "(x, y, /)$nReturn x**y (x to the power of y)."
+Def Any isclose ( List Args Map Keywords ) ( Return Native Python ( & "invoke_path" & "math" List ( & "isclose" ) Args Keywords ) )
+Document isclose & "(a, b, *, rel_tol=1e-09, abs_tol=0.0)$nDetermine whether two floating-point numbers are close in value.$n$n  rel_tol$n    maximum difference for being considered $"close$", relative to the$n    magnitude of the input values$n  abs_tol$n    maximum difference for being considered $"close$", regardless of the$n    magnitude of the input values$n$nReturn True if a is close in value to b, and False otherwise.$n$nFor the values to be considered close, the difference between them$nmust be smaller than at least one of the tolerances.$n$n-inf, inf and NaN behave similarly to the IEEE 754 Standard.  That$nis, NaN is not close to anything, even itself.  inf and -inf are$nonly close to themselves."
+Export ( sqrt pow isclose )

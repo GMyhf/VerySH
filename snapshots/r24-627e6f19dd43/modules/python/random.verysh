@@ -1,0 +1,11 @@
+Prefix
+Document Library & "Python random 常用随机操作。"
+Def Int Integer ( Int Minimum Int Maximum ) ( Return Native Python ( & "invoke_path" & "random" List ( & "randint" ) List ( Minimum Maximum ) Map () ) )
+Document Integer & "生成闭区间中的随机整数。"
+Def Any Choice ( List Values ) ( Return Native Python ( & "invoke_path" & "random" List ( & "choice" ) List ( Values ) Map () ) )
+Document Choice & "随机选择一项，空列表抛错。"
+Def List Shuffle ( List Values ) ( Return Native Python ( & "shuffle" Values ) )
+Document Shuffle & "返回打乱顺序的新列表。"
+Def Bool Seed ( Long Value ) ( Do Native Python ( & "invoke_path" & "random" List ( & "seed" ) List ( Value ) Map () ) Return True )
+Document Seed & "设置随机种子以便复现。"
+Export ( Integer Choice Shuffle Seed )

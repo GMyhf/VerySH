@@ -1,0 +1,11 @@
+Prefix
+Compile True
+
+Do Call Load ( & "io" )
+Do Call Load ( & "math" )
+Var Int I 0
+For Int I From 0 To 3 Step 1 (
+    Do Call Echo ( + $ I & " " )
+)
+Do Call Echo ( + & "sqrt(9)=" $ Call sqrt ( 9 ) )
+Exit

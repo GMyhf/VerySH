@@ -1,0 +1,10 @@
+Prefix
+Do Call Load ( & "io" )
+Import PKU & "autopku"
+Do Call EchoLine ( Call From PKU Version () )
+Do Call EchoLine ( $ Call From PKU Available () )
+# 不需要 Configure、executable 路径或 PATH 设置。
+# 已有账户配置自动复用；首次使用参见 login.verysh，通过 Login 函数登录。
+# 下面的调用会联网，请登录后按需取消注释：
+# Do Call EchoLine ( Call From From PKU Notices List ( False ) )
+# Do Call EchoLine ( $ Call From From PKU Courses Timetable () )

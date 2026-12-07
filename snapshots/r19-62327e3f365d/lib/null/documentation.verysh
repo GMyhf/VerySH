@@ -1,0 +1,4 @@
+Prefix
+# Documentation source embedded into this library at build time.
+Document Library & "Original ABC example plugin."
+Document ABC & "Original ABC example. Parameters: Int, Double, Double; returns Bool."

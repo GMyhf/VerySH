@@ -1,0 +1,16 @@
+Prefix
+# Documentation source embedded into this library at build time.
+Document Library & "Script worker threads use isolated variables. This library supplies bounded thread-safe String queues; load libraries before ThreadStart."
+Document Eeg & "Internal cleanup; all workers are joined before library cleanup."
+Document QueueClose & "QueueClose(queue) rejects new messages and wakes waiting consumers."
+Document QueueCreate & "QueueCreate(capacity) creates a bounded thread-safe String queue (1..4096 messages)."
+Document QueuePop & "QueuePop(queue,String destination,timeoutMs) waits 0..30000 ms. False preserves destination; closed queues drain existing messages."
+Document QueuePush & "QueuePush(queue,text) returns False if full or closed. Messages are copied; maximum 64 KiB."
+Document QueueRelease & "QueueRelease(queue) closes and invalidates the handle."
+Document ThreadStart & "ThreadStart(function, argument) starts a Def function with one String parameter in an isolated runtime. Returns a handle. Load DLLs first. Maximum 64 workers."
+Document ThreadJoin & "ThreadJoin(handle, timeoutMs) waits; -1 means until finished. Returns False on timeout."
+Document ThreadStop & "ThreadStop(handle) requests cooperative cancellation. Prefix execution and SleepMs observe it automatically."
+Document ThreadResult & "ThreadResult(handle) returns the completed function result as text; throws for worker errors or unfinished work."
+Document ThreadError & "ThreadError(handle) returns a completed worker error, or an empty String."
+Document ThreadStopping & "ThreadStopping() tests the current worker stop request."
+Document SleepMs & "SleepMs(milliseconds) sleeps 0..30000 ms; worker sleeps wake on cancellation."

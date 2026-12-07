@@ -1,0 +1,40 @@
+{
+  "snapshot": "R22",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "docs/licenses/trash-MIT.txt",
+    "editor/src/context_menu.ts",
+    "tests/studio_connection_check.ts"
+  ],
+  "removed": [],
+  "modified": [
+    "THIRD_PARTY.md",
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/src/filesystem.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/blocks.ts",
+    "editor/src/compact.ts",
+    "editor/src/explorer.ts",
+    "editor/src/main.ts",
+    "editor/src/program.ts",
+    "editor/src/style.css",
+    "tests/compact_blocks_check.ts",
+    "tests/library_tree_check.ts"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 3,
+    "removed": 0,
+    "modified": 21,
+    "identical": 325
+  }
+}

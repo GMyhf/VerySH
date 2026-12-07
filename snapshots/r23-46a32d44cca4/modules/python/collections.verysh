@@ -1,0 +1,7 @@
+Prefix
+Document Library & "常用集合处理。"
+Def List Unique ( List Values ) ( Return Native Python ( & "unique" Values ) )
+Document Unique & "对可哈希值去重并保持首次出现顺序。"
+Def Map Frequencies ( List Values ) ( Return Native Python ( & "frequencies" Values ) )
+Document Frequencies & "统计字符串列表中各项出现次数。"
+Export ( Unique Frequencies )

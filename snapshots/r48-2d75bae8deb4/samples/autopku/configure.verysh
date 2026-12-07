@@ -1,0 +1,5 @@
+Prefix
+Do Call Load ( & "io" )
+Import PKU & "autopku"
+# Configure 是可选的，这里只改超时，不登录、不联网。
+Do Call EchoLine ( $ Call From PKU Configure ( Map ( Pair & "timeout" 90 ) ) )

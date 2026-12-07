@@ -1,0 +1,51 @@
+#ifndef VERYSH_LANGUAGE_DOCS_H
+#define VERYSH_LANGUAGE_DOCS_H
+static const char* LanguageSyntaxDocumentation=R"VERYSH(
+VerySh 基础语法（括号列表）
+Prefix：源文件头。仅支持当前列表语法，文件头独占一行。
+Compile True：可选编译头，紧接 Prefix；生成独立 EXE。
+( ... )：不定长度列表，() 为空。列表以空白分隔，不用逗号。
+括号不表示算术分组，也不自动创建作用域；* + A B - C D 是前缀计算。
+Var Int X 0 / Assign X + X 1：声明与赋值。基础类型 Bool Char Int Double String。
+Var Int @ Grid [ 8 , 6 ] / Grid [ 1 , 2 ]：数组维度、索引保留方括号。
+Do Call 函数 ( 实参 ... )：求值并丢弃结果；表达式中的调用仍必须写 Call。
+Def Int Add ( Int A Int B ) ( Return + A B )：参数列表、函数体列表。
+Call Add ( 2 3 )：调用参数数量须符合函数签名，列表不意味着任意实参。
+If 条件 ( 真分支语句 ... ) ( 假分支语句 ... )：空分支使用 ()。
+While 条件 ( 语句 ... ) / Scope ( 局部语句 ... )。
+For Int I From 0 To 10 Step 1 ( 语句 ... )：左闭右开，Step 默认 1，不可为零。
+For 边界与步长求值一次，循环变量局部可见，负步长递减。
+Break 退出最近循环，Gap 继续下一轮（For 会推进计数器）。
+Return 表达式：从函数返回；Exit 结束顶层程序；Nop 为空语句。
+Import & "relative/file.verysh"：相对当前文件导入、去重、检查循环引用。
+& "文本" / @ S / $ 表达式：字符串字面量、变量和转文字；+ 连接字符串。
+转义：$n 换行、$t 制表、$$ 美元、$" 引号。# 行注释，## 成对注释。
+
+Struct Vec2 ( Field Int X Field Int Y )：值结构体，字段默认零值。
+Var Vec2 P New Vec2 ( 2 3 ) / New Vec2 ()：构造参数或全部默认值。
+Class Counter (
+ Private Field Int Value
+ Init ( Int Start ) ( Assign Member Value Self Start )
+ Public Def Int Add ( Int N ) (
+  Assign Member Value Self + Member Value Self N
+  Return Member Value Self
+ )
+)
+Var Counter C New Counter ( 10 ) / Call Member Add C ( 2 )：类实例与方法。
+Member 字段 对象 / Assign Member 字段 对象 值：字段访问与赋值。
+Self 当前对象；类按引用传递。Public/Protected/Private 控制访问。
+Class Child Extends Parent ( ... )：单继承；Override Def 显式重写。
+Call Member 方法 Base ( 实参 )：基类调用；基类 Init 当前要求无参数。
+Null / IsNull 对象 / IsA 类型 对象：空引用与类型判断。
+
+Document 名称 & "说明、参数和示例"：在库自身源文件中注册文档。
+Document Library & "库说明"：库级文档；库内方法说明自动按类名限定。
+Call Help ( & "名称" ) 显示，Call Doc ( & "名称" ) 返回说明。
+Library & "calc" / Export Add：vwtcc --dll calc.verysh 编译插件 DLL。
+DLL 对外使用基础类型，内部可使用类、结构体、Import 和其它库。
+Call Load ( & "io" )：合并输入输出库，console/output 是库名别名。
+REPL：vwtcc --repl；列表自动续行，:abort 放弃输入，:syntax 查看本页。
+历史与上下键、Tab 补全可用；同名 Def 更新全局函数，已有调用使用最新定义。
+旧按行写法、EndDef/EndClass/EndStruct、=-=、独立 Else 和隐式调用已移除。
+)VERYSH";
+#endif

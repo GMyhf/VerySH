@@ -1,0 +1,23 @@
+# Project: teasyx
+# Compatible with Dev-C++ 5.x project builds.
+CPP = g++.exe
+OBJ = main.o
+BIN = ../teasyx.dll
+CXXFLAGS = -m32 -std=c++11 -O2 -ffunction-sections -fdata-sections -finput-charset=GBK -fexec-charset=GBK -DBUILDING_DLL=1 -I../../third_party/easyx/include
+LIBS = -m32 -static-libgcc -static-libstdc++ -s -Wl,--gc-sections -lgdi32 -lmsimg32 -lole32 -loleaut32 -luuid -lcomdlg32 -lwinmm -luser32 -lshell32
+.PHONY: all clean sdk
+all: $(BIN)
+clean:
+	rm.exe -f $(OBJ) $(BIN)
+$(BIN): $(OBJ) ../../third_party/easyx/lib_mingw_492/x86/libeasyx.a
+	$(CPP) -shared $(OBJ) ../../third_party/easyx/lib_mingw_492/x86/libeasyx.a -o $(BIN) $(LIBS)
+sdk:
+	python ../../tools/fetch_easyx.py
+../../third_party/easyx/lib_mingw_492/x86/libeasyx.a ../../third_party/easyx/include/easyx.h ../../third_party/easyx/include/graphics.h: | sdk
+main.o: main.cpp bridge.h bindings.inc standard_streams.h ../../plugin.h ../../third_party/easyx/include/easyx.h ../../third_party/easyx/include/graphics.h Makefile.win | sdk
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+../../.cache/library-docs/teasyx.inc: documentation.verysh ../../tools/library_docs.py
+	python ../../tools/library_docs.py
+
+main.o: ../../.cache/library-docs/teasyx.inc

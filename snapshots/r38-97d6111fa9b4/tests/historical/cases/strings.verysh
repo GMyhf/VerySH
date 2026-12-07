@@ -1,0 +1,5 @@
+- Load ( & "output" )
+- Load ( & "math" )
+- Echo ( + & "hello " & "world" )
+- Echo ( & "|$n$t$$$"" )
+Exit

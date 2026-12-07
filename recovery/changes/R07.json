@@ -1,0 +1,38 @@
+{
+  "snapshot": "R07",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "io_abi.h"
+  ],
+  "removed": [],
+  "modified": [
+    "Makefile.win",
+    "docs/LIBRARIES.md",
+    "docs/OBJECTS.md",
+    "docs/VALIDATION.md",
+    "language_docs.h",
+    "lib/io/Makefile.win",
+    "lib/io/main.cpp",
+    "lib/math/main.cpp",
+    "lib/opengl3d/main.cpp",
+    "lib/teasyx/main.cpp",
+    "lib/threads/documentation.verysh",
+    "lib/threads/main.cpp",
+    "lib/websocket2/main.cpp",
+    "main.cpp",
+    "native.cpp",
+    "objects.cpp",
+    "prefix.cpp",
+    "samples/libraries/counters.verysh",
+    "samples/modules/actors.verysh",
+    "samples/objects.verysh",
+    "tests/object_library_check.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 1,
+    "removed": 0,
+    "modified": 21,
+    "identical": 128
+  }
+}

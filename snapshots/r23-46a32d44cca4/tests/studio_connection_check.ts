@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as Blockly from '../editor/node_modules/blockly/index.js';
+import {serialized,readShape,readStatement,attachDependencies,type PrefixBlock} from '../editor/src/blocks';
+import {programState,programSource,appendToProgram,type ProgramBlock} from '../editor/src/program';
+import {documentShape,render} from '../editor/src/model';
+const w=new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync('editor/public/verysh_syntax.wasm')),{}).exports as any;
+function parse(source:string){const b=new TextEncoder().encode(source),p=w.vsh_alloc(b.length);new Uint8Array(w.memory.buffer,p,b.length).set(b);const r=w.vsh_parse(p,b.length),n=w.vsh_result_length();try{return JSON.parse(new TextDecoder().decode(new Uint8Array(w.memory.buffer,r,n)));}finally{w.vsh_free(p,b.length);w.vsh_free(r,n);}}
+process.on('uncaughtException',error=>{console.error(error.message);process.exitCode=1;});
+const ws=new Blockly.Workspace();const make=(s:string)=>Blockly.serialization.blocks.append(serialized(documentShape(parse(s)).children[0]),ws) as PrefixBlock;
+const root=Blockly.serialization.blocks.append(programState(parse('Prefix\nImport glut & "glut.verysh"\n'),serialized),ws) as ProgramBlock;
+const source=()=>programSource(root,readStatement);const call=make('Call From glut Window ( & "中文" 640 480 3 3 )');
+call.dependency={path:'glut.verysh',alias:'glut'};
+assert.ok(ws.connectionChecker.canConnect(root.getInput('item1')!.connection,call.previousConnection,false));
+appendToProgram(call,root);attachDependencies(root,parse);call.refreshRole();assert.equal(call.getFieldValue('contextRole'),'Do');assert.ok(source().includes('Do Call From glut Window'));assert.equal(source().match(/Import glut/g)?.length,1);assert.ok(parse(source()).ok);
+const variable=make('Var Int WindowId + 1 2');appendToProgram(variable,root);const input=variable.getInput('slot_2')!.connection!;input.targetBlock()!.dispose(false);call.unplug();input.connect(call.previousConnection!);call.refreshRole();assert.equal(call.getFieldValue('contextRole'),'');assert.ok(source().includes('Var Int WindowId Call From glut Window'));assert.ok(!source().includes('Do Call From glut Window'));assert.ok(!ws.connectionChecker.canConnect(input,root.getInputTargetBlock('item0')!.previousConnection,false));
+const fn=make('Def Int Main () ( Nop Return 0 )');appendToProgram(fn,root);const body=fn.getInput('slot_3_0')!.connection!;body.targetBlock()!.dispose(false);call.unplug();input.connect(make('0').previousConnection!);body.connect(call.previousConnection!);assert.ok(source().includes('( Do Call From glut Window'));assert.ok(parse(source()).ok);
+const commented='Do # 执行注释\n Call From glut Window ( & "中文😀" 1 2 3 3 )';const explicit=make(commented);assert.equal(render(readStatement(explicit)),commented);assert.ok(!render(readShape(explicit)).startsWith('Do'));const saved=Blockly.serialization.blocks.save(explicit)!;const restored=Blockly.serialization.blocks.append(saved,new Blockly.Workspace()) as PrefixBlock;assert.equal(render(readStatement(restored)),commented);
+const before=source();const savedRoot=programState(parse(before),serialized);const roundtrip=Blockly.serialization.blocks.append(savedRoot,new Blockly.Workspace()) as ProgramBlock;assert.equal(programSource(roundtrip,readStatement),before);
+fs.mkdirSync('.cache/studio-context-fixture/Workspace',{recursive:true});fs.writeFileSync('.cache/studio-context-fixture/Workspace/main.verysh','Prefix\nImport glut & "glut.verysh"\n');fs.writeFileSync('.cache/studio-context-fixture/Workspace/.verysh-layout.json',JSON.stringify({layoutVersion:4,active:'main.verysh',openFiles:['main.verysh'],layouts:[['main.verysh',{program:{x:20,y:20},loose:{x:360,y:160,state:{...serialized(documentShape(parse('Call From glut Window ( & "" 0 0 0 0 )')).children[0]),id:'loose-window',x:360,y:160}}}]]}));
+console.log('Raw Call to Prefix/body, value reuse, real connection checks, automatic Do/import, comments and text roundtrip passed.');
+ws.dispose();

@@ -1,0 +1,26 @@
+Prefix
+
+Do Call Load ( & "io" )
+
+Def Int Sum ( Int Limit ) (
+    Var Int Total 0
+    For Int I From 0 To Limit (
+        Assign Total + Total I
+    )
+    Return Total
+)
+
+(
+    Var Int Answer Call Sum ( 5 )
+    Do Call EchoLine ( + & "sum=" $ Answer )
+)
+Do Call Require ( == Answer 10 & "A statement list must not introduce a scope" )
+
+For Int I From 3 To 0 Step -1 (
+    Do Call EchoLine ( $ I )
+)
+
+Scope (
+    Var String Message & "ready"
+    Do Call EchoLine ( @ Message )
+)

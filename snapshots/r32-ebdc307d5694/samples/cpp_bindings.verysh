@@ -1,0 +1,12 @@
+Prefix
+Do Call Load ( & "io" )
+Import Cpp & "../generated/sample_cpp/module.verysh"
+Var NativeObject C Call From Cpp Counter_Create ( 10 )
+Do Call EchoLine ( $ Call From Cpp Counter_Add ( C 5 ) )
+Var Map P Call From Cpp Point_Make ( 3 4 )
+Do Call EchoLine ( $ Call From Cpp LengthSquared ( P ) )
+Var Map Scaled Call From Cpp Scale ( List ( 1 2 3 ) 3 )
+Do Call EchoLine ( $ MapGet Scaled & "Data" )
+Def Int Twice ( Int N ) ( Return * N 2 )
+Do Call EchoLine ( $ Call From Cpp Apply ( 21 Function Twice ) )
+Do Call From Cpp Release ( C )

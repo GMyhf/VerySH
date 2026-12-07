@@ -1,0 +1,8 @@
+- Load ( & "output" )
+Var Int X
+Assign X + 2 3
+If == X 5
+(
+- Echo ( & "ARITHMETIC_OK" )
+)
+Exit

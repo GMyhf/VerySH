@@ -1,0 +1,7 @@
+Prefix
+
+Do Call Load ( & "io" )
+Do Call Load ( & "math" )
+Do Call Help ( & "ReadLine" )
+Do Call Echo ( Call Doc ( & "sqrt" ) )
+Exit

@@ -1,0 +1,10 @@
+- Load ( & "output" )
+- Load ( & "math" )
+- Echo ( $ + 2 3 )
+- Echo ( & "|" )
+- Echo ( $ - 10 * 2 3 )
+- Echo ( & "|" )
+- Echo ( $ / 7 2 )
+- Echo ( & "|" )
+- Echo ( $ / 7.0 2 )
+Exit

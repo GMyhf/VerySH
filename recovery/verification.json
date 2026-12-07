@@ -1,0 +1,34 @@
+{
+  "original_object_count": 1549,
+  "original_objects_covered": 1549,
+  "original_object_hashes_checked": true,
+  "snapshot_trees_preserved_exactly": 49,
+  "original_pack_bytes": 9064016,
+  "original_pack_sha256": "67fc286874ee09aa57341b45ba7f1a5d5665bdd46140e862c7170e4d37ef8bf1",
+  "main_baseline": "563b20e39d13b71035ed4b4a40cf51f9c7df1ad7",
+  "main_and_index_unchanged": true,
+  "historical_programs_built_or_run": false,
+  "secret_pattern_matches": 0,
+  "scope_of_secret_check": "Common credential formats and private-key markers in all original blobs; not a proof of absence of every sensitive value.",
+  "extraction_checks": [
+    {
+      "snapshot": "R01",
+      "version": null,
+      "files": 91,
+      "all_file_hashes_match": true,
+      "existing_output_refused": true
+    },
+    {
+      "snapshot": "R49",
+      "version": "0.7.21",
+      "files": 543,
+      "all_file_hashes_match": true,
+      "existing_output_refused": true
+    },
+    {
+      "loose_blob": "3681f5e904b96188cbfba34708c21d126f6623f7",
+      "declared_version": "0.6.0",
+      "hash_matches": true
+    }
+  ]
+}

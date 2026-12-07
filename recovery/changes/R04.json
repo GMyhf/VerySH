@@ -1,0 +1,52 @@
+{
+  "snapshot": "R04",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "docs/NETWORKING.md",
+    "docs/PREFIX.md",
+    "lib/opengl3d/Makefile.win",
+    "lib/opengl3d/main.cpp",
+    "lib/support.h",
+    "lib/threads/Makefile.win",
+    "lib/threads/main.cpp",
+    "lib/websocket2/Makefile.win",
+    "lib/websocket2/main.cpp",
+    "prefix.cpp",
+    "samples/modules/numbers.verysh",
+    "samples/prefix.verysh",
+    "samples/tanks/README.md",
+    "samples/tanks/client.verysh",
+    "samples/tanks/network.verysh",
+    "samples/tanks/play.ps1",
+    "samples/tanks/render.verysh",
+    "samples/tanks/rules.verysh",
+    "samples/tanks/server.verysh",
+    "tests/prefix_network_check.py",
+    "tests/tanks_check.py",
+    "tools/build_tanks.ps1"
+  ],
+  "removed": [],
+  "modified": [
+    "Makefile.win",
+    "README.md",
+    "THIRD_PARTY.md",
+    "VeryShG.dev",
+    "build.ps1",
+    "compiler.cpp",
+    "docs.cpp",
+    "docs.h",
+    "docs/VALIDATION.md",
+    "main.cpp",
+    "native.cpp",
+    "native.h",
+    "package.cpp",
+    "verysh.h"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 22,
+    "removed": 0,
+    "modified": 14,
+    "identical": 92
+  }
+}

@@ -1,0 +1,11 @@
+Prefix
+Document Library & "Python 时间与日期基础。"
+Def Double Unix (  ) ( Return Native Python ( & "invoke_path" & "time" List ( & "time" ) List (  ) Map () ) )
+Document Unix & "当前 Unix 秒数。"
+Def String Now (  ) ( Return Native Python ( & "time_now"  ) )
+Document Now & "本地日期时间的 ISO 字符串。"
+Def Bool Sleep ( Double Seconds ) ( Do Native Python ( & "invoke_path" & "time" List ( & "sleep" ) List ( Seconds ) Map () ) Return True )
+Document Sleep & "暂停指定秒数。"
+Def String Format ( Double Timestamp String Pattern ) ( Return Native Python ( & "time_format" Timestamp @ Pattern ) )
+Document Format & "用 strftime 格式输出时间。"
+Export ( Unix Now Sleep Format )

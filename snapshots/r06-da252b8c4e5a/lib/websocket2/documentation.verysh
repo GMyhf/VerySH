@@ -1,0 +1,11 @@
+Prefix
+# Documentation source embedded into this library at build time.
+Document Library & "RFC6455 text WebSockets over Winsock2. IPv4 ws:// only. Supports masking, fragmented text, ping/pong and close. No TLS or automatic reconnection."
+Document Eeg & "Internal library cleanup."
+Document WsAccept & "WsAccept(listener,timeoutMs) returns a connection or 0 on accept timeout. An accepted HTTP handshake has at least 1000 ms to complete."
+Document WsAlive & "WsAlive(connection) reports known connection state; call WsReceive to process remote close frames."
+Document WsClose & "WsClose(handle) closes and releases a listener or connection. All remaining sockets close on unload."
+Document WsConnect & "WsConnect(wsUrl,timeoutMs) opens an RFC6455 text connection over IPv4. ws:// only, no TLS. DNS uses system resolution."
+Document WsListen & "WsListen(bindIPv4,port) creates a WebSocket listener. Empty address binds all interfaces; use 127.0.0.1 for local tests."
+Document WsReceive & "WsReceive(connection,String destination,timeoutMs) receives one complete text message. False on timeout/close preserves destination. 0 polls. Supports fragmentation and ping/pong."
+Document WsSend & "WsSend(connection,text) sends a GBK String as UTF-8. Maximum 65535 UTF-8 bytes; send timeout 3000 ms."

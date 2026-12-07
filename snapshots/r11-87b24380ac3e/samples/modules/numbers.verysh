@@ -1,0 +1,9 @@
+Prefix
+
+Def Int Factorial ( Int N ) (
+    If <= N 1 (
+        Return 1
+    ) (
+        Return * N Call Factorial ( - N 1 )
+    )
+)

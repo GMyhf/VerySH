@@ -1,0 +1,104 @@
+{
+  "functions": [
+    {
+      "name": "LengthSquared",
+      "parameters": [
+        "p"
+      ],
+      "result": "double",
+      "cpp": "LengthSquared",
+      "annotations": {}
+    },
+    {
+      "name": "Scale",
+      "parameters": [
+        "Data",
+        "Count"
+      ],
+      "result": "void",
+      "cpp": "Scale",
+      "annotations": {
+        "parameters": {
+          "Data": {
+            "buffer": "inout",
+            "element": "float",
+            "length": "Count",
+            "ownership": "borrowed"
+          }
+        }
+      }
+    },
+    {
+      "name": "Apply",
+      "parameters": [
+        "Value",
+        "Callback"
+      ],
+      "result": "int",
+      "cpp": "Apply",
+      "annotations": {
+        "parameters": {
+          "Callback": {
+            "callback": {
+              "parameters": [
+                "int"
+              ],
+              "result": "int",
+              "lifetime": "call"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "AddLong",
+      "parameters": [
+        "a",
+        "b"
+      ],
+      "result": "long long",
+      "cpp": "AddLong",
+      "annotations": {}
+    },
+    {
+      "name": "Counter_Create",
+      "parameters": [
+        "initial"
+      ],
+      "result": "Counter *",
+      "cpp": "Counter",
+      "annotations": {}
+    },
+    {
+      "name": "Counter_Add",
+      "parameters": [
+        "Object",
+        "n"
+      ],
+      "result": "int",
+      "cpp": "Counter::Add",
+      "annotations": {}
+    },
+    {
+      "name": "Counter_Get",
+      "parameters": [
+        "Object"
+      ],
+      "result": "int",
+      "cpp": "Counter::Get",
+      "annotations": {}
+    },
+    {
+      "name": "Point_Make",
+      "parameters": [
+        "X",
+        "Y"
+      ],
+      "result": "Map",
+      "cpp": "Point"
+    }
+  ],
+  "unsupported": [],
+  "clang": "D:\\Code\\Android\\Sdk\\ndk\\28.2.13676358\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe",
+  "header": "D:\\Work\\Works\\rea\\analysis\\verysh\\recovered\\samples\\cpp\\counter.hpp"
+}

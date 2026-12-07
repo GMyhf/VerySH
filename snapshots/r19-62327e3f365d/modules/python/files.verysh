@@ -1,0 +1,13 @@
+Prefix
+Document Library & "UTF-8 文本文件操作，调用结束后自动关闭文件。"
+Def String ReadText ( String Path ) ( Return Native Python ( & "read_text" @ Path ) )
+Document ReadText & "读取 UTF-8 文本。"
+Def Bool WriteText ( String Path String Text ) ( Return Native Python ( & "write_text" @ Path @ Text ) )
+Document WriteText & "写入 UTF-8 文本，已有文件会被覆盖。"
+Def Bool AppendText ( String Path String Text ) ( Return Native Python ( & "append_text" @ Path @ Text ) )
+Document AppendText & "追加 UTF-8 文本。"
+Def List ListDirectory ( String Path ) ( Return Native Python ( & "list_directory" @ Path ) )
+Document ListDirectory & "返回排序后的目录项名称。"
+Def Bool MakeDirectory ( String Path ) ( Return Native Python ( & "make_directory" @ Path ) )
+Document MakeDirectory & "递归创建目录；已有目录视为成功。"
+Export ( ReadText WriteText AppendText ListDirectory MakeDirectory )

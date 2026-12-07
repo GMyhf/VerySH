@@ -1,0 +1,126 @@
+# VeryShG：脚本解释器与轻量 x86 编译器
+
+直接用 Dev-C++ 打开根目录的 **`VeryShG.dev`**。主程序由 `main.cpp`、`verysh.h` 和共用插件接口
+`plugin.h` 组成，保留了 N_Read、N_Var、N_Level、N_Poccess、N_EXE 的类名、按行解释和前缀表达式。
+每个 DLL 各有一个独立项目。解释模式保留按行执行和递归前缀求值，并缓存词元、块边界和插件签名。
+编译模式内置小型 x86 代码生成器及运行时模板，使用者无需安装外部编译器。
+
+```text
+VeryShG.dev             主解释器项目，生成 vwtcc.exe
+main.cpp               主解释器实现
+verysh.h               类型、变量、读取器、层次和执行器
+plugin.h               与原包兼容的插件调用接口
+lex.h                  按行拥有的词元缓存与读取游标
+compiler.cpp           脚本解析与 x86 机器码生成
+native.cpp             本机代码与解释器共用的值、变量和插件语义
+package.cpp            EXE 生成、DLL 打包、子进程和清理
+lib/
+  math/math.dev        数学函数
+  output/output.dev    输出、文本、语音
+  dailysystem/dailysystem.dev  系统与键鼠函数
+  teasyx/teasyx.dev    图形接口
+  null/null.dev        原包 eg.zip 中的 ABC 示例
+  *.dll                各项目的编译产物
+samples/               可运行示例
+build.ps1              可选的一键编译脚本
+```
+
+## 在 Dev-C++ 中使用
+
+1. 打开 `VeryShG.dev`，选择“编译并运行”。项目通过自定义 `Makefile.win` 构建内置运行时资源，默认运行 `samples/demo.verysh`。
+2. 若修改某个 DLL，就打开该 DLL 自己的 `.dev` 项目编译。产物会输出到上一级的 `lib/*.dll`。
+3. DLL 本身不直接运行；返回主解释器项目，用脚本调用它即可。
+4. 运行目录应为本工程根目录，因为原来的 Load 函数按 `./lib/名称.dll` 加载插件。
+
+源码及 `.dev` 均为 **GBK / Windows 中文 ANSI**，编译器输入和执行字符集也指定为 GBK。
+编辑器打开源码时选择 GBK；不要把它当 UTF-8 再保存。此 Markdown 说明文件是 UTF-8。
+所有工程都显式指定 `-m32`，主程序、DLL 及其标准库 ABI 必须兼容。
+
+本次使用本机 Dev-C++ 所带 MinGW 4.9.2，已执行主程序和每个 DLL 的独立 Makefile 构建。
+另有不依赖 IDE 的编译方式：
+
+```powershell
+.\build.ps1 -Compiler 'D:\Code\Dev-Cpp\MinGW64\bin\g++.exe'
+.\vwtcc.exe samples\demo.verysh
+```
+
+## 编译为独立 EXE
+
+在第一个有效语句处声明编译模式，前面可以有空行及注释：
+
+```text
+Var Bool Compile = True
+- Load ( & "output" )
+- Load ( & "math" , False )
+- Echo ( $ sqrt ( 9 ) )
+Exit
+```
+
+运行 `vwtcc.exe demo.verysh` 后，生成同目录的 `demo.exe` 并立即运行；
+也可以使用 `vwtcc.exe --compile-only demo.verysh` 只生成文件。生成物运行时无需源脚本或 VeryShG。
+未声明编译开关或声明为 `False` 时采用解释模式。开关只在文件开头生效，后续赋值不切换执行方式。
+
+`Load` 的第二个可选布尔参数控制 DLL 打包，省略时跟随最初的 `Compile` 设置：
+
+- 编译模式中的 `- Load ( & "output" )` 将 `output.dll` 打包进 EXE。
+- `- Load ( & "math" , False )` 保留外置加载，仍按原来的 `./lib/名称.dll` 规则查找。
+- 只有外置加载允许动态库名。打包库名必须是字面量且不含路径；打包参数必须是 `True`、`False` 或初始 `Compile` 值，属于构建设置。
+- 解释模式下显式要求打包会报错，不会忽略参数。
+
+编译器读取 DLL 的 PE32 导入表，递归收集本地非系统依赖，不在构建时执行插件。
+系统 DLL 仍由 Windows 提供。延迟导入 DLL 暂不支持打包，可以选择外置加载。
+已打包 DLL 在运行时释放到独立临时目录，执行对应 `Load` 时才初始化，卸载后清理。
+清理失败会保留文件并报告位置；强制终止生成程序时可能留下临时文件。
+
+生成物包含预先生成的 x86 机器码和共享运行时，不包含字节码解释循环或通用 C++ 编译工具链。
+变量、动态类型运算、字符串及 DLL ABI 由共享辅助函数处理，分支和循环生成为本机跳转。
+这并不意味着每种脚本都比解释模式更快；短脚本还需要承担编译、打包和进程启动开销。
+
+编译失败不会运行旧 EXE；同名文件只有在可验证为同一源路径的本工具产物时才会更新。
+载荷保存版本、长度、源码位置和 SHA-256 校验，校验用于发现损坏，不是发布者身份认证。
+编译模式会预先解析整个脚本，错误可能比解释模式更早出现；编译器的嵌套深度上限为 256。
+
+## 验证与性能测量
+
+```powershell
+python tests/check.py
+python tests/native_check.py
+python tests/benchmark.py --baseline .cache/baseline/vwtcc.exe
+```
+
+`native_check.py` 验证解释执行、编译后运行、独立 EXE、引用参数及重注册、打包和清理失败等场景。
+`benchmark.py` 需要自行保留优化前的基线 EXE，分别测量解释、EXE 运行、只编译和编译后运行。
+结果保存在 `.cache/`，包含首次与重复启动的耗时、进程族 CPU 时间及 Windows Job 峰值提交内存；
+首次启动不代表清空了操作系统文件缓存，工作集内存及 agent token 未测量。
+本机测量记录见 [PERFORMANCE.md](PERFORMANCE.md)。
+
+## 简单例子
+
+```text
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int I
+For Sf 0 Ef 3 Step 1 Vf I
+(
+    - Echo ( + $ I & " " )
+)
+- Echo ( + & "sqrt(9)=" $ sqrt ( 9 ) )
+Exit
+```
+
+仍保留原来的空格分隔语法；字符串以 `& "..."` 表示，字符串变量用 `@ Name`，数值转字符串用 `$`。
+字符串中的换行、制表符、美元符号分别是 `$n`、`$t`、`$$`。
+
+## 恢复基线的验证与边界
+
+- 34 组脚本与原 EXE 输出一致，包含类型转换、中文、数组、嵌套循环和插件引用参数。
+- 五个 DLL 均能重新编译；null 的 ABC 调用、图形像素读回和图形脚本已通过检查。
+- 原包完整 `easyx.verysh` 示例已运行成功。
+- 二进制及原始反编译证据另存于上一层分析目录，不混入这个维护工程。
+
+这是根据符号、反编译结果、现存 DLL 源码和运行对照重建的可维护源码，不能逐字还原原始注释、
+局部变量名和文件划分。具体兼容行为和必要修正见 [RECOVERY.md](RECOVERY.md)。
+
+图形 DLL 默认带有本项目所需六个 EasyX 接口的 Win32 实现，可以独立编译。
+它不是原始 EasyX 第三方库。若仍保留兼容的 32 位 EasyX SDK，可在 teasyx 项目添加
+`-DVERYSH_USE_EXTERNAL_EASYX`，并配置 SDK 头文件路径和原来的 `libeasyx.a`。

@@ -1,0 +1,32 @@
+Prefix
+
+Struct Vec2 (
+    Field Int X
+    Field Int Y
+)
+Document Vec2 & "A value position. Assigning Vec2 copies X and Y."
+Class Actor (
+    Protected Field Vec2 Position
+    Public Def String Name () ( Return & "Actor" )
+    Public Def Vec2 GetPosition () ( Return Member Position Self )
+)
+Class Tank Extends Actor (
+    Private Field Int Health
+    Init ( Int X Int Y ) (
+        Assign Member Position Self New Vec2 ( X Y )
+        Assign Member Health Self 3
+    )
+    Public Override Def String Name () ( Return & "Tank" )
+    Public Def Int Move ( Int DX Int DY ) (
+        Assign Member X Member Position Self + Member X Member Position Self DX
+        Assign Member Y Member Position Self + Member Y Member Position Self DY
+        Return 0
+    )
+    Public Def Int Hit ( Int Damage ) (
+        Assign Member Health Self - Member Health Self Damage
+        Return Member Health Self
+    )
+    Document Move & "Move the tank by DX,DY. The inherited position is Protected. Example: Call Member Move TankObject ( 4 0 )."
+    Document Hit & "Subtract Damage from private Health and return the remaining health."
+)
+Document Tank & "A reference object derived from Actor, with encapsulated health and polymorphic Name."

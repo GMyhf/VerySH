@@ -1,0 +1,39 @@
+# VerySh Studio 0.7.3
+
+运行 `verysh-studio.exe` 打开本地编辑器。Windows 需要 WebView2；安装包可在缺少运行时时下载它。
+
+便携目录中的主要入口：
+
+```powershell
+.\verysh-studio.exe
+.\runtime\vwtcc.exe --repl
+.\runtime\vwtcc.exe .\runtime\samples\closures.verysh
+.\runtime\vwtcc.exe .\runtime\samples\freeglut.verysh
+.\verysh-studio.exe --serve --web .\website --port 32123
+```
+
+本地网页地址为 `http://127.0.0.1:32123/`。单独部署 website 目录可离线编辑、导入/导出项目；编译与执行需使用上述本地服务的同源界面。
+
+含 Python 的分发会优先使用 `runtime/python/python.exe`，是独立的 64 位 CPython，官方 OpenAI SDK 固定 2.47.0。也可通过 `VERYSH_PYTHON` 指定外部 64 位解释器。AI 支持显式配置或环境变量；“OpenAI · 本地配置”模板在 settings.verysh 中填写 key、模型和地址。空白分发只有占位符。
+
+现代绘图示例需要支持 OpenGL 3.3 的驱动。x86 编译器放在 `runtime/x86/`，可以从 x64 编译服务选择 `Target X86`。
+
+完整接口见 `runtime/docs/NEXT_STAGE.md`；实际检查见 `runtime/docs/VALIDATION.md`。新产物不兼容旧载荷与旧语法。项目文件、布局和凭据均不包含在空白编辑器分发中。
+
+编辑器工作区、积木编辑、项目模板和实时诊断见同目录 `STUDIO.md`。主题、面板布局会记住上次选择。标准便携包不含 Python；`VerySh-Studio-portable-python.zip` 附独立 Python 工作进程。
+
+Python 总库与使用示例见 `runtime/docs/PYTHON_LIBRARY.md`，示例位于 `runtime/samples/python/`。
+
+0.6 新增可展开的库/子库积木树、自动导入与文档提示；system 环境变量接口；无需环境变量的 OpenAI 模板；AutoPKU 包和 pku3b 命令。详见 runtime/docs/AUTOPKU.md。
+
+统一 C++ 运行时、Linux 本地服务包及 macOS 构建入口见 runtime/docs/CROSS_PLATFORM.md。Windows/Linux 的语言与动态导出使用同一实现；Windows 专用系统库及未验证环境在文档中单独列出。
+
+0.7 使用统一 C++ IR 运行时，载荷升级为 7（C ABI 仍为 2）。Linux 使用相同语言模型与动态导出；运行核心语言不再需要 Node/Python。独立 Python 解释器已从源码与活动分发移除。
+
+发布目录按产物类别只保留当前版本。发布脚本会清理旧安装包、旧发布备份和过期网页资源，不再创建历史便携目录或 SDK 副本；编译依赖缓存继续复用。可用 `tools/clean_releases.ps1` 单独清理，或加 `-WhatIf` 预览。
+
+0.7.1 修复资源管理器与本地项目操作：按需展开真实目录，显示普通文本、图片与二进制资源；支持 GB18030 和带 BOM 的 UTF-16/UTF-8。新建项目与保存已有文件分离，重名保留输入并显示行内提示；保存冲突先确认。Prefix 根新增 − 删减位置/末尾子树，右键可删除指定整条语句及子树；每行只保留顺序编号，右键或 Alt+↑/↓ 排序，支持撤销与文本同步。
+
+0.7.2 新增资源管理器右键菜单、F2 重命名与 Delete 移到回收站，文件夹操作同步标签页和未保存缓冲；修正表达式无法接入 Prefix 的连接规则，语句位置自动生成 Do，提供右键接入末尾。
+
+0.7.3：资源复制/剪切/粘贴与拖拽传输、Import 路径重构、根目录与完整位置、最近项目、语句右键帮助、统一 Codicons；构建完成自动显示产物，并修复 Windows 相对模块导入的长路径问题。

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readSession,restoreSession,type StudioSession} from '../editor/src/session';
+const session:StudioSession={version:1,root:'D:/Projects/Demo',active:'main.verysh',openFiles:['main.verysh'],files:[['main.verysh','Prefix\nVar Int X 2']],saved:[['main.verysh','Prefix\nVar Int X 1']]};
+assert.deepEqual(readSession({getItem:()=>JSON.stringify(session)}),session);
+assert.equal(readSession({getItem:()=>'{broken'}),undefined);
+assert.equal(readSession({getItem:()=>JSON.stringify({...session,saved:42})}),undefined);
+const resumed=restoreSession(session,session.saved);assert.equal(resumed.root,session.root);assert.deepEqual(resumed.files,session.files);assert.deepEqual(resumed.conflicts,[]);
+const changed=restoreSession(session,[['main.verysh','Prefix\nVar Int X 3']]);assert.equal(changed.root,'');assert.deepEqual(changed.files,session.files);assert.deepEqual(changed.conflicts,['main.verysh']);
+const clean=restoreSession({...session,files:session.saved},[['main.verysh','Prefix\nVar Int X 3']]);assert.equal(clean.files[0][1],'Prefix\nVar Int X 3');assert.equal(clean.root,session.root);
+const newFile=restoreSession({...session,files:[...session.files,['module.verysh','Prefix']]},session.saved);assert.equal(newFile.files.length,2);assert.equal(newFile.root,session.root);
+console.log('Project root/session restore, unsaved edits, disk changes and detached recovery passed.');

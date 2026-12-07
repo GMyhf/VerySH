@@ -1,0 +1,31 @@
+Prefix
+Do Call Load ( & "io" )
+Import Window & "../modules/glut.verysh"
+Import GL & "../modules/gl.verysh"
+Var Int Win Call From Window Window ( & "VerySh · OpenGL 3.3" 640 480 3 3 )
+Var Int Program Call From GL Program (
+    & "#version 330 core$nlayout(location=0) in vec2 position; void main(){gl_Position=vec4(position,0,1);}"
+    & "#version 330 core$nout vec4 color; void main(){color=vec4(0.25,0.85,0.7,1);}"
+)
+Var Int Array Call From GL VertexArray ()
+Var Int Buffer Call From GL Buffer ( List ( -0.6 -0.5 0.6 -0.5 0 0.6 ) )
+Do Call From GL Attribute ( 0 2 8 Long 0 )
+Def Bool Draw () (
+    Do Call From GL Clear ( 0.03 0.06 0.1 1 )
+    Do Call From GL UseProgram ( Program )
+    Do Call From GL Draw ( From GL TRIANGLES 0 3 )
+    Do Call From Window Swap ()
+    Return True
+)
+Def Bool Close () (
+    Do Call From GL Delete ( & "Buffer" Buffer )
+    Do Call From GL Delete ( & "VertexArray" Array )
+    Do Call From GL Delete ( & "Program" Program )
+    Do Call From Window Close ( Win )
+    Return True
+)
+Do Call From Window OnDraw ( Function Draw )
+# Close automatically for a repeatable smoke demo; normal applications react to keys.
+Do Call From Window Timer ( 400 Function Close )
+While Call From Window Poll () ( Do Call SleepMs ( 8 ) )
+Do Call EchoLine ( & "freeglut closed" )

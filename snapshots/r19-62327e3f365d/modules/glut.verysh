@@ -1,0 +1,28 @@
+Prefix
+Document Library & "glut: OpenGL/freeglut C ABI 2 bindings. UTF-8, explicit handles and callbacks on the owning thread."
+Def Int Window ( String Title Int Width Int Height Int Major Int Minor ) ( Return Native Cpp ( & "graphics" & "Window" Title Width Height Major Minor ) )
+Document Window & "Create an OpenGL core-profile window on the owning thread."
+Def Bool Poll (  ) ( Return Native Cpp ( & "graphics" & "Poll"  ) )
+Document Poll & "Process one event batch and return False after the last window closes. Callback failures raise Error."
+Def Bool Close ( Int Window ) ( Return Native Cpp ( & "graphics" & "Close" Window ) )
+Document Close & "Destroy a window."
+Def Bool UseWindow ( Int Window ) ( Return Native Cpp ( & "graphics" & "UseWindow" Window ) )
+Document UseWindow & "Select the current window."
+Def Bool OnDraw ( Func Callback ) ( Return Native Cpp ( & "graphics" & "OnDraw" Callback ) )
+Document OnDraw & "Register a zero-argument draw callback."
+Def Bool OnKey ( Func Callback ) ( Return Native Cpp ( & "graphics" & "OnKey" Callback ) )
+Document OnKey & "Register a callback with Int Key, Int X, Int Y."
+Def Bool OnMouse ( Func Callback ) ( Return Native Cpp ( & "graphics" & "OnMouse" Callback ) )
+Document OnMouse & "Register a callback with Int Button, Int State, Int X, Int Y."
+Def Bool OnResize ( Func Callback ) ( Return Native Cpp ( & "graphics" & "OnResize" Callback ) )
+Document OnResize & "Register a callback with Int Width, Int Height."
+Def Bool Timer ( Int Milliseconds Func Callback ) ( Return Native Cpp ( & "graphics" & "Timer" Milliseconds Callback ) )
+Document Timer & "Schedule a zero-argument callback on the window thread."
+Def Bool Redraw (  ) ( Return Native Cpp ( & "graphics" & "Redraw"  ) )
+Document Redraw & "Schedule a draw event."
+Def Bool Swap (  ) ( Return Native Cpp ( & "graphics" & "Swap"  ) )
+Document Swap & "Swap double buffers."
+Var Int LEFT_BUTTON 0
+Var Int DOWN 0
+Var Int UP 1
+Export ( Window Poll Close UseWindow OnDraw OnKey OnMouse OnResize Timer Redraw Swap LEFT_BUTTON DOWN UP )

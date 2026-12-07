@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import {readDocument,readNode,text,slot,walk,makeTree,leafNode,place,detach,insertChild,removeChild} from '../editor/src/syntax_tree';
+import {documentShape} from '../editor/src/model';
+import {palette} from '../editor/src/language';
+import {Blocks} from '../editor/src/blocks';
+const w=new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync('editor/public/verysh_syntax.wasm')),{}).exports as any;
+function parse(source:string){const b=new TextEncoder().encode(source),p=w.vsh_alloc(b.length);new Uint8Array(w.memory.buffer,p,b.length).set(b);const r=w.vsh_parse(p,b.length),n=w.vsh_result_length();try{return JSON.parse(new TextDecoder().decode(new Uint8Array(w.memory.buffer,r,n)));}finally{w.vsh_free(p,b.length);w.vsh_free(r,n);}}
+const expression={role:'expression' as const,label:'表达式'};
+const src='## 开头😀 ##\nPrefix\n# 变量\nVar Int A + 1 2\nVar Int B + + A 3 4\nDo Call EchoLine ( & "你好" )\nDef Int F ( Int X ) ( Return + X A )\n# 文件结尾\n';
+const state=readDocument(parse(src));assert.equal(text(state.root),src);
+for(const entry of palette(parse,new Map(),'main.verysh')){const r=parse(entry.source);assert.equal(r.ok,true,entry.source);const s=readDocument(parse('Prefix\n'+entry.source));assert.equal(text(s.root),'Prefix\n'+entry.source);}
+const a=state.root.children[0].children[2],b=state.root.children[1].children[2];assert.equal(a.kind,b.kind);assert.equal(a.children.length,b.children.length);assert.ok(a.children.every(leafNode));assert.ok(!leafNode(b.children[0]));assert.equal(text(readNode('+ + A B C',expression,parse)),'+ + A B C');
+const call=state.root.children[2].children[0],args=call.children[1],str=args.children[0];assert.equal(str.kind,'&');assert.equal(str.children[0].kind,'string');assert.equal(text(readNode('"新文本"',{role:'string',label:'文本'},parse)),'"新文本"');
+place(state,readNode('A',expression,parse),args,0,expression);assert.ok(text(state.root).includes('EchoLine ( A )'));assert.equal(state.loose[0].node.kind,'&');
+const removed=detach(state,a.children[0].uid);assert.equal(a.children[0].kind,'empty');place(state,removed,b,1,expression);assert.equal(b.children[1].uid,removed.uid);
+for(const content of ['Prefix','Prefix\n# end\n','Prefix\nScope ( # inside\n )\n']){const st=readDocument(parse(content)),parent=st.root.children[0]?.children[0]??st.root;const n=readNode('Nop',{role:'statement',label:'语句'},parse);insertChild(parent,0,n,'body');assert.ok(parse(text(st.root)).ok,text(st.root));removeChild(parent,0);assert.ok(parse(text(st.root)).ok);assert.ok(text(st.root).includes(content.includes('inside')?'# inside':content.includes('end')?'# end':'Prefix'));}
+const array=readDocument(parse('Prefix\nVar Int @ Grid [ 8 , 6 ]\n')),dimensions=array.root.children[0].children[3];
+insertChild(dimensions,2,readNode('4',expression,parse),'indices');assert.ok(parse(text(array.root)).ok,text(array.root));removeChild(dimensions,0);assert.ok(parse(text(array.root)).ok,text(array.root));removeChild(dimensions,1);assert.ok(parse(text(array.root)).ok,text(array.root));
+const require=createRequire(process.cwd()+'/editor/package.json'),{JSDOM}=require('jsdom');const dom=new JSDOM('<html><body><div id="tree"></div></body></html>',{url:'http://localhost'});
+for(const name of ['window','document','HTMLElement','HTMLInputElement','Node','AbortController','FormData'])Object.defineProperty(globalThis,name,{value:dom.window[name],configurable:true});
+const host=document.getElementById('tree')!;const blocks=new Blocks(host,palette(parse,new Map(),'main.verysh'),parse);blocks.load(parse(src),undefined,'main');assert.equal(blocks.source(),src);assert.ok(blocks.complete());let count=0;walk(readDocument(parse(src)).root,()=>count++);assert.equal(host.querySelectorAll('.ast-node').length,count);assert.ok(host.querySelector('.ast-leaf-marker'));assert.equal(host.querySelectorAll('[data-kind="+"]').length,4);assert.ok(host.querySelector('[data-role="type"][data-type="Int"]'));assert.ok(host.querySelector('[data-role="variable"][data-type="Int"]'));
+for(const entry of JSON.parse(fs.readFileSync('syntax/nodes.json','utf8'))){if(entry.source.startsWith('('))continue;blocks.load(parse('Prefix\n'+entry.source),undefined,entry.label);assert.ok(blocks.complete(),entry.source);}
+blocks.load(parse(src),undefined,'main');
+let change='';blocks.onChange=s=>change=s;const number=host.querySelector<HTMLInputElement>('[data-kind="number"] input')!;number.value='+ 7 8';number.dispatchEvent(new dom.window.Event('change'));assert.ok(change.includes('Var Int A + + 7 8 2'));assert.ok(blocks.complete());blocks.undo();assert.equal(blocks.source(),src);blocks.undo(true);assert.ok(blocks.source().includes('+ + 7 8 2'));
+blocks.load(parse('Prefix\nVar Int io 1\n'),undefined,'lib');blocks.insert({label:'EchoLine',source:'Call From io EchoLine ( & "x" )',dependency:{alias:'io',path:'io.verysh'}});assert.ok(blocks.source().includes('Import io2 & "io.verysh"'));assert.ok(blocks.source().includes('Do Call From io2 EchoLine'));blocks.undo();assert.equal(blocks.source(),'Prefix\nVar Int io 1\n');
+const oldShape=makeTree(documentShape(parse('+ 1 2')).children[0]);blocks.load(parse('Prefix\n'),{program:{x:20,y:20},loose:{x:30,y:40,state:{extraState:{shape:oldShape}}}},'migration',true);assert.equal(blocks.source(),'Prefix\n');assert.equal(host.querySelectorAll('.ast-loose [data-kind="+"]').length,1);const layout=blocks.layout();blocks.load(parse('Prefix\n'),layout,'migration',true);assert.equal(host.querySelectorAll('.ast-loose [data-kind="+"]').length,1);
+fs.mkdirSync('.cache/tree-fixture/Workspace',{recursive:true});fs.writeFileSync('.cache/tree-fixture/Workspace/main.verysh',src);console.log('Full tree: palette roundtrip, uniform/nested +, independent &, leaf editing, colours, empty lists/comments, undo/import and layout migration passed.');

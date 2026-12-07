@@ -1,0 +1,73 @@
+{
+  "independent_project_builds": [
+    {
+      "project": "vwtcc",
+      "return_code": 0,
+      "build": "independent Makefile.win"
+    },
+    {
+      "project": "math",
+      "return_code": 0,
+      "build": "independent Makefile.win"
+    },
+    {
+      "project": "output",
+      "return_code": 0,
+      "build": "independent Makefile.win"
+    },
+    {
+      "project": "dailysystem",
+      "return_code": 0,
+      "build": "independent Makefile.win"
+    },
+    {
+      "project": "teasyx",
+      "return_code": 0,
+      "build": "independent Makefile.win"
+    },
+    {
+      "project": "null",
+      "return_code": 0,
+      "build": "independent Makefile.win"
+    }
+  ],
+  "current_delivered_artifacts": [
+    {
+      "binary": "vwtcc.exe",
+      "architecture": "x86",
+      "sha256": "81c1ade6543eb73397ebbff6b50f97e1e4c92460af66aa8106c9f4064cdeccbb",
+      "last_build": "Makefile.win"
+    },
+    {
+      "binary": "lib/dailysystem.dll",
+      "architecture": "x86",
+      "sha256": "b7c41ceb1d60aaea7fa35d6e07c10257a27a855726924f620e3856252c68e1e7",
+      "last_build": "build.ps1"
+    },
+    {
+      "binary": "lib/math.dll",
+      "architecture": "x86",
+      "sha256": "6da97176ab4413f9f84b3ca5ad4abd49f3a535ed9f91208df6e8d9921b00ab02",
+      "last_build": "build.ps1"
+    },
+    {
+      "binary": "lib/null.dll",
+      "architecture": "x86",
+      "sha256": "6c04f3e27d4b491c545ec3e88aa3aa23257dac0feb277db0e18ef44ad596f0bb",
+      "last_build": "build.ps1"
+    },
+    {
+      "binary": "lib/output.dll",
+      "architecture": "x86",
+      "sha256": "99e531044f46b88fdbb97133e26703ddeeefa63d68e1004ad04f6123bf0f7e60",
+      "last_build": "build.ps1"
+    },
+    {
+      "binary": "lib/teasyx.dll",
+      "architecture": "x86",
+      "sha256": "406fd721e2dec63aaf63644ac38f44a0af6b3e4ec525893f9b4ce8abefbb6534",
+      "last_build": "Makefile.win"
+    }
+  ],
+  "note": "All six independent Makefiles passed. Interpreter and teasyx Makefiles were rerun after the window-thread cleanup changes; other DLL sources were unchanged. build.ps1 also built all six binaries successfully."
+}

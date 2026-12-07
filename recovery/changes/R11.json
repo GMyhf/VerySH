@@ -1,0 +1,328 @@
+{
+  "snapshot": "R11",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "tests/historical/README.md",
+    "tests/historical/benchmark.py",
+    "tests/historical/cases/arithmetic.verysh",
+    "tests/historical/cases/array.verysh",
+    "tests/historical/cases/assignment.verysh",
+    "tests/historical/cases/break.verysh",
+    "tests/historical/cases/char_array.verysh",
+    "tests/historical/cases/chinese.verysh",
+    "tests/historical/cases/comments.verysh",
+    "tests/historical/cases/comparisons.verysh",
+    "tests/historical/cases/conversion.verysh",
+    "tests/historical/cases/float_promotion.verysh",
+    "tests/historical/cases/for.verysh",
+    "tests/historical/cases/for_down.verysh",
+    "tests/historical/cases/gap.verysh",
+    "tests/historical/cases/if_false.verysh",
+    "tests/historical/cases/if_true.verysh",
+    "tests/historical/cases/inner_exit.verysh",
+    "tests/historical/cases/integer_bits.verysh",
+    "tests/historical/cases/key_constants.verysh",
+    "tests/historical/cases/loop_exit.verysh",
+    "tests/historical/cases/math.verysh",
+    "tests/historical/cases/nested_for.verysh",
+    "tests/historical/cases/nested_while.verysh",
+    "tests/historical/cases/random.verysh",
+    "tests/historical/cases/scope_write.verysh",
+    "tests/historical/cases/shadow.verysh",
+    "tests/historical/cases/single_exit.verysh",
+    "tests/historical/cases/single_if.verysh",
+    "tests/historical/cases/string_array.verysh",
+    "tests/historical/cases/string_variable.verysh",
+    "tests/historical/cases/strings.verysh",
+    "tests/historical/cases/while.verysh",
+    "tests/historical/check.py",
+    "tests/historical/expected.json",
+    "tests/historical/io_easyx_check.py",
+    "tests/historical/native_check.py",
+    "tests/historical/object_library_check.py",
+    "tests/historical/prefix_network_check.py",
+    "tests/historical/repl_check.py"
+  ],
+  "removed": [
+    "tests/benchmark.py",
+    "tests/cases/arithmetic.verysh",
+    "tests/cases/array.verysh",
+    "tests/cases/assignment.verysh",
+    "tests/cases/break.verysh",
+    "tests/cases/char_array.verysh",
+    "tests/cases/chinese.verysh",
+    "tests/cases/comments.verysh",
+    "tests/cases/comparisons.verysh",
+    "tests/cases/conversion.verysh",
+    "tests/cases/float_promotion.verysh",
+    "tests/cases/for.verysh",
+    "tests/cases/for_down.verysh",
+    "tests/cases/gap.verysh",
+    "tests/cases/if_false.verysh",
+    "tests/cases/if_true.verysh",
+    "tests/cases/inner_exit.verysh",
+    "tests/cases/integer_bits.verysh",
+    "tests/cases/key_constants.verysh",
+    "tests/cases/loop_exit.verysh",
+    "tests/cases/math.verysh",
+    "tests/cases/nested_for.verysh",
+    "tests/cases/nested_while.verysh",
+    "tests/cases/random.verysh",
+    "tests/cases/scope_write.verysh",
+    "tests/cases/shadow.verysh",
+    "tests/cases/single_exit.verysh",
+    "tests/cases/single_if.verysh",
+    "tests/cases/string_array.verysh",
+    "tests/cases/string_variable.verysh",
+    "tests/cases/strings.verysh",
+    "tests/cases/while.verysh",
+    "tests/expected.json",
+    "tests/io_easyx_check.py",
+    "tests/native_check.py",
+    "tests/object_library_check.py",
+    "tests/prefix_network_check.py"
+  ],
+  "modified": [
+    "README.md",
+    "compiler.cpp",
+    "docs.cpp",
+    "docs/EASYX.md",
+    "docs/LIBRARIES.md",
+    "docs/NETWORKING.md",
+    "docs/OBJECTS.md",
+    "docs/PLUGINS.md",
+    "docs/PREFIX.md",
+    "docs/VALIDATION.md",
+    "language_docs.h",
+    "lib/math/documentation.verysh",
+    "lib/teasyx/bindings.inc",
+    "lib/teasyx/documentation.verysh",
+    "main.cpp",
+    "native.cpp",
+    "native.h",
+    "prefix.cpp",
+    "repl.cpp",
+    "samples/arithmetic_if.verysh",
+    "samples/compiled.verysh",
+    "samples/console.verysh",
+    "samples/demo.verysh",
+    "samples/easyx.verysh",
+    "samples/easyx_full.verysh",
+    "samples/echo.verysh",
+    "samples/for_loop.verysh",
+    "samples/help.verysh",
+    "samples/libraries/counters.verysh",
+    "samples/libraries/use_counters.verysh",
+    "samples/lists.verysh",
+    "samples/math_call.verysh",
+    "samples/modules/actors.verysh",
+    "samples/modules/numbers.verysh",
+    "samples/objects.verysh",
+    "samples/prefix.verysh",
+    "samples/tanks/README.md",
+    "samples/tanks/client.verysh",
+    "samples/tanks/network.verysh",
+    "samples/tanks/render.verysh",
+    "samples/tanks/rules.verysh",
+    "samples/tanks/server.verysh",
+    "tests/check.py",
+    "tests/repl_check.py",
+    "tests/tanks_check.py",
+    "tools/build_tanks.ps1",
+    "tools/easyx_catalog.py",
+    "verysh.h"
+  ],
+  "same_blob_at_new_path": [
+    {
+      "from": "tests/benchmark.py",
+      "to": "tests/historical/benchmark.py",
+      "blob": "9ba202094a118847fe98708f6c086c1c78c2b65b"
+    },
+    {
+      "from": "tests/cases/arithmetic.verysh",
+      "to": "tests/historical/cases/arithmetic.verysh",
+      "blob": "95647e291c754556475e5888d925413c43bcf3ba"
+    },
+    {
+      "from": "tests/cases/array.verysh",
+      "to": "tests/historical/cases/array.verysh",
+      "blob": "9f7dd164fafb9426a50932776ebba65cf31e4d51"
+    },
+    {
+      "from": "tests/cases/assignment.verysh",
+      "to": "tests/historical/cases/assignment.verysh",
+      "blob": "470a9554433e90a6341e4e449764f6f3f3ba767c"
+    },
+    {
+      "from": "tests/cases/break.verysh",
+      "to": "tests/historical/cases/break.verysh",
+      "blob": "36d108ab392954e95b893de0e3c9c1313cddb798"
+    },
+    {
+      "from": "tests/cases/char_array.verysh",
+      "to": "tests/historical/cases/char_array.verysh",
+      "blob": "ba3b980d350ba43563797cab339e6dd176525722"
+    },
+    {
+      "from": "tests/cases/chinese.verysh",
+      "to": "tests/historical/cases/chinese.verysh",
+      "blob": "4363b76556eef5ac8d02326f3aaeb72988ee171e"
+    },
+    {
+      "from": "tests/cases/comments.verysh",
+      "to": "tests/historical/cases/comments.verysh",
+      "blob": "7a92fdef7fd3b713ff95c1edb0a46313f73b400b"
+    },
+    {
+      "from": "tests/cases/comparisons.verysh",
+      "to": "tests/historical/cases/comparisons.verysh",
+      "blob": "9b0cd44c5657bde1fff94b17cc378ad85f8eb668"
+    },
+    {
+      "from": "tests/cases/conversion.verysh",
+      "to": "tests/historical/cases/conversion.verysh",
+      "blob": "79c9ceaa8e116ecc1d55f7c7a9083d225e1fbd56"
+    },
+    {
+      "from": "tests/cases/float_promotion.verysh",
+      "to": "tests/historical/cases/float_promotion.verysh",
+      "blob": "4f0cd199ddba1915aa9f596f19451f9c300891ea"
+    },
+    {
+      "from": "tests/cases/for.verysh",
+      "to": "tests/historical/cases/for.verysh",
+      "blob": "e70f0fde6df6390140e8dea13bcb1effc47215fe"
+    },
+    {
+      "from": "tests/cases/for_down.verysh",
+      "to": "tests/historical/cases/for_down.verysh",
+      "blob": "dedf9f6c76561b40e58bf4f60d94158d1c954981"
+    },
+    {
+      "from": "tests/cases/gap.verysh",
+      "to": "tests/historical/cases/gap.verysh",
+      "blob": "890c4ff7e5ad8098ff092c2d3582ac6a975cb9fd"
+    },
+    {
+      "from": "tests/cases/if_false.verysh",
+      "to": "tests/historical/cases/if_false.verysh",
+      "blob": "4d779b50d32e91018bf563ab9ec4b0b49be947f9"
+    },
+    {
+      "from": "tests/cases/if_true.verysh",
+      "to": "tests/historical/cases/if_true.verysh",
+      "blob": "71de0bebf8054e1f83982c3c01320d72709ed45c"
+    },
+    {
+      "from": "tests/cases/inner_exit.verysh",
+      "to": "tests/historical/cases/inner_exit.verysh",
+      "blob": "2b09e15694148ac7c28bc73f1f713656e9ba4569"
+    },
+    {
+      "from": "tests/cases/integer_bits.verysh",
+      "to": "tests/historical/cases/integer_bits.verysh",
+      "blob": "e9908d595468b3e11aced85c846798e42a083500"
+    },
+    {
+      "from": "tests/cases/key_constants.verysh",
+      "to": "tests/historical/cases/key_constants.verysh",
+      "blob": "54db5e733eaa8733dae330e63d20a13f46fed55c"
+    },
+    {
+      "from": "tests/cases/loop_exit.verysh",
+      "to": "tests/historical/cases/loop_exit.verysh",
+      "blob": "e528863ba573438110beaff2c24f813102289b98"
+    },
+    {
+      "from": "tests/cases/math.verysh",
+      "to": "tests/historical/cases/math.verysh",
+      "blob": "9b582392083789a934591c625ca04e9a7790ab16"
+    },
+    {
+      "from": "tests/cases/nested_for.verysh",
+      "to": "tests/historical/cases/nested_for.verysh",
+      "blob": "ac69de3bf58655e4a57ec51725b921f33961e13a"
+    },
+    {
+      "from": "tests/cases/nested_while.verysh",
+      "to": "tests/historical/cases/nested_while.verysh",
+      "blob": "3e331d2f40da59731fe04bf50a1674cf49a67fe2"
+    },
+    {
+      "from": "tests/cases/random.verysh",
+      "to": "tests/historical/cases/random.verysh",
+      "blob": "b9618cb2a85e043b5707234e70b528c73d05282e"
+    },
+    {
+      "from": "tests/cases/scope_write.verysh",
+      "to": "tests/historical/cases/scope_write.verysh",
+      "blob": "e5c3b829a3b7117d62eca0dd10e8868031cd4f90"
+    },
+    {
+      "from": "tests/cases/shadow.verysh",
+      "to": "tests/historical/cases/shadow.verysh",
+      "blob": "d5c2e505cadfb0dfc8a39b47200b0746c180e3fb"
+    },
+    {
+      "from": "tests/cases/single_exit.verysh",
+      "to": "tests/historical/cases/single_exit.verysh",
+      "blob": "f53c5d9fc582714ffa2091a83868fb322eda0ac1"
+    },
+    {
+      "from": "tests/cases/single_if.verysh",
+      "to": "tests/historical/cases/single_if.verysh",
+      "blob": "a41235e24353b0f18b1f2ab0c629f3989a5cbbf5"
+    },
+    {
+      "from": "tests/cases/string_array.verysh",
+      "to": "tests/historical/cases/string_array.verysh",
+      "blob": "87f88058c48af43886b8649945eaf5ae3b3265fa"
+    },
+    {
+      "from": "tests/cases/string_variable.verysh",
+      "to": "tests/historical/cases/string_variable.verysh",
+      "blob": "aa37c3768a36520f18b106c5e221414bd9956fdf"
+    },
+    {
+      "from": "tests/cases/strings.verysh",
+      "to": "tests/historical/cases/strings.verysh",
+      "blob": "49e4ba0a6689c74bda49df7622af633299754e82"
+    },
+    {
+      "from": "tests/cases/while.verysh",
+      "to": "tests/historical/cases/while.verysh",
+      "blob": "2089e3f09c0d6a9d7e46c8459032c19cecc89efb"
+    },
+    {
+      "from": "tests/expected.json",
+      "to": "tests/historical/expected.json",
+      "blob": "209801beed3463a06f8b36be7b9b220819ba7ee5"
+    },
+    {
+      "from": "tests/io_easyx_check.py",
+      "to": "tests/historical/io_easyx_check.py",
+      "blob": "122bbed22c3d7d6125307913938c587b7006afd8"
+    },
+    {
+      "from": "tests/native_check.py",
+      "to": "tests/historical/native_check.py",
+      "blob": "15ba51ff699bf262057c1d90a499e933380559cf"
+    },
+    {
+      "from": "tests/object_library_check.py",
+      "to": "tests/historical/object_library_check.py",
+      "blob": "c3aa68c5faf4883301b12528fe3ee736f3c69ff4"
+    },
+    {
+      "from": "tests/prefix_network_check.py",
+      "to": "tests/historical/prefix_network_check.py",
+      "blob": "ae366165cb8de52f13445732c205f7df2ce642e9"
+    }
+  ],
+  "counts": {
+    "added": 40,
+    "removed": 37,
+    "modified": 48,
+    "identical": 69
+  }
+}

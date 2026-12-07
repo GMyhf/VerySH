@@ -1,0 +1,34 @@
+Prefix
+Document Library & "gl: OpenGL/freeglut C ABI 2 bindings. UTF-8, explicit handles and callbacks on the owning thread."
+Def Bool Clear ( Double R Double G Double B Double A ) ( Return Native Cpp ( & "graphics" & "Clear" R G B A ) )
+Document Clear & "Clear color and depth buffers."
+Def Bool Viewport ( Int X Int Y Int Width Int Height ) ( Return Native Cpp ( & "graphics" & "Viewport" X Y Width Height ) )
+Document Viewport & "Set the GL viewport."
+Def Int Program ( String Vertex String Fragment ) ( Return Native Cpp ( & "graphics" & "Program" Vertex Fragment ) )
+Document Program & "Compile GLSL shaders and link a program; diagnostics raise Error."
+Def Bool UseProgram ( Int Program ) ( Return Native Cpp ( & "graphics" & "UseProgram" Program ) )
+Document UseProgram & "Select the current shader program."
+Def Int VertexArray (  ) ( Return Native Cpp ( & "graphics" & "VertexArray"  ) )
+Document VertexArray & "Create and bind a vertex array."
+Def Bool BindVertexArray ( Int Array ) ( Return Native Cpp ( & "graphics" & "BindVertexArray" Array ) )
+Document BindVertexArray & "Bind a vertex array."
+Def Int Buffer ( List Floats ) ( Return Native Cpp ( & "graphics" & "Buffer" Floats ) )
+Document Buffer & "Create an array buffer from a List of numbers."
+Def Bool BindBuffer ( Int Buffer ) ( Return Native Cpp ( & "graphics" & "BindBuffer" Buffer ) )
+Document BindBuffer & "Bind an array buffer."
+Def Bool Attribute ( Int Index Int Size Int Stride Long Offset ) ( Return Native Cpp ( & "graphics" & "Attribute" Index Size Stride Offset ) )
+Document Attribute & "Describe a floating-point vertex attribute. Stride and offset are bytes."
+Def Bool Draw ( Int Mode Int First Int Count ) ( Return Native Cpp ( & "graphics" & "Draw" Mode First Count ) )
+Document Draw & "Draw array primitives."
+Def Bool Uniform ( Int Program String Name List Values ) ( Return Native Cpp ( & "graphics" & "Uniform" Program Name Values ) )
+Document Uniform & "Set one float, three floats, or a column-major 4x4 matrix."
+Def Int Texture ( Int Width Int Height List RGBA ) ( Return Native Cpp ( & "graphics" & "Texture" Width Height RGBA ) )
+Document Texture & "Create a managed-context RGBA8 2D texture."
+Def Bool BindTexture ( Int Texture ) ( Return Native Cpp ( & "graphics" & "BindTexture" Texture ) )
+Document BindTexture & "Bind a texture."
+Def Bool Delete ( String Kind Int Handle ) ( Return Native Cpp ( & "graphics" & "Delete" Kind Handle ) )
+Document Delete & "Delete Program, Buffer, VertexArray or Texture before closing its context."
+Var Int TRIANGLES 4
+Var Int LINES 1
+Var Int POINTS 0
+Export ( Clear Viewport Program UseProgram VertexArray BindVertexArray Buffer BindBuffer Attribute Draw Uniform Texture BindTexture Delete TRIANGLES LINES POINTS )

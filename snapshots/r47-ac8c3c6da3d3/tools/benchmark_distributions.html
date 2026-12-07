@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerySH · 性能指标分布</title><script src="plotly.min.js"></script>
+<style>
+:root{font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif;color:#243347;background:#f5f7fa}*{box-sizing:border-box}body{margin:0}main{max-width:1560px;margin:auto;padding:30px 32px}header{display:flex;justify-content:space-between;gap:24px;align-items:center}h1{font-size:29px;letter-spacing:-.8px;margin:0}p{margin:8px 0;color:#68768a}a{color:#087f8c;text-decoration:none}a:hover{text-decoration:underline}.tag{font-size:12px;color:#087f8c;background:#e4f2f2;border-radius:6px;padding:4px 9px;white-space:nowrap}.downloads{display:flex;gap:16px;flex-wrap:wrap}.card{background:white;border:1px solid #e0e6ed;border-radius:12px;margin-top:20px;padding:20px 24px}.controls{display:grid;grid-template-columns:1fr 1.8fr 1.3fr 1fr;gap:16px}label{display:block;color:#6a7789;font-size:13px}select{display:block;width:100%;margin-top:6px;padding:9px;border:1px solid #cdd7e2;border-radius:6px;background:white;color:#243347;font:inherit}.languages{display:flex;align-items:center;flex-wrap:wrap;gap:20px;margin-top:18px}.languages label,.relative{display:flex;align-items:center;gap:7px;font-size:14px;color:#243347}.languages input{accent-color:#087f8c}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%}.notice{border-left:3px solid #d9a056;padding:8px 13px;background:#fffbf3;color:#735b34;font-size:13px;margin-top:16px}.statline{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#66758a;margin-top:16px}.statline strong{color:#243347;font-weight:600}#chart{height:560px}.chartcard{padding:12px 14px}.subhead{margin:0 12px 5px;font-size:13px;color:#617286}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:right;padding:9px 12px;border-bottom:1px solid #e8edf2;font-variant-numeric:tabular-nums}th{color:#68768a;background:#f8fafc;font-weight:500}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}.tablewrap{overflow:auto;max-height:430px}details summary{cursor:pointer;color:#456478}details{font-size:13px;color:#65758a}details p{max-width:1100px}.small{font-size:12px;color:#8b96a4}.empty{padding:60px;text-align:center;color:#68768a}@media(max-width:850px){main{padding:18px 12px}.controls{grid-template-columns:1fr 1fr}header{display:block}.downloads{margin-top:14px}h1{font-size:24px}.card{padding:16px}#chart{height:490px}}
+</style></head><body><main>
+<header><div><div class="tag">WINDOWS X64 · 已有观测数据</div><h1>VerySH 与其他语言的指标分布</h1><p>10 个任务 · 3 档输入 · 4 种语言 + VerySH 普通运行时对照</p></div><nav class="downloads"><a href="all-charts.pdf">全部图表 PDF</a><a href="samples.csv" download>样本 CSV</a><a href="summary.csv" download>统计 CSV</a><a href="README.md">静态图与说明</a></nav></header>
+<section class="card"><div class="controls">
+<label>输入档 / 阶段<select id="profile"></select></label><label>指标<select id="metric"></select></label>
+<label>任务<select id="task"><option value="all">全部 10 项任务</option></select></label>
+<label>纵轴<select id="scale"><option value="auto">自动</option><option value="linear">线性</option><option value="log">对数（保留零值）</option></select></label>
+</div><div class="languages" id="languages"></div>
+<div class="languages"><label class="relative"><input id="relative" type="checkbox">按同任务 C++ 中位数归一化</label><span class="small">低于 1 表示小于 C++；不用于缺少 C++ 记录的 GC / 编译指标。</span></div>
+<div class="notice" id="notice"></div><div class="statline" id="statistics"></div></section>
+<section class="card chartcard"><div class="subhead" id="caption"></div><div id="chart"></div></section>
+<section class="card"><h2 style="font-size:17px;margin:0 0 14px">当前选择的原始统计</h2><div class="tablewrap"><table><thead><tr><th>任务</th><th>语言 / 模式</th><th>输入 N</th><th>样本数</th><th>最小值</th><th>中位数</th><th>最大值</th></tr></thead><tbody id="table"></tbody></table></div></section>
+<section class="card"><details><summary>数据来源、缺失指标与读图方法</summary><p>每个缓存后配置只有三轮，点是全部真实样本，短线是中位数，竖线是最小—最大；没有使用平滑密度或显著性推断。不同任务绝对规模不同，总体比较请按同任务归一化。</p><p>分配和 GC 只对 VerySH 采集，未采集的其他语言不会用零填充。CPU 的 0 可能低于计量粒度；C++ 参考为 0 时不计算该任务的比值。峰值提交内存不是 RSS。进程数覆盖子进程。</p><p>首次构建只对 VerySH 记录，每任务一次，包含 MSVC 和代码生成器的 CPU / 内存；它与缓存后样本分开，单次观测不形成分布。构建耗时不能代替其他语言未测量的编译时间。</p><p>最终 VerySH / Node 样本与本轮同源码、同输入的 VM / Python / C++ 已验证样本合并；复用信息和版本在 <a href="metadata.json">metadata.json</a>。输入规模较官网最大输入小，仅代表本机同算法实现。</p><p id="source"></p></details></section>
+</main><script>
+const DATA=__DATA__;
+const M=DATA.metadata,el=id=>document.getElementById(id),format=n=>new Intl.NumberFormat('zh-CN',{maximumFractionDigits:5}).format(n);
+const median=a=>{const b=[...a].sort((a,b)=>a-b);return b.length%2?b[(b.length-1)/2]:(b[b.length/2-1]+b[b.length/2])/2;};
+Object.entries(M.profiles).forEach(([value,label])=>el('profile').add(new Option(label,value)));el('profile').value='throughput';
+let group=document.createElement('optgroup');group.label='全部语言共有的指标';el('metric').append(group);
+Object.entries(M.metrics).forEach(([id,[label,unit]],i)=>{if(i===5){group=document.createElement('optgroup');group.label='VerySH 专属分配、GC 与构建指标';el('metric').append(group);}group.append(new Option(`${label} · ${unit}`,id));});
+M.tasks.forEach(t=>el('task').add(new Option(t,t)));
+for(const [id,[label,color]]of Object.entries(M.languages)){const lab=document.createElement('label');const box=document.createElement('input');box.type='checkbox';box.value=id;box.checked=true;box.onchange=render;lab.append(box);const dot=document.createElement('span');dot.className='swatch';dot.style.background=color;lab.append(dot,document.createTextNode(label));el('languages').append(lab);}
+el('source').textContent=`来源：${M.source}；SHA-256：${M.sha256}。全部 420 条缓存后样本和 10 条首构建观测来自该文件，没有重新跑基准。`;
+function render(){
+ const profile=el('profile').value,metric=el('metric').value,[metricName,unit]=M.metrics[metric],isCommon=Object.keys(M.metrics).indexOf(metric)<5;
+ el('relative').disabled=!isCommon||profile==='cold';if(el('relative').disabled)el('relative').checked=false;const relative=el('relative').checked;
+ const tasks=M.tasks.filter(t=>el('task').value==='all'||t===el('task').value);
+ const matching=DATA.rows.filter(r=>r.profile===profile&&tasks.includes(r.task)&&metric in r.values);
+ const enabled=[];
+ for(const box of el('languages').querySelectorAll('input')){const exists=matching.some(r=>r.language===box.value);box.disabled=!exists;box.parentElement.style.opacity=exists?'1':'.4';if(exists&&box.checked)enabled.push(box.value);}
+ let excluded=0;const groups=[];
+ for(const task of tasks)for(const language of enabled){
+  const rs=matching.filter(r=>r.task===task&&r.language===language);if(!rs.length)continue;
+  let reference=1;if(relative){const base=matching.filter(r=>r.task===task&&r.language==='cpp');reference=base.length?median(base.map(r=>r.values[metric])):0;if(!reference){excluded+=rs.length;continue;}}
+  groups.push({task,language,n:rs[0].n,rounds:rs.map(r=>r.round),ys:rs.map(r=>r.values[metric]/reference)});
+ }
+ const ys=groups.flatMap(g=>g.ys),positive=ys.filter(v=>v>0),hasZero=ys.some(v=>v===0),wide=positive.length&&Math.max(...positive)/Math.min(...positive)>15;
+ const wantLog=el('scale').value==='log'||(el('scale').value==='auto'&&wide),symlog=wantLog&&hasZero&&positive.length;
+ const threshold=positive.length?Math.min(...positive)/2:1,transform=v=>symlog?(v<=threshold?v/threshold:1+Math.log10(v/threshold)):v;
+ let type=wantLog&&!hasZero&&positive.length?'log':'linear',axisName=relative?'相对 C++ 倍数':`${metricName} (${unit})`;
+ const axis={title:axisName,type,zeroline:false,gridcolor:'#e8edf3'};
+ if(symlog){const ticks=[0,threshold/2,threshold];for(let v=threshold*10;v<Math.max(...ys)*12;v*=10)ticks.push(v);axis.tickvals=ticks.map(transform);axis.ticktext=ticks.map(format);axis.title+=' · 对数压缩，保留零值';}
+ if(ys.length&&!positive.length)axis.range=[0,1];
+ if(hasZero&&positive.length&&type==='linear'&&!symlog)axis.range=[0,Math.max(...ys)*1.12];
+ const traces=[];
+ for(let li=0;li<enabled.length;li++){
+  const language=enabled[li],[name,color]=M.languages[language],gs=groups.filter(g=>g.language===language);if(!gs.length)continue;
+  const x=[],y=[],custom=[],mx=[],my=[],plus=[],minus=[];
+  for(const g of gs){const base=tasks.indexOf(g.task)+(li-(enabled.length-1)/2)*.13,med=median(g.ys);mx.push(base);my.push(transform(med));plus.push(transform(Math.max(...g.ys))-transform(med));minus.push(transform(med)-transform(Math.min(...g.ys)));
+   g.ys.forEach((v,i)=>{x.push(base+(i-(g.ys.length-1)/2)*.024);y.push(transform(v));custom.push([g.task,format(v),g.rounds[i],g.n,name]);});}
+  traces.push({type:'scatter',mode:'markers',x,y,name,legendgroup:language,marker:{color,size:7,opacity:.8,line:{color:'white',width:.5}},customdata:custom,hovertemplate:'%{customdata[4]}<br>%{customdata[0]} · N=%{customdata[3]}<br>第 %{customdata[2]} 轮：%{customdata[1]} '+(relative?'倍':unit)+'<extra></extra>'});
+  traces.push({type:'scatter',mode:'markers',x:mx,y:my,name,legendgroup:language,showlegend:false,marker:{color,symbol:'line-ew',size:14,line:{width:3,color}},error_y:{type:'data',symmetric:false,array:plus,arrayminus:minus,color,width:4,thickness:1.2},hoverinfo:'skip'});
+ }
+ Plotly.react('chart',traces,{margin:{l:90,r:25,b:95,t:35},paper_bgcolor:'white',plot_bgcolor:'white',font:{family:'Microsoft YaHei, sans-serif',color:'#34455b',size:12},xaxis:{tickvals:tasks.map((_,i)=>i),ticktext:tasks.map(t=>t+'<br>N='+DATA.rows.find(r=>r.profile===profile&&r.task===t).n),tickangle:-20,zeroline:false,range:[-.6,tasks.length-.4]},yaxis:axis,legend:{orientation:'h',y:1.15,groupclick:'togglegroup'},hovermode:'closest',shapes:relative?[{type:'line',xref:'paper',x0:0,x1:1,y0:transform(1),y1:transform(1),line:{dash:'dash',width:1,color:'#8593a5'}}]:[]},{responsive:true,displaylogo:false,toImageButtonOptions:{format:'svg',filename:profile+'_'+metric,width:1400,height:650}});
+ let note=profile==='cold'?'首构建：每任务仅一次观测，仅 VerySH 有记录，不能据此估计分布。':'每配置 3 次独立进程运行，展示全部点、中位数及最小—最大。';
+ if(!isCommon)note+=' 此指标没有其他语言的记录，灰色语言为未采集。';if(metric==='cpu_ms')note+=' CPU 的 0 可能低于计量粒度。';if(metric==='peak_job_committed_bytes')note+=' 这是峰值提交内存，不是 RSS。';if(excluded)note+=` 已跳过 ${excluded} 个参考值为 0 的比值。`;
+ el('notice').textContent=note;el('caption').textContent=`${M.profiles[profile]} · ${metricName} · ${relative?'按同任务 C++ 中位数归一化':symlog?'对数压缩，零值可见':type==='log'?'对数轴':'线性轴'}。悬停查看每轮原值；拖动缩放，双击复位，图例可隐藏语言，右上角导出 SVG。`;
+ el('statistics').textContent=`当前观测 ${ys.length} 条　｜　任务 ${new Set(groups.map(g=>g.task)).size} 项　｜　语言 / 模式 ${new Set(groups.map(g=>g.language)).size} 种　｜　单位 ${relative?'倍':unit}`;
+ const body=el('table');body.replaceChildren();for(const g of groups){const tr=document.createElement('tr');[g.task,M.languages[g.language][0],g.n,g.ys.length,Math.min(...g.ys),median(g.ys),Math.max(...g.ys)].forEach((v,i)=>{const td=document.createElement('td');td.textContent=i<2?v:format(v);tr.append(td);});body.append(tr);}
+}
+for(const id of ['profile','metric','task','scale','relative'])el(id).addEventListener('change',render);render();
+</script></body></html>

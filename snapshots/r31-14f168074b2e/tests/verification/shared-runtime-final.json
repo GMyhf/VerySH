@@ -1,0 +1,45 @@
+{
+  "version": "0.7.0",
+  "payload": 7,
+  "abi": 2,
+  "startup": {
+    "frontend": {
+      "blocks": 10,
+      "codeMirror": true,
+      "mode": "desktop",
+      "wasm": true
+    },
+    "nativeCompiler": true,
+    "platform": "windows",
+    "ready": true,
+    "runtime": "D:\\Work\\Works\\rea\\analysis\\verysh\\recovered\\dist\\portable\\runtime",
+    "runtimeBackend": "shared-ir",
+    "shared_syntax": true,
+    "version": "0.7.0"
+  },
+  "same_source_results": [
+    "Windows x64 IR",
+    "Windows x86 IR",
+    "Windows x64 JIT",
+    "Linux x64 IR"
+  ],
+  "targeted_checks": [
+    "arrays, inheritance and access control",
+    "closures, containers and exception unwind",
+    "threads and queues",
+    "Python and C++ bindings",
+    "cyclic dynamic capture, callback and standalone EXE",
+    "shared input stream across dynamic libraries",
+    "repeated explicit output path",
+    "REPL redefinition and POSIX PTY history/completion",
+    "Windows/Linux loopback WebSocket",
+    "Linux freeglut shader/draw/timer/close under Xvfb",
+    "packaged Linux Studio draft execution",
+    "original Windows Studio startup and packaged runtime lookup"
+  ],
+  "limitations": [
+    "macOS not tested on hardware",
+    "EasyX, dailysystem Win32 operations and legacy opengl3d remain Windows-specific"
+  ],
+  "artifact_manifest": "dist/release-manifest.json"
+}

@@ -1,0 +1,36 @@
+{
+  "snapshot": "R10",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "samples/lists.verysh"
+  ],
+  "removed": [],
+  "modified": [
+    "compiler.cpp",
+    "docs.cpp",
+    "docs/LIBRARIES.md",
+    "docs/NETWORKING.md",
+    "native.cpp",
+    "prefix.cpp",
+    "repl.cpp",
+    "samples/libraries/counters.verysh",
+    "samples/libraries/use_counters.verysh",
+    "samples/modules/actors.verysh",
+    "samples/modules/numbers.verysh",
+    "samples/objects.verysh",
+    "samples/prefix.verysh",
+    "samples/tanks/client.verysh",
+    "samples/tanks/network.verysh",
+    "samples/tanks/render.verysh",
+    "samples/tanks/rules.verysh",
+    "samples/tanks/server.verysh",
+    "tools/build_tanks.ps1"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 1,
+    "removed": 0,
+    "modified": 19,
+    "identical": 134
+  }
+}

@@ -1,0 +1,9 @@
+Prefix
+Document Library & "作业子库；先在系统终端完成 pku3b init。List 查询、Download 下载，只有 Submit 进行实际提交。"
+Def String List ( Bool AllTerms ) ( Return Native Python ( & "autopku_assignments" AllTerms ) )
+Document List & "用途：查询按截止日期排序的作业，会联网。$n参数 AllTerms：Bool。False 查询当前学期，True 包含历史学期。$n返回：String，实际作业列表文本，ID 从此列表复制。失败时抛出 Error。$n$n完整示例（VerySh）：$n```verysh$nPrefix$nDo Call Load ( & $"io$" )$nImport PKU & $"autopku$"$nDo Call EchoLine ( Call From From PKU Assignments List ( False ) )$n```"
+Def String Download ( String Id String Directory ) ( Return Native Python ( & "autopku_download" @ Id @ Directory ) )
+Document Download & "用途：把指定作业的说明和附件下载到本地目录，会联网并创建文件。$n参数 Id：String，来自 Assignments List 的实际作业 ID。Directory：String，接收下载文件的目录，建议使用绝对路径。$n返回：String，pku3b 命令输出；下载失败抛出 Error。$n$n完整示例（VerySh）：$n```verysh$nPrefix$nDo Call Load ( & $"io$" )$nImport PKU & $"autopku$"$nDo Call EchoLine ( Call From From PKU Assignments List ( False ) )$n# 换成实际作业 ID 和下载目录后取消注释：$n# Var String Result Call From From PKU Assignments Download ( & $"YOUR_ASSIGNMENT_ID$" & $"D:/PKU/downloads$" )$n# Do Call EchoLine ( @ Result )$n```"
+Def String Submit ( String Id String File ) ( Return Native Python ( & "autopku_submit" @ Id @ File ) )
+Document Submit & "用途：将一个本地文件提交给教学网中的指定作业。这是实际提交，不是预览。$n参数 Id：String，实际作业 ID。File：String，待提交的现有文件路径，建议使用绝对路径。$n返回：String，pku3b 提交结果；文件不存在、ID 无效或提交失败抛出 Error。$n$n完整示例（VerySh）：$n```verysh$nPrefix$nDo Call Load ( & $"io$" )$nImport PKU & $"autopku$"$n# 仅在确定要提交时，把 ID 和文件路径换成实际值，再取消下面两行的注释：$n# Var String Result Call From From PKU Assignments Submit ( & $"YOUR_ASSIGNMENT_ID$" & $"D:/PKU/answer.pdf$" )$n# Do Call EchoLine ( @ Result )$n```"
+Export ( List Download Submit )

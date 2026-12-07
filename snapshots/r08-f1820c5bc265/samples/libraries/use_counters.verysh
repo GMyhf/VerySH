@@ -1,0 +1,8 @@
+Prefix
+Do Load ( & "io" )
+Do Load ( & "counters" )
+Do EchoLine ( $ CounterAdd ( 2 ) )
+Do EchoLine ( $ CounterAdd ( 3 ) )
+Do EchoLine ( CounterGreeting ( & "VerySh" ) )
+Do Help ( & "counters" )
+Do Help ( & "CounterAdd" )

@@ -1,0 +1,21 @@
+[
+  {
+    "snapshot": "R01",
+    "version": null,
+    "files": 91,
+    "all_file_hashes_match": true,
+    "existing_output_refused": true
+  },
+  {
+    "snapshot": "R49",
+    "version": "0.7.21",
+    "files": 543,
+    "all_file_hashes_match": true,
+    "existing_output_refused": true
+  },
+  {
+    "loose_blob": "3681f5e904b96188cbfba34708c21d126f6623f7",
+    "declared_version": "0.6.0",
+    "hash_matches": true
+  }
+]

@@ -1,0 +1,54 @@
+Prefix
+
+Def String NetworkPump String Config EndDef
+    =-= Var Int Inbox IntField ( @ Config , 0 )
+    =-= Var Int Outbox IntField ( @ Config , 1 )
+    =-= Var Int Port IntField ( @ Config , 2 )
+    =-= Var Int Listener WsListen ( & "0.0.0.0" , Port )
+    =-= Var Int @ Peer [ 2 ]
+    =-= Var Int @ Gone [ 2 ]
+    =-= Var Int Count 0
+    =-= Var String S & ""
+    =-= Var String Pending & ""
+    =-= While ! ThreadStopping ( )
+            =-= If < Count 2
+                    =-= Var Int New WsAccept ( Listener , 1 )
+                        If != New 0
+                            =-= Assign Peer [ Count ] New
+                            =-= Do WsSend ( New , + & "welcome|" $ Count )
+                            =-= Do QueuePush ( Inbox , + & "join|" $ Count )
+                                Assign Count + Count 1
+                            Nop
+                    Nop
+            =-= Var Int Id 0
+            =-= While < Id Count
+                    =-= If WsAlive ( Peer [ Id ] )
+                            If WsReceive ( Peer [ Id ] , S , 0 )
+                                If && TextEqual ( Field ( @ S , 0 ) , & "input" ) < TextLength ( @ S ) 64
+                                    Do QueuePush ( Inbox , + $ Id + & "|" @ S )
+                                    Nop
+                                Nop
+                            Nop
+                    =-= If && ! WsAlive ( Peer [ Id ] ) == Gone [ Id ] 0
+                            =-= Do QueuePush ( Inbox , + & "left|" $ Id )
+                                Assign Gone [ Id ] 1
+                            Nop
+                        Assign Id + Id 1
+            =-= Assign Pending & ""
+            =-= While QueuePop ( Outbox , S , 0 )
+                    Assign Pending @ S
+            =-= If > TextLength ( @ Pending ) 0
+                    =-= Assign Id 0
+                        While < Id Count
+                            =-= If WsAlive ( Peer [ Id ] )
+                                    Do WsSend ( Peer [ Id ] , @ Pending )
+                                    Nop
+                                Assign Id + Id 1
+                    Nop
+                Do SleepMs ( 2 )
+    =-= Var Int Id 0
+    =-= While < Id Count
+            =-= Do WsClose ( Peer [ Id ] )
+                Assign Id + Id 1
+    =-= Do WsClose ( Listener )
+        Return & "network stopped"

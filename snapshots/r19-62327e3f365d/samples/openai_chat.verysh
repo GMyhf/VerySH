@@ -1,0 +1,19 @@
+Prefix
+Do Call Load ( & "io" )
+Import AI & "../modules/openai.verysh"
+# Set OPENAI_API_KEY and OPENAI_MODEL in your local environment before running.
+Var PythonObject Client Call From AI CreateClient ( Map () )
+Var List History List ( Map ( Pair & "role" & "user" Pair & "content" & "用一句中文介绍前缀表达式。" ) )
+Var PythonObject Stream Call From AI StartStream ( Client History Map () )
+Var Bool Done False
+While ! Done (
+    Var Any Event Call From AI NextEvent ( Stream 100 )
+    If IsNull Event () (
+        Var String Kind MapGet Event & "type"
+        If Call TextEqual ( Kind & "delta" ) ( Do Call Echo ( MapGet Event & "text" ) ) ()
+        If || Call TextEqual ( Kind & "completed" ) Call TextEqual ( Kind & "closed" ) ( Assign Done True ) ()
+        If Call TextEqual ( Kind & "error" ) ( Throw MapGet Event & "message" ) ()
+    )
+)
+Do Call From AI Close ( Stream )
+Do Call From AI Close ( Client )

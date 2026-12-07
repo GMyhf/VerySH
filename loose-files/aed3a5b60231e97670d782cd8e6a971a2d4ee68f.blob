@@ -1,0 +1,11 @@
+// The same Rust WASM parser used by Studio; no second grammar.
+import fs from 'node:fs';
+import readline from 'node:readline';
+import {fileURLToPath} from 'node:url';
+const candidates=[new URL('../verysh_syntax.wasm',import.meta.url),new URL('../editor/public/verysh_syntax.wasm',import.meta.url)];
+const path=process.env.VERYSH_SYNTAX_WASM||fileURLToPath(candidates.find(p=>fs.existsSync(p))||candidates[0]);
+const w=new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(path)),{}).exports;
+for await(const line of readline.createInterface({input:process.stdin,crlfDelay:Infinity})){
+ try{const {source}=JSON.parse(line),bytes=new TextEncoder().encode(source),p=w.vsh_alloc(bytes.length);new Uint8Array(w.memory.buffer,p,bytes.length).set(bytes);const r=w.vsh_parse(p,bytes.length),n=w.vsh_result_length();try{process.stdout.write(new TextDecoder().decode(new Uint8Array(w.memory.buffer,r,n))+'\n');}finally{w.vsh_free(p,bytes.length);w.vsh_free(r,n);}}
+ catch(e){process.stdout.write(JSON.stringify({ok:false,error:String(e)})+'\n');}
+}

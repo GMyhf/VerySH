@@ -1,0 +1,436 @@
+[
+  {
+    "case": "arithmetic",
+    "original": {
+      "code": 0,
+      "out": "5|4|3|3.5",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "5|4|3|3.5",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "integer_bits",
+    "original": {
+      "code": 0,
+      "out": "2|3|5|4",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "2|3|5|4",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "comparisons",
+    "original": {
+      "code": 0,
+      "out": "True|True|True|False|True|True|False|True|True|",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "True|True|True|False|True|True|False|True|True|",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "conversion",
+    "original": {
+      "code": 0,
+      "out": "True|A|4|4|B|True|",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "True|A|4|4|B|True|",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "strings",
+    "original": {
+      "code": 0,
+      "out": "hello world|\r\n\t$\"",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "hello world|\r\n\t$\"",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "string_variable",
+    "original": {
+      "code": 0,
+      "out": "abcd",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "abcd",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "chinese",
+    "original": {
+      "code": 0,
+      "out": "中文测试",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "中文测试",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "assignment",
+    "original": {
+      "code": 0,
+      "out": "5",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "5",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "shadow",
+    "original": {
+      "code": 0,
+      "out": "97",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "97",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "scope_write",
+    "original": {
+      "code": 0,
+      "out": "8",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "8",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "array",
+    "original": {
+      "code": 0,
+      "out": "26",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "26",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "char_array",
+    "original": {
+      "code": 0,
+      "out": "A",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "A",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "string_array",
+    "original": {
+      "code": 0,
+      "out": "array",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "array",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "if_true",
+    "original": {
+      "code": 0,
+      "out": "YES",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "YES",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "if_false",
+    "original": {
+      "code": 0,
+      "out": "YES",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "YES",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "single_if",
+    "original": {
+      "code": 0,
+      "out": "Y",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "Y",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "for",
+    "original": {
+      "code": 0,
+      "out": "0123",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "0123",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "for_down",
+    "original": {
+      "code": 0,
+      "out": "321",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "321",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "nested_for",
+    "original": {
+      "code": 0,
+      "out": "0|1|2|10|11|12|",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "0|1|2|10|11|12|",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "while",
+    "original": {
+      "code": 0,
+      "out": "0123",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "0123",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "break",
+    "original": {
+      "code": 0,
+      "out": "0123",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "0123",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "gap",
+    "original": {
+      "code": 0,
+      "out": "023",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "023",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "nested_while",
+    "original": {
+      "code": 0,
+      "out": "0|1|10|11|",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "0|1|10|11|",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "math",
+    "original": {
+      "code": 0,
+      "out": "3|0|1|3|2|4|",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "3|0|1|3|2|4|",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "key_constants",
+    "original": {
+      "code": 0,
+      "out": "13|17|16|8|65|90|0|0|0|",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "13|17|16|8|65|90|0|0|0|",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "random",
+    "original": {
+      "code": 0,
+      "out": "41|18467",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "41|18467",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "comments",
+    "original": {
+      "code": 0,
+      "out": "OK",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "OK",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "float_promotion",
+    "original": {
+      "code": 0,
+      "out": "2.25|10|4",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "2.25|10|4",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "inner_exit",
+    "original": {
+      "code": 0,
+      "out": "INNERAFTER",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "INNERAFTER",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "single_exit",
+    "original": {
+      "code": 0,
+      "out": "AFTER",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "AFTER",
+      "err": ""
+    },
+    "match": true
+  },
+  {
+    "case": "loop_exit",
+    "original": {
+      "code": 0,
+      "out": "01AFTER",
+      "err": ""
+    },
+    "rebuilt": {
+      "code": 0,
+      "out": "01AFTER",
+      "err": ""
+    },
+    "match": true
+  }
+]

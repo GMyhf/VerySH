@@ -1,0 +1,32 @@
+Prefix
+Do Call Load ( & "io" )
+Import AI & "openai"
+Import Text & "python/text"
+Var PythonObject Client Call From AI CreateClient ( Map () )
+Var PythonObject Stream Call From AI StartStream ( Client & "用一个简短例子解释递归。" Map () )
+Var Bool Done False
+Try (
+    While ! Done (
+        Var Any Event Call From AI NextEvent ( Stream 100 )
+        If IsNull Event ( Nop ) (
+            Var String Kind MapGet Event & "type"
+            If Call From Text Equals ( @ Kind & "delta" ) (
+                Do Call Echo ( MapGet Event & "text" )
+            ) (
+                If Call From Text Equals ( @ Kind & "error" ) (
+                    Do Call EchoLine ( MapGet Event & "message" )
+                    Do Call From AI Cancel ( Stream )
+                    Assign Done True
+                ) (
+                    If || Call From Text Equals ( @ Kind & "completed" ) Call From Text Equals ( @ Kind & "closed" ) ( Assign Done True ) ( Nop )
+                )
+            )
+        )
+    )
+) Catch Error E (
+    Do Call EchoLine ( Member Message E )
+    Do Call From AI Cancel ( Stream )
+)
+Do Call EchoLine ( & "" )
+Do Call From AI Close ( Stream )
+Do Call From AI Close ( Client )

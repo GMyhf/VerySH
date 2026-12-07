@@ -1,0 +1,11 @@
+- Load ( & "output" )
+- Load ( & "math" )
+If == + 2 3 5
+(
+- Echo ( & "YES" )
+)
+Else
+(
+- Echo ( & "NO" )
+)
+Exit

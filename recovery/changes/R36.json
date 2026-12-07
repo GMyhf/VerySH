@@ -1,0 +1,45 @@
+{
+  "snapshot": "R36",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "debug_runtime.h",
+    "docs/DEBUGGER.md",
+    "editor/src-tauri/src/debugger.rs",
+    "editor/src/debugger.ts",
+    "editor/src/raw.d.ts",
+    "samples/debugger/main.verysh",
+    "tests/debugger_backend_check.py",
+    "tests/debugger_check.py"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/blocks.ts",
+    "editor/src/main.ts",
+    "editor/src/style.css",
+    "editor/src/ui.ts",
+    "main.cpp",
+    "native.cpp",
+    "native.h",
+    "prefix.cpp",
+    "runtime_extensions.h",
+    "verysh.h"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 8,
+    "removed": 0,
+    "modified": 21,
+    "identical": 398
+  }
+}

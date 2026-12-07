@@ -1,0 +1,67 @@
+Prefix
+Do Load ( & "io" )
+Do Load ( & "threads" )
+Do Load ( & "websocket2" )
+Import & "rules.verysh"
+Import & "network.verysh"
+Var Int @ P [ 2 , 8 ]
+Var Int @ B [ 32 , 5 ]
+Do InitWorld ( )
+Var Int Port 19876
+Var Int MaxTicks 0
+If > ArgCount ( ) 0
+    Assign Port IntField ( Arg ( 0 ) , 0 )
+    Nop
+If > ArgCount ( ) 1
+    Assign MaxTicks IntField ( Arg ( 1 ) , 0 )
+    Nop
+Var Int Inbox QueueCreate ( 256 )
+Var Int Outbox QueueCreate ( 8 )
+Var Int Worker ThreadStart ( & "NetworkPump" , + $ Inbox + & "|" + $ Outbox + & "|" $ Port )
+Do EchoLine ( + & "TANK SERVER port=" $ Port )
+Var Int Tick 0
+Var Int Players 0
+Var Int Start TickMs ( )
+Var String Message & ""
+Var Int Id 0
+Var Int Mask 0
+Var Int Seq 0
+While || == MaxTicks 0 < Tick MaxTicks
+    =-= Var Int FrameStart TickMs ( )
+    =-= While QueuePop ( Inbox , Message , 0 )
+            If TextEqual ( Field ( @ Message , 0 ) , & "join" )
+                =-= Assign Players + Players 1
+                    Do EchoLine ( + & "PLAYER " Field ( @ Message , 1 ) )
+                If TextEqual ( Field ( @ Message , 0 ) , & "left" )
+                    =-= Do EchoLine ( & "DISCONNECTED" )
+                        Assign MaxTicks + Tick 1
+                    If && TryIntField ( @ Message , 0 , Id ) && TryIntField ( @ Message , 2 , Mask ) TryIntField ( @ Message , 3 , Seq )
+                        If && && >= Id 0 < Id 2 && >= Mask 0 <= Mask 31
+                            If > Seq P [ Id , 7 ]
+                                =-= Assign P [ Id , 6 ] Mask
+                                    Assign P [ Id , 7 ] Seq
+                                Nop
+                            Nop
+                        Nop
+    =-= If >= Players 2
+            =-= Do StepWorld ( )
+            =-= Assign Tick + Tick 1
+                Do QueuePush ( Outbox , Snapshot ( Tick ) )
+            If > - TickMs ( ) Start 30000
+                =-= Do EchoLine ( & "WAIT TIMEOUT" )
+                    Break
+                Nop
+    =-= If ThreadJoin ( Worker , 0 )
+            =-= Do Require ( TextEqual ( ThreadError ( Worker ) , & "" ) , ThreadError ( Worker ) )
+                Break
+            Nop
+    =-= Var Int Delay - 33 - TickMs ( ) FrameStart
+        If > Delay 0
+            Do SleepMs ( Delay )
+            Nop
+Do ThreadStop ( Worker )
+Do Require ( ThreadJoin ( Worker , 5000 ) , & "network shutdown timed out" )
+Do Require ( TextEqual ( ThreadError ( Worker ) , & "" ) , ThreadError ( Worker ) )
+Do QueueRelease ( Inbox )
+Do QueueRelease ( Outbox )
+Do EchoLine ( + & "FINAL|" + $ Tick + & "|" + $ P [ 0 , 4 ] + & "|" $ P [ 1 , 4 ] )

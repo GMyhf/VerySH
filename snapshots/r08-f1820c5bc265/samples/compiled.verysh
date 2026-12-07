@@ -1,0 +1,10 @@
+Var Bool Compile = True
+- Load ( & "io" )
+- Load ( & "math" )
+Var Int I
+For Sf 0 Ef 3 Step 1 Vf I
+(
+    - Echo ( + $ I & " " )
+)
+- Echo ( + & "sqrt(9)=" $ sqrt ( 9 ) )
+Exit

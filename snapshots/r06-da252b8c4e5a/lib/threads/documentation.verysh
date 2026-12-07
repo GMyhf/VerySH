@@ -1,0 +1,9 @@
+Prefix
+# Documentation source embedded into this library at build time.
+Document Library & "Script worker threads use isolated variables. This library supplies bounded thread-safe String queues; load libraries before ThreadStart."
+Document Eeg & "Internal cleanup; all workers are joined before library cleanup."
+Document QueueClose & "QueueClose(queue) rejects new messages and wakes waiting consumers."
+Document QueueCreate & "QueueCreate(capacity) creates a bounded thread-safe String queue (1..4096 messages)."
+Document QueuePop & "QueuePop(queue,String destination,timeoutMs) waits 0..30000 ms. False preserves destination; closed queues drain existing messages."
+Document QueuePush & "QueuePush(queue,text) returns False if full or closed. Messages are copied; maximum 64 KiB."
+Document QueueRelease & "QueueRelease(queue) closes and invalidates the handle."

@@ -1,0 +1,23 @@
+Prefix
+Document Library & "Clang-generated C++ bindings: sample_cpp; PODs map to named Maps, classes use explicit NativeObject handles."
+Def Any LengthSquared ( Any p ) ( Return Native Cpp ( & "sample_cpp" & "LengthSquared" p ) )
+Document LengthSquared & "Generated Clang binding: LengthSquared; double (Point)"
+Def Any Scale ( Any Data Any Count ) ( Return Native Cpp ( & "sample_cpp" & "Scale" Data Count ) )
+Document Scale & "Generated Clang binding: Scale; void (float *, int)"
+Def Any Apply ( Any Value Any Callback ) ( Return Native Cpp ( & "sample_cpp" & "Apply" Value Callback ) )
+Document Apply & "Generated Clang binding: Apply; int (int, int (*)(int))"
+Def Any AddLong ( Any a Any b ) ( Return Native Cpp ( & "sample_cpp" & "AddLong" a b ) )
+Document AddLong & "Generated Clang binding: AddLong; long long (long long, long long)"
+Def Any Counter_Create ( Any initial ) ( Return Native Cpp ( & "sample_cpp" & "Counter_Create" initial ) )
+Document Counter_Create & "Generated Clang binding: Counter; Counter * (int)"
+Def Any Counter_Add ( Any Object Any n ) ( Return Native Cpp ( & "sample_cpp" & "Counter_Add" Object n ) )
+Document Counter_Add & "Generated Clang binding: Counter::Add; int (int)"
+Def Any Counter_Get ( Any Object ) ( Return Native Cpp ( & "sample_cpp" & "Counter_Get" Object ) )
+Document Counter_Get & "Generated Clang binding: Counter::Get; int ()"
+Def Map Point_Make ( Any X Any Y ) ( Return Map ( Pair & "X" X Pair & "Y" Y ) )
+Document Point_Make & "Construct a POD Map for Point with fields X, Y"
+Def Bool Release ( NativeObject Object ) ( Return Native Cpp ( & "sample_cpp" & "$$release" Object ) )
+Document Release & "Release an explicitly managed native class instance."
+Var Long Blue 1
+Var Long Orange 2
+Export ( LengthSquared Scale Apply AddLong Counter_Create Counter_Add Counter_Get Point_Make Blue Orange Release )

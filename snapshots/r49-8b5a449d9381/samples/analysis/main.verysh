@@ -1,0 +1,8 @@
+Prefix
+Do Call Load ( & "io" )
+Import Math & "math"
+Var Func Sum Function From Math Add
+Do Call EchoLine ( $ Call From Math Add ( 2 3 ) )
+Do Call EchoLine ( $ Call Value Sum ( 4 5 ) )
+# 去掉下一行开头的注释，会提示第一个参数需要 Int，实际为 String。
+# Do Call From Math Add ( & "two" 3 )

@@ -1,0 +1,1 @@
+{"functions":{"Scale":{"parameters":{"Data":{"buffer":"inout","element":"float","length":"Count","ownership":"borrowed"}}},"Apply":{"parameters":{"Callback":{"callback":{"parameters":["int"],"result":"int","lifetime":"call"}}}}}}

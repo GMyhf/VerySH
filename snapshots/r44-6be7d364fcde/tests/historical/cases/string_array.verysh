@@ -1,0 +1,6 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var String @ A [ 2 ]
+Assign A [ 1 ] & "array"
+- Echo ( @ A [ 1 ] )
+Exit

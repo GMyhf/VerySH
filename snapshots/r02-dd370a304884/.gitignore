@@ -1,0 +1,19 @@
+# Compiled binaries and intermediate files
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.ilk
+
+# Local IDE state
+*.layout
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated runtime template and local verification artifacts
+.cache/

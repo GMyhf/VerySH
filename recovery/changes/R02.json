@@ -1,0 +1,17 @@
+{
+  "snapshot": "R02",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [],
+  "removed": [],
+  "modified": [
+    "README.md",
+    "RECOVERY.md"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 0,
+    "removed": 0,
+    "modified": 2,
+    "identical": 89
+  }
+}

@@ -1,0 +1,2 @@
+// Blockly-style silhouettes, without nested rectangular container borders.
+export function blockPath(width:number,height:number,branch:boolean){const w=Math.max(50,width),h=Math.max(28,height),top='M 7 1 H 23 L 28 6 H 39 L 44 1 H '+(w-7)+' Q '+(w-1)+' 1 '+(w-1)+' 7';if(!branch)return top+' V '+(h-7)+' Q '+(w-1)+' '+(h-1)+' '+(w-7)+' '+(h-1)+' H 7 Q 1 '+(h-1)+' 1 '+(h-7)+' V 7 Q 1 1 7 1 Z';const head=31;return top+' V '+head+' H 23 L 18 '+(head+5)+' V '+(h-14)+' L 23 '+(h-9)+' H 56 V '+(h-1)+' H 7 Q 1 '+(h-1)+' 1 '+(h-7)+' V 7 Q 1 1 7 1 Z';}

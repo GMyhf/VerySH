@@ -1,0 +1,30 @@
+{
+  "snapshot": "R34",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [],
+  "removed": [],
+  "modified": [
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "docs/reference/modules/autopku/module.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/generated/catalog.json",
+    "modules/autopku/module.verysh",
+    "tools/stage_autopku.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 0,
+    "removed": 0,
+    "modified": 15,
+    "identical": 397
+  }
+}

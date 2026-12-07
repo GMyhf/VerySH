@@ -1,0 +1,5 @@
+{
+  "code": 0,
+  "stdout": "VerySh 主解释器已恢复。\r\n0 1 2 \r\nsqrt(9)=3\r\n",
+  "stderr": ""
+}

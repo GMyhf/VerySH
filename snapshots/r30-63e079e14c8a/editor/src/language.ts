@@ -1,0 +1,98 @@
+import type {SyntaxNode,SyntaxResult} from './model';
+import {byteToChar} from './model';
+import catalog from './generated/catalog.json';
+import templates from '../../syntax/nodes.json';
+import operators from '../../syntax/operators.json';
+import type {PaletteEntry} from './library';
+export const keywords=catalog.keywords;
+export interface SymbolInfo{name:string;kind:string;type:string;params?:{type:string;name:string;ref?:boolean}[];doc?:string;file:string;start:number;from:number;to:number;library?:string}
+export interface Issue{from:number;to:number;severity:'error'|'warning';message:string}
+export type Parser=(s:string)=>SyntaxResult;
+export const defaultValue=(type:string,ref=false)=>ref?'Value':type==='String'?'& ""':type==='Bool'?'False':type==='List'?'List ()':type==='Map'?'Map ()':type==='Func'?'Function Handler':['Int','Long','Double','Char'].includes(type)?'0':'Null';
+export const nativeSymbols:SymbolInfo[]=catalog.native.map(f=>({...f,kind:'function',type:f.result,file:'lib/'+f.library,start:0,from:0,to:Infinity}));
+const builtin:SymbolInfo[]=[{name:'Load',params:[{type:'String',name:'Library'}],result:'Bool',doc:catalog.runtimeDocumentation.Load},...catalog.runtime].map(f=>({...f,type:f.result,kind:'function',file:'runtime',start:0,from:0,to:Infinity}));
+export function declarations(source:string,file:string,parser:Parser):SymbolInfo[]{const r=parser(source);if(!r.ok)return partialDeclarations(source,file,r);const docs=new Map<string,string>();const walkDocs=(nodes:SyntaxNode[])=>nodes.forEach(n=>{if(n.kind==='Document'){const literal=n.children[1]?.children[0];docs.set(n.children[0]?.text,r.tokens?.find(t=>t.quoted&&t.start===literal?.start)?.text??n.children[1]?.text.replace(/^&\s*"|"$/g,''));}walkDocs(n.children);});walkDocs(r.nodes??[]);const out:SymbolInfo[]=[];
+ const add=(n:SyntaxNode,kind:string,type:string,scope:[number,number],params?:SymbolInfo['params'])=>out.push({name:n.text,kind,type,params,file,start:n.start,from:scope[0],to:scope[1],doc:docs.get(n.text)});
+ const visit=(nodes:SyntaxNode[],scope:[number,number])=>{for(const n of nodes){const c=n.children;
+  if(n.kind==='Def'){if(c[1]?.kind==='symbol')add(c[1],'function',c[0].text,scope,params(c[2]));visit(c.slice(-1),[n.start,n.end]);for(const p of paramNodes(c[2]))add(p.name,'variable',p.type,[n.start,n.end]);continue;}
+  if(n.kind==='Lambda'||n.kind==='Init'){const p=c[n.kind==='Lambda'?1:0];for(const arg of paramNodes(p))add(arg.name,'variable',arg.type,[n.start,n.end]);visit(c.slice(-1),[n.start,n.end]);continue;}
+  if(n.kind==='Var'&&c[1])add(c[c[1].text==='@'?2:1],'variable',c[0].text,scope);
+  if((n.kind==='Class'||n.kind==='Struct')&&c[0]){add(c[0],'class',n.kind,scope);visit(c.slice(-1),[n.start,n.end]);continue;}
+  if(n.kind==='Field'&&c[1])add(c[1],'property',c[0].text,scope);
+  if(n.kind==='Import'&&c[0])add(c[0],'namespace',c[1].text,scope);
+  if(n.kind==='For'&&c[1])add(c[1],'variable',c[0].text,[n.start,n.end]);
+  if(n.kind==='ForEach')for(const p of c[0]?.children??[])add(p,'variable','Any',[n.start,n.end]);
+  if(n.kind==='Try'&&c[3])add(c[3],'variable','Error',[c[4].start,c[4].end]);
+  visit(c,['Scope','For','While','ForEach'].includes(n.kind)?[n.start,n.end]:scope);
+ }};visit(r.nodes??[],[0,Infinity]);return out;
+}
+// In-progress expressions must not erase symbols already typed in the file.
+function partialDeclarations(source:string,file:string,r:SyntaxResult):SymbolInfo[]{
+ const chars=[...source.split('')];for(const t of r.tokens??[])if(t.trivia||t.quoted)for(let i=byteToChar(source,t.start);i<byteToChar(source,t.end);i++)if(chars[i]!=='\n')chars[i]=' ';const masked=chars.join('');const out:SymbolInfo[]=[];
+ const add=(m:RegExpMatchArray,name:string,kind:string,type:string,params?:SymbolInfo['params'])=>out.push({name,kind,type,params,file,start:new TextEncoder().encode(source.slice(0,m.index)).length,from:0,to:Infinity});
+ for(const m of masked.matchAll(/\b(?:Var|Field)\s+(\w+)\s+(\w+)/g))add(m,m[2],'variable',m[1]);
+ for(const m of masked.matchAll(/\bDef\s+(\w+)\s+(\w+)\s*\(([^)]*)\)/g)){const words=m[3].trim().split(/\s+/).filter(Boolean),params=[];for(let i=0;i+1<words.length;i+=2)params.push({type:words[i],name:words[i+1]});add(m,m[2],'function',m[1],params);}
+ for(const m of masked.matchAll(/\bImport\s+(\w+)\s+&/g)){const tail=source.slice(m.index!+m[0].length);const value=tail.match(/^\s*("(?:\$[^\n]|[^"\n])*")/);if(value)add(m,m[1],'namespace','& '+value[1]);}
+ return out;
+}
+function paramNodes(n?:SyntaxNode){const out:{type:string;name:SyntaxNode}[]=[];const c=n?.children??[];let i=0;const selector=(depth=0):string=>{if(depth>64||i>=c.length)return '';const head=c[i++].text;return head==='From'?'From '+selector(depth+1)+' '+(c[i++]?.text??''):head;};while(i<c.length){let type=c[i++]?.text;if(type==='From')type+=' '+selector()+' '+(c[i++]?.text??'');if(c[i])out.push({type,name:c[i++]});}return out;}
+
+function params(n?:SyntaxNode){return paramNodes(n).map(p=>({type:p.type,name:p.name.text}));}
+export function resolveModule(path:string,file:string,files:Map<string,string>){
+ const normalize=(path:string)=>{const out:string[]=[];for(const p of path.replaceAll('\\','/').split('/')){if(p==='..')out.pop();else if(p&&p!=='.')out.push(p);}return out.join('/');};
+ const relative=normalize(file.split('/').slice(0,-1).join('/')+'/'+path),library=normalize(path);
+ const candidates=(p:string)=>[p,p+'/module.verysh',p+'/index.verysh',p+'.verysh'];
+ for(const candidate of candidates(relative))if(files.has(candidate))return {file:candidate,source:files.get(candidate)!};
+ for(const candidate of [...candidates(relative),...candidates(library)])if(Object.hasOwn(catalog.modules,candidate))return {file:candidate,source:(catalog.modules as Record<string,string>)[candidate]};
+ const key=Object.keys(catalog.modules).find(k=>relative.endsWith('/'+k));return key?{file:key,source:(catalog.modules as Record<string,string>)[key]}:undefined;
+}
+function exported(source:string,parser:Parser){return new Set((parser(source).nodes??[]).filter(n=>n.kind==='Export').flatMap(n=>n.children[0]?.children.map(c=>c.text)??[]));}
+export function resolveSelector(selector:string,source:string,file:string,files:Map<string,string>,parser:Parser){
+ const words=selector.trim().split(/\s+/);let at=0;
+ const select=(depth=0):{file:string;source:string}|undefined=>{if(depth>64)return;const name=words[at++];if(name==='From'){const parent=select(depth+1),child=words[at++];if(!parent||!exported(parent.source,parser).has(child))return;return imported(child,parent.source,parent.file);}return imported(name,source,file);};
+ const imported=(name:string,text:string,path:string)=>{const decl=declarations(text,path,parser).find(s=>s.kind==='namespace'&&s.name===name);const target=decl?.type.match(/^&\s*"(.*)"$/)?.[1];return target?resolveModule(target,path,files):undefined;};
+ const result=select();return at===words.length?result:undefined;
+}
+export function moduleSymbols(selector:string,source:string,file:string,files:Map<string,string>,parser:Parser){const module=resolveSelector(selector,source,file,files,parser);if(!module)return [];const names=exported(module.source,parser);return declarations(module.source,module.file,parser).filter(s=>s.from===0&&names.has(s.name));}
+export function visible(source:string,file:string,at:number,parser:Parser){const b=new TextEncoder().encode(source.slice(0,at)).length;const local=declarations(source,file,parser).filter(s=>s.from<=b&&b<=s.to);const loaded=new Set([...source.matchAll(/Call\s+Load\s*\(\s*&\s*"([^"]+)"/g)].map(m=>m[1]));const constants:SymbolInfo[]=catalog.constants.filter(c=>loaded.has(c.library)).map(c=>({...c,kind:'constant',type:'Int',file:'lib/'+c.library,start:0,from:0,to:Infinity}));return [...local,...constants,...builtin,...nativeSymbols.filter(s=>loaded.has(s.library!))];}
+export function completionOptions(source:string,file:string,at:number,files:Map<string,string>,parser:Parser){const before=source.slice(0,at);const module=before.match(/(?:Call|Function)\s+From\s+([^()\n]*)$/);if(module){const parts=module[1].trim().split(/\s+/).filter(Boolean);let levels=0;while(parts[levels]==='From')levels++;const needed=levels*2+1;if(parts.length>=needed){const selector=parts.slice(0,needed).join(' ');return moduleSymbols(selector,source,file,files,parser).filter(s=>s.kind==='function').map(s=>({label:s.name,type:s.kind,detail:signature(s),info:s.doc??''}));}if(parts.length>levels){const known=parts.slice(levels),selector='From '.repeat(Math.max(0,known.length-1))+known.join(' ');return moduleSymbols(selector,source,file,files,parser).filter(s=>s.kind==='namespace').map(s=>({label:s.name,type:s.kind,detail:'子库',info:s.doc??''}));}}
+
+ const call=/(?:Call|Function)\s+\w*$/.test(before);const symbols=visible(source,file,at,parser).filter(s=>!call||s.kind==='function');const result=symbols.map(s=>({label:s.name,type:s.kind,detail:signature(s),info:s.doc??''}));if(!call)result.push(...keywords.map(label=>({label,type:'keyword',detail:'VerySh',info:templates.find(t=>t.source.startsWith(label+' '))?.source??''})));return [...new Map(result.map(s=>[s.label,s])).values()];}
+export function signature(s:SymbolInfo){return s.params?`${s.type} ${s.name} ( ${s.params.map(p=>p.type+' '+p.name).join(' ')} )`:s.type+' '+s.name;}
+export function issues(source:string,file:string,files:Map<string,string>,parser:Parser):Issue[]{const r=parser(source);if(!r.ok){const line=Number(r.error?.match(/^(\d+):/)?.[1]??0);let from=0;if(line)from=source.split('\n').slice(0,line-1).join('\n').length+(line>1?1:0);else{const stack:number[]=[];let quoted=false,comment=false,block=false;for(let i=0;i<source.length;i++){const ch=source[i];if(comment){if(ch==='\n')comment=false;continue;}if(quoted){if(ch==='$')i++;else if(ch==='"')quoted=false;continue;}if(source.slice(i,i+2)==='##'){block=!block;i++;continue;}if(block)continue;if(ch==='#'){comment=true;continue;}if(ch==='"'){quoted=true;continue;}if(ch==='('||ch==='[')stack.push(i);else if(ch===')'||ch===']'){if(!stack.length){from=i;break;}stack.pop();}}from=stack.at(-1)??(r.error?.includes('end')?byteToChar(source,r.tokens?.filter(t=>!t.trivia).at(-1)?.start??source.length):from);}return [{from,to:Math.min(source.length,from+1),severity:'error',message:r.error??'语法错误'}];}
+ const result:Issue[]=[];const locals=declarations(source,file,parser);const external=visible(source,file,0,parser).filter(s=>s.file!==file);const issue=(n:SyntaxNode,message:string,severity:'error'|'warning'='error')=>result.push({from:byteToChar(source,n.start),to:byteToChar(source,n.end),message,severity});
+ const visit=(nodes:SyntaxNode[],loop=0,fn=0)=>{for(const n of nodes){const c=n.children;const available=[...locals.filter(s=>s.from<=n.start&&n.start<=s.to),...external];
+  if((n.text==='Break'||n.text==='Gap')&&!loop)issue(n,'此控制语句必须位于循环内');
+  if(n.kind==='Return'&&!fn)issue(n,'Return 必须位于函数或闭包内');
+  if(n.kind==='Import'){const path=c[1]?.text.match(/^&\s*"(.*)"$/)?.[1];if(path&&!resolveModule(path,file,files))issue(c[1],'未找到项目模块：'+path,'warning');}
+  if(n.kind==='Call'){let target:SymbolInfo|undefined;const head=c[0];if(head?.kind==='From')target=moduleSymbols(head.children[0].text,source,file,files,parser).find(s=>s.name===head.children[1].text);else if(head?.kind==='symbol'&&head.text!=='Value'){target=available.find(s=>s.name===head.text&&s.kind==='function');if(!target){const matches=[...available.filter(s=>s.kind==='function'),...nativeSymbols].filter(s=>s.name.toLowerCase()===head.text.toLowerCase()),candidate=matches.find(s=>s.name===head.text)??matches[0];let message='未解析函数 '+head.text;if(candidate){if(candidate.name!==head.text)message+='；是否指 '+candidate.name+'？函数名区分大小写';if(candidate.library&&!available.some(s=>s.name===candidate.name&&s.library===candidate.library))message+='；先添加 Do Call Load ( & "'+candidate.library+'" )';}else message+='；请检查名称或加载对应库';issue(head,message,'warning');}}const args=c.at(-1)?.children??[];if(target?.params&&target.params.length!==args.length&&!(target.name==='Load'&&args.length===2))issue(n,`${target.name} 需要 ${target.params.length} 个参数，实际 ${args.length} 个`);}
+  if(n.kind==='Assign'&&c[0]?.kind==='symbol'&&!available.some(s=>s.name===c[0].text))issue(c[0],'赋值目标未定义：'+c[0].text);
+  if(n.kind==='Var'&&c[2]){const inferred=c[2].kind==='number'?'Int':c[2].kind==='&'&&c[2].children[0]?.kind==='string'?'String':['True','False'].includes(c[2].text)?'Bool':undefined;if(inferred&&['Int','Long','Double','Bool','String'].includes(c[0].text)&&((c[0].text==='String')!==(inferred==='String')))issue(c[2],`初始化值 ${inferred} 与 ${c[0].text} 不匹配`);}
+  if(n.kind==='Code')continue;
+  visit(c,['For','ForEach','While'].includes(n.kind)?loop+1:['Def','Lambda'].includes(n.kind)?0:loop,['Def','Lambda','Init'].includes(n.kind)?fn+1:fn);
+ }};visit(r.nodes??[]);for(const s of locals){if(locals.some(t=>t!==s&&t.name===s.name&&t.from===s.from&&t.start<s.start))result.push({from:byteToChar(source,s.start),to:byteToChar(source,s.start)+s.name.length,severity:'warning',message:'同一作用域重复定义：'+s.name});}return result;
+}
+export function palette(parser:Parser,files:Map<string,string>,active:string){const list:PaletteEntry[]=[...templates,...operators.map(op=>({label:op,source:`${op} 1 2`,category:'语言 / 运算符'})),...builtin.map(f=>({label:f.name,source:`Call ${f.name} ( ${f.params!.map(p=>defaultValue(p.type)).join(' ')} )`,category:'运行时',help:signature(f)+'\n'+(f.doc??'')}))];
+ for(const lib of new Set(nativeSymbols.map(f=>f.library!)))list.push({label:'加载 '+lib,source:`Do Call Load ( & "${lib}" )`,category:'库 / 原生 / '+lib});
+ for(const f of nativeSymbols)list.push({label:f.name,source:`Call ${f.name} ( ${f.params!.map(p=>defaultValue(p.type,p.ref)).join(' ')} )`,category:'库 / 原生 / '+f.library,help:signature(f)+'\n'+(f.doc??''),dependency:{load:f.library}});
+ for(const [path,source]of Object.entries(catalog.modules)){const alias=(path.includes('sample_cpp')?'Cpp':(path.endsWith('/module.verysh')?path.split('/').at(-2)!:path.split('/').at(-1)!.replace('.verysh','')));const category='库 / '+path.replace('/module.verysh','').replace('.verysh','');list.push({label:'导入 '+alias,source:`Import ${alias} & "${path}"`,category});const exports=new Set((parser(source).nodes??[]).filter(n=>n.kind==='Export').flatMap(n=>n.children[0].children.map(c=>c.text)));for(const f of declarations(source,path,parser).filter(s=>s.params&&s.from===0&&exports.has(s.name)))list.push({label:f.name,source:`Call From ${alias} ${f.name} ( ${f.params!.map(p=>defaultValue(p.type)).join(' ')} )`,category,help:signature(f)+'\n'+(f.doc??''),dependency:{path,alias}});}
+ // Exported submodules may live outside their parent directory (Python/OpenAI).
+ for(const [path,source]of Object.entries(catalog.modules).filter(([path])=>path.endsWith('/module.verysh'))){
+  const parent=path.slice(0,-'/module.verysh'.length),alias=parent.split('/').at(-1)!;
+  const exportedNames=exported(source,parser);
+  for(const child of declarations(source,path,parser).filter(s=>s.kind==='namespace'&&exportedNames.has(s.name))){
+   const target=child.type.match(/^&\s*"(.*)"$/)?.[1],module=target?resolveModule(target,path,files):undefined;
+   if(!module||module.file.startsWith(parent+'/'))continue;
+   const names=exported(module.source,parser);
+   for(const f of declarations(module.source,module.file,parser).filter(s=>s.params&&s.from===0&&names.has(s.name)))list.push({label:f.name,source:`Call From From ${alias} ${child.name} ${f.name} ( ${f.params!.map(p=>defaultValue(p.type)).join(' ')} )`,category:'库 / '+parent+' / '+child.name,help:signature(f)+'\n'+(f.doc??''),dependency:{path:parent,alias}});
+  }
+ }
+ for(const f of declarations(files.get(active)??'',active,parser).filter(s=>s.params&&s.from===0))list.push({label:f.name,source:`Call ${f.name} ( ${f.params!.map(p=>defaultValue(p.type)).join(' ')} )`,category:'当前文件'});
+ for(const c of catalog.constants)list.push({label:c.name,source:c.name,category:'库 / 原生 / '+c.library,help:'Int '+c.name+'\n'+c.doc,dependency:{load:c.library}});
+ const projectSource=files.get(active)??'';
+ const addModule=(selector:string,title:string,depth=0)=>{if(depth>8)return;for(const f of moduleSymbols(selector,projectSource,active,files,parser)){if(f.params)list.push({label:f.name,source:`Call From ${selector} ${f.name} ( ${f.params.map(p=>defaultValue(p.type)).join(' ')} )`,category:'项目模块 / '+title,help:signature(f)+'\n'+(f.doc??'')});else if(f.kind==='namespace')addModule('From '+selector+' '+f.name,title+' / '+f.name,depth+1);}};
+ for(const s of declarations(projectSource,active,parser).filter(s=>s.from===0&&!s.params)){if(s.kind==='variable')list.push({label:s.name,source:s.name,category:'当前文件'});if(s.kind==='class')list.push({label:'New '+s.name,source:`New ${s.name} ()`,category:'当前文件'});if(s.kind==='namespace')addModule(s.name,s.name);}
+ // A call has one palette entry. Its destination inserts a real Do parent
+ // when used as a statement, so a second "execute" template is redundant.
+ return [...new Map(list.map(t=>[t.category+':'+t.source,t])).values()];
+}

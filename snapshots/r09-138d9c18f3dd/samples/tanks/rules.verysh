@@ -1,0 +1,131 @@
+Prefix
+
+Def Bool Blocked Int X Int Y EndDef
+    Return || || < X 24 > X 776 || || < Y 24 > Y 576 && && > X 354 < X 446 || && > Y 74 < Y 246 && > Y 354 < Y 526
+
+Def Int Abs Int N EndDef
+    If < N 0
+        Return - 0 N
+        Return N
+
+Def Bool Near Int X Int Y Int A Int B Int Radius EndDef
+    Return && < Abs ( - X A ) Radius < Abs ( - Y B ) Radius
+
+Def Int InitWorld EndDef
+    =-= Assign P [ 0 , 0 ] 100
+    =-= Assign P [ 0 , 1 ] 300
+    =-= Assign P [ 0 , 2 ] 1
+    =-= Assign P [ 0 , 3 ] 3
+    =-= Assign P [ 1 , 0 ] 700
+    =-= Assign P [ 1 , 1 ] 300
+    =-= Assign P [ 1 , 2 ] 3
+    =-= Assign P [ 1 , 3 ] 3
+        Return 0
+
+Def Int MoveTank Int Id EndDef
+    =-= Var Int Mask P [ Id , 6 ]
+    =-= Var Int X P [ Id , 0 ]
+    =-= Var Int Y P [ Id , 1 ]
+    =-= If != & Mask 1 0
+            =-= Assign Y - Y 4
+                Assign P [ Id , 2 ] 0
+            Nop
+    =-= If != & Mask 2 0
+            =-= Assign X + X 4
+                Assign P [ Id , 2 ] 1
+            Nop
+    =-= If != & Mask 4 0
+            =-= Assign Y + Y 4
+                Assign P [ Id , 2 ] 2
+            Nop
+    =-= If != & Mask 8 0
+            =-= Assign X - X 4
+                Assign P [ Id , 2 ] 3
+            Nop
+    =-= If ! || Blocked ( X , Y ) Near ( X , Y , P [ - 1 Id , 0 ] , P [ - 1 Id , 1 ] , 34 )
+            =-= Assign P [ Id , 0 ] X
+                Assign P [ Id , 1 ] Y
+            Nop
+    =-= If > P [ Id , 5 ] 0
+            Assign P [ Id , 5 ] - P [ Id , 5 ] 1
+            Nop
+    =-= If && != & Mask 16 0 == P [ Id , 5 ] 0
+            =-= Do Fire ( Id )
+                Assign P [ Id , 5 ] 10
+            Nop
+        Return 0
+
+Def Int Fire Int Id EndDef
+    =-= Var Int J 0
+    =-= While < J 32
+            =-= If == B [ J , 0 ] 0
+                    =-= Assign B [ J , 0 ] 1
+                    =-= Assign B [ J , 1 ] P [ Id , 0 ]
+                    =-= Assign B [ J , 2 ] P [ Id , 1 ]
+                    =-= Assign B [ J , 3 ] P [ Id , 2 ]
+                    =-= Assign B [ J , 4 ] Id
+                        Return J
+                    Nop
+                Assign J + J 1
+        Return -1
+
+Def Int StepWorld EndDef
+    =-= Do MoveTank ( 0 )
+    =-= Do MoveTank ( 1 )
+    =-= Var Int J 0
+    =-= While < J 32
+            =-= If != B [ J , 0 ] 0
+                    =-= Var Int Dir B [ J , 3 ]
+                    =-= If == Dir 0
+                            Assign B [ J , 2 ] - B [ J , 2 ] 14
+                            Nop
+                    =-= If == Dir 1
+                            Assign B [ J , 1 ] + B [ J , 1 ] 14
+                            Nop
+                    =-= If == Dir 2
+                            Assign B [ J , 2 ] + B [ J , 2 ] 14
+                            Nop
+                    =-= If == Dir 3
+                            Assign B [ J , 1 ] - B [ J , 1 ] 14
+                            Nop
+                        If Blocked ( B [ J , 1 ] , B [ J , 2 ] )
+                            Assign B [ J , 0 ] 0
+                            =-= Var Int Target - 1 B [ J , 4 ]
+                                If Near ( B [ J , 1 ] , B [ J , 2 ] , P [ Target , 0 ] , P [ Target , 1 ] , 24 )
+                                    =-= Assign B [ J , 0 ] 0
+                                    =-= Assign P [ Target , 3 ] - P [ Target , 3 ] 1
+                                        If <= P [ Target , 3 ] 0
+                                            =-= Assign P [ Target , 3 ] 3
+                                            =-= Assign P [ Target , 0 ] + 100 * 600 Target
+                                            =-= Assign P [ Target , 1 ] 300
+                                                Assign P [ B [ J , 4 ] , 4 ] + P [ B [ J , 4 ] , 4 ] 1
+                                            Nop
+                                    Nop
+                    Nop
+                Assign J + J 1
+        Return 0
+
+Def String Snapshot Int Tick EndDef
+    =-= Var String S + & "state|" $ Tick
+    =-= Var Int Id 0
+    =-= While < Id 2
+            =-= Var Int F 0
+            =-= While < F 5
+                    =-= Assign S + @ S + & "|" $ P [ Id , F ]
+                        Assign F + F 1
+                Assign Id + Id 1
+    =-= Var Int Count 0
+    =-= Var Int J 0
+    =-= While < J 32
+            =-= If != B [ J , 0 ] 0
+                    Assign Count + Count 1
+                    Nop
+                Assign J + J 1
+    =-= Assign S + @ S + & "|" $ Count
+    =-= Assign J 0
+    =-= While < J 32
+            =-= If != B [ J , 0 ] 0
+                    Assign S + @ S + & "|" + $ B [ J , 1 ] + & "|" $ B [ J , 2 ]
+                    Nop
+                Assign J + J 1
+        Return @ S

@@ -1,0 +1,7 @@
+Prefix
+Document Library & "通过 pku3b 读取课表和选课结果。使用已有本地登录配置。"
+Def Any Timetable (  ) ( Return Native Python ( & "autopku_timetable"  ) )
+Document Timetable & "返回 pku3b coursetable --raw 的实际 JSON 对象。"
+Def String Selected (  ) ( Return Native Python ( & "autopku_courses"  ) )
+Document Selected & "返回 pku3b syllabus show 的文本，去除 ANSI 控制码。"
+Export ( Timetable Selected )

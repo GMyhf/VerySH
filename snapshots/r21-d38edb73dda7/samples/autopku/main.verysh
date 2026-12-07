@@ -1,0 +1,15 @@
+Prefix
+Do Call Load ( & "io" )
+Import PKU & "autopku"
+Do Call EchoLine ( $ Call From PKU Info () )
+Do Call EchoLine ( $ Call From PKU Available () )
+If Call From PKU Available () ( Do Call EchoLine ( Call From PKU Version () ) ) ()
+ForEach ( Path ) Call From From PKU Workflows List () (
+    Do Call EchoLine ( $ Path )
+)
+# 在系统终端先运行 pku3b init。已有配置可以用 Configure 显式选择：
+# Do Call From PKU Configure ( Map ( Pair & "config" & "cfg.toml" ) )
+# 下面是主动联网读取的示例，按需取消注释：
+# Do Call EchoLine ( Call From From PKU Notices List ( False ) )
+# Do Call EchoLine ( Call From From PKU Assignments List ( False ) )
+# Do Call EchoLine ( $ Call From From PKU Courses Timetable () )

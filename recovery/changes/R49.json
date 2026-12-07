@@ -1,0 +1,40 @@
+{
+  "snapshot": "R49",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "SOURCE-UPDATE-MANIFEST.json",
+    "STUDIO-RELEASE-UBUNTU.md",
+    "SYNTAX-CONTEXT-FIX.md",
+    "docs/VerySH-OJ-reference.md",
+    "tests/cases/tree_sum_target.verysh",
+    "tests/syntax_context_check.py"
+  ],
+  "removed": [],
+  "modified": [
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/public/verysh_syntax.wasm",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/backend.ts",
+    "editor/src/blocks.ts",
+    "editor/src/language.ts",
+    "editor/src/main.ts",
+    "editor/src/model.ts",
+    "editor/src/syntax_tree.ts",
+    "editor/src/ui.ts",
+    "src/prefix.cpp",
+    "syntax/src/lib.rs"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 6,
+    "removed": 0,
+    "modified": 18,
+    "identical": 519
+  }
+}

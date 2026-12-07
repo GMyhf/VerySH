@@ -1,0 +1,10 @@
+Prefix
+
+Do Call Load ( & "io" )
+Do Call Echo ( & "Name: " )
+Var String Name & ""
+Assign Name Call ReadLine ()
+Do Call EchoLine ( + & "Hello, " @ Name )
+Do Call Echo ( & "Integer: " )
+Do Call EchoLine ( + & "Twice: " $ * Call ReadInt () 2 )
+Exit

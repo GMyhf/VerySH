@@ -1,0 +1,55 @@
+"""Focused portable/native semantic comparison; no network or graphics."""
+from pathlib import Path
+import os,subprocess,sys,tempfile
+ROOT=Path(__file__).resolve().parents[1]
+SOURCE='''Prefix
+Do Call Load ( & "io" )
+Import Sys & "system"
+Import Py & "python"
+Def Func Make ( Int Offset ) ( Return Lambda Int ( Int X ) ( Offset ) ( Return + X Offset ) )
+Var Func F Call Make ( 10 )
+Var List Functions List ( F )
+Do Call EchoLine ( $ Call Value ListGet Functions 0 ( 5 ) )
+Var Int Total 0
+For Int I From 0 To 4 ( Assign Total + Total I )
+Do Call EchoLine ( $ Total )
+Var Map Items Map ( Pair & "x" 1 Pair & "y" 2 )
+ForEach ( K V ) Items ( Assign Total + Total V )
+Do Call EchoLine ( $ Total )
+Struct Point ( Field Int X )
+Var Point P New Point ( 3 )
+Var Point Q P
+Assign Member X Q 8
+Do Call EchoLine ( $ Member X P )
+Class Counter ( Public Field Int N Public Init ( Int X ) ( Assign Member N Self X ) Public Def Int Next () ( Assign Member N Self + Member N Self 1 Return Member N Self ) )
+Var Counter C New Counter ( 5 )
+Do Call EchoLine ( $ Call Member Next C () )
+Try ( Do MapGet Items & "missing" ) Catch Error E ( Do Call EchoLine ( & "caught" ) )
+# Start the Python worker before setting the process environment.
+Do Call From From Py Json Loads ( & "{}" )
+Do Call From Sys SetEnv ( & "VERYSH_TEST_UNICODE" & "中文😀" )
+Do Call EchoLine ( Call From Sys GetEnv ( & "VERYSH_TEST_UNICODE" ) )
+Do Call EchoLine ( Native Python ( & "invoke_path" & "os" List ( & "getenv" ) List ( & "VERYSH_TEST_UNICODE" ) Map () ) )
+Do Call From Sys SetEnv ( & "VERYSH_TEST_EMPTY" & "" )
+Do Call EchoLine ( $ Call From Sys HasEnv ( & "VERYSH_TEST_EMPTY" ) )
+Do Call From Sys UnsetEnv ( & "VERYSH_TEST_EMPTY" )
+Do Call EchoLine ( $ IsNull Call From Sys GetEnv ( & "VERYSH_TEST_EMPTY" ) )
+Do Call From Sys UnsetEnv ( & "VERYSH_TEST_UNICODE" )
+Try ( Do Call From Sys SetEnv ( & "bad=name" & "value" ) ) Catch Error E ( Do Call EchoLine ( & "invalid-name" ) )
+'''
+EXPECTED='15\n6\n9\n3\n6\ncaught\n中文😀\n中文😀\nTrue\nTrue\ninvalid-name\n'
+def main():
+    env=dict(os.environ,VERYSH_MODULE_DIR=str(ROOT/'modules'),VERYSH_PYTHON=sys.executable)
+    with tempfile.TemporaryDirectory() as directory:
+        file=Path(directory)/'main.verysh';file.write_text(SOURCE,encoding='utf8')
+        runners=[[sys.executable,str(ROOT/'portable/verysh.py')]]
+        if os.name=='nt':runners += [[str(ROOT/f'.cache/cmake-{arch}/bin/vwtcc.exe')] for arch in ['x64','x86']]
+        for runner in runners:
+            result=subprocess.run([*runner,str(file)],env=env,capture_output=True,text=True,encoding='utf8',timeout=30)
+            assert result.returncode==0,(runner,result.stderr)
+            assert result.stdout.replace('\r\n','\n')==EXPECTED,(runner,result.stdout)
+        repl='Def Int Add ( Int X ) ( Return + X 1 )\nVar Func Saved Function Add\nDef Int Add ( Int X ) ( Return + X 2 )\nCall Value Saved ( 3 )\n:quit\n'
+        result=subprocess.run([sys.executable,str(ROOT/'portable/verysh.py'),'--repl'],input=repl,env=env,capture_output=True,text=True,encoding='utf8',timeout=30)
+        assert result.returncode==0 and '5' in result.stdout and not result.stderr,result
+    print('Portable runtime: shared parser, closure lifetime, function container/redefinition, loop order, struct copy, class call, exceptions, Unicode environment and live Python sync passed'+(' on native x64/x86 as well.' if os.name=='nt' else '.'))
+if __name__=='__main__':main()

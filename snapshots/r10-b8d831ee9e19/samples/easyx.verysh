@@ -1,0 +1,27 @@
+Var Bool Compile = True
+- Load ( & "teasyx" )
+- Load ( & "dailysystem" )
+- Load ( & "math" )
+- Load ( & "io" )
+- initg ( 500 , 500 )
+- clearcolor ( makergbcolor ( 0 , 255 , 255 ) )
+- clearg ()
+Var Int Theta S
+For Sf 0 Ef 150 Step 10 Vf S
+For Sf 0 Ef 630 Step 2 Vf Theta
+(
+	Var Double T Z
+	Assign T * Theta 0.01
+	Assign Z * S - 1 sin ( T )
+	Var Int x y i j
+	Assign x * sin ( T ) Z
+	Assign y * cos ( T ) Z
+	For Sf - - 249 x S Ef - - 252 x S Vf i
+	For Sf - 249 y Ef - 252 y Vf j
+	(
+	 - colorpoint ( j , i , makergbcolor ( - 255 S , S , + / Theta 3 S ) )
+	)
+)
+- System ( & "pause" )
+- closeg ()
+Exit

@@ -1,0 +1,48 @@
+{
+  "snapshot": "R13",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "docs/EXTENSIONS.md",
+    "runtime_extensions.h",
+    "samples/extensions.verysh",
+    "samples/modules/counter.verysh"
+  ],
+  "removed": [],
+  "modified": [
+    "Makefile.win",
+    "README.md",
+    "compiler.cpp",
+    "docs.cpp",
+    "docs/LIBRARIES.md",
+    "docs/NETWORKING.md",
+    "docs/OBJECTS.md",
+    "docs/PREFIX.md",
+    "language_docs.h",
+    "native.cpp",
+    "native.h",
+    "objects.cpp",
+    "prefix.cpp",
+    "repl.cpp",
+    "samples/libraries/counters.verysh",
+    "samples/modules/actors.verysh",
+    "samples/modules/numbers.verysh",
+    "samples/objects.verysh",
+    "samples/prefix.verysh",
+    "samples/tanks/README.md",
+    "samples/tanks/client.verysh",
+    "samples/tanks/network.verysh",
+    "samples/tanks/render.verysh",
+    "samples/tanks/rules.verysh",
+    "samples/tanks/server.verysh",
+    "tests/check.py",
+    "tests/repl_check.py",
+    "tests/tanks_check.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "modified": 28,
+    "identical": 129
+  }
+}

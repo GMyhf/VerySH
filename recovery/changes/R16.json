@@ -1,0 +1,38 @@
+{
+  "snapshot": "R16",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "editor/public/licenses/Codicons-CC-BY-4.0.txt",
+    "editor/public/licenses/Codicons-NOTICE.txt",
+    "editor/src-tauri/src/folders.rs",
+    "editor/src/compact.ts",
+    "tests/compact_blocks_check.ts"
+  ],
+  "removed": [],
+  "modified": [
+    "README.md",
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/scripts/catalog.mjs",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/src/main.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/blocks.ts",
+    "editor/src/main.ts",
+    "editor/src/style.css",
+    "editor/src/ui.ts",
+    "tools/package_studio.py",
+    "tools/release_studio.ps1"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 5,
+    "removed": 0,
+    "modified": 17,
+    "identical": 246
+  }
+}

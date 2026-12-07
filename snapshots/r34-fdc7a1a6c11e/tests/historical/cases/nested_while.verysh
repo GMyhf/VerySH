@@ -1,0 +1,16 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int I J
+Assign I 0
+While < I 2
+(
+Assign J 0
+While < J 2
+(
+- Echo ( $ + * I 10 J )
+- Echo ( & "|" )
+Assign J + J 1
+)
+Assign I + I 1
+)
+Exit

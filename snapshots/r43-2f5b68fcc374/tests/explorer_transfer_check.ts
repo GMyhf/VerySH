@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {JSDOM} from '../editor/node_modules/jsdom/lib/api.js';
+import {Explorer} from '../editor/src/explorer';
+const dom=new JSDOM('<div id="tree"></div>',{url:'http://localhost/'});Object.assign(globalThis,{window:dom.window,document:dom.window.document,CSS:{escape:(s:string)=>s.replaceAll('"','\\"')}});
+const host=document.getElementById('tree')!,tree=new Explorer(host,async()=>[]);tree.setProject('D:/Projects/工作区',[{name:'src',path:'src',kind:'directory'},{name:'main.verysh',path:'main.verysh',kind:'file'}]);
+assert.equal(host.querySelector('button[data-path]')!.getAttribute('data-path'),'');assert.ok(host.textContent!.includes('D:/Projects/工作区'));assert.equal(host.querySelector('button[data-path=""]')!.getAttribute('draggable'),'false');
+let received:unknown;tree.onTransfer=async(...args)=>{received=args;};const target=host.querySelector('button[data-path="src"]')!;
+host.ondrop!({target,dataTransfer:{types:['application/x-verysh-entry'],getData:()=>JSON.stringify({root:'D:/Projects/工作区',path:'main.verysh'})},ctrlKey:false,altKey:false,preventDefault(){},stopPropagation(){}} as any);assert.deepEqual(received,['main.verysh','src',false]);
+host.ondrop!({target:host.querySelector('button[data-path=""]')!,dataTransfer:{types:['application/x-verysh-entry'],getData:()=>JSON.stringify({root:'D:/Projects/工作区',path:'main.verysh'})},ctrlKey:true,altKey:false,preventDefault(){},stopPropagation(){}} as any);assert.deepEqual(received,['main.verysh','',true]);
+tree.move('main.verysh','src/main.verysh');assert.ok(!tree.entries().some(e=>e.path==='main.verysh'));assert.ok(tree.entries().some(e=>e.path==='src/main.verysh'));
+console.log('Explorer: real root/address, drag move/copy targets, root protection and resource path remap passed.');

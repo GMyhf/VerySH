@@ -1,0 +1,467 @@
+#include "native.h"
+#include "package.h"
+#include "docs.h"
+#include "objects.h"
+#include <cstring>
+#include <limits>
+
+HeaderSetting ReadHeader(const N_Read& source){
+    HeaderSetting result;bool prefix=false;
+    for(size_t i=0;i<source.Size();++i){
+        N_Cursor in(source.CachedLine(i));std::string word;if(!(in>>word))continue;
+        if(word=="##"){i=source.StatementEnd(i)-1;continue;}
+        if(!word.empty()&&word[0]=='#')continue;
+        if(word=="Prefix"&&!prefix){prefix=true;continue;}
+        if(prefix){if(word!="Compile")return result;std::string value,extra;if(!(in>>value)||(value!="True"&&value!="False")||((in>>extra)&&extra[0]!='#'))throw std::runtime_error("Prefix Compile header requires: Compile True or Compile False");result.line=i;result.enabled=value=="True";return result;}
+        if(word!="Var")return result;
+        std::string type,name,equal,value,extra;
+        if(!(in>>type>>name)||type!="Bool"||name!="Compile")return result;
+        if(!(in>>equal))return result; // Existing uninitialized variable syntax.
+        if(equal!="="||!(in>>value)||(value!="True"&&value!="False")||(in>>extra))
+            throw std::runtime_error("Compile header requires: Var Bool Compile = True or False");
+        result.line=i;result.enabled=value=="True";return result;
+    }
+    return result;
+}
+
+namespace {
+std::vector<std::string> script_arguments;
+bool __cdecl arg_count(void*[],void* r){*static_cast<int*>(r)=(int)script_arguments.size();return false;}
+bool __cdecl arg_value(void* a[],void* r){int i=*static_cast<int*>(a[0]);*static_cast<std::string*>(r)=i>=0&&(size_t)i<script_arguments.size()?script_arguments[i]:"";return false;}
+bool __cdecl text_equal(void* a[],void* r){*static_cast<bool*>(r)=*static_cast<std::string*>(a[0])==*static_cast<std::string*>(a[1]);return false;}
+bool __cdecl text_length(void* a[],void* r){*static_cast<int*>(r)=(int)static_cast<std::string*>(a[0])->size();return false;}
+std::string field(const std::string& text,int index){if(index<0)throw std::runtime_error("Field index must be nonnegative");size_t start=0;for(int i=0;i<index;++i){size_t at=text.find('|',start);if(at==std::string::npos)return "";start=at+1;}size_t at=text.find('|',start);return text.substr(start,at==std::string::npos?at:at-start);}
+bool __cdecl text_field(void* a[],void* r){*static_cast<std::string*>(r)=field(*static_cast<std::string*>(a[0]),*static_cast<int*>(a[1]));return false;}
+bool __cdecl int_field(void* a[],void* r){std::string value=field(*static_cast<std::string*>(a[0]),*static_cast<int*>(a[1]));std::istringstream in(value);int n;char c;if(!(in>>n)||(in>>c))throw std::runtime_error("Expected integer field");*static_cast<int*>(r)=n;return false;}
+bool __cdecl try_int_field(void* a[],void* r){std::string value=field(*static_cast<std::string*>(a[0]),*static_cast<int*>(a[1]));std::istringstream in(value);int n;char c;bool ok=bool(in>>n)&&!(in>>c);if(ok)*static_cast<int*>(a[2])=n;*static_cast<bool*>(r)=ok;return false;}
+bool __cdecl tick_ms(void*[],void* r){*static_cast<int*>(r)=(int)(GetTickCount()&0x7fffffff);return false;}
+bool __cdecl require_value(void* a[],void* r){if(!*static_cast<bool*>(a[0]))throw std::runtime_error(*static_cast<std::string*>(a[1]));*static_cast<bool*>(r)=true;return false;}
+}
+void SetRuntimeArguments(int argc,char** argv,int start){script_arguments.clear();for(int i=start;i<argc;++i)script_arguments.push_back(argv[i]);}
+const std::vector<std::string>& RuntimeArguments(){return script_arguments;}
+void RegisterRuntimeFunctions(){
+    native::RegisterThreadFunctions();const PluginFunction entries[]={
+        {"ArgCount","i",arg_count,"ArgCount() returns the number of script command-line arguments."},
+        {"Arg","si",arg_value,"Arg(index) returns a zero-based command-line argument, or an empty String."},
+        {"TextEqual","bss",text_equal,"TextEqual(a,b) compares two Strings."},
+        {"TextLength","is",text_length,"TextLength(text) returns its byte length (the language uses GBK)."},
+        {"Field","ssi",text_field,"Field(text,index) returns a zero-based | separated field, or an empty String."},
+        {"IntField","isi",int_field,"IntField(text,index) parses a strict Int field; malformed input raises an error."},
+        {"TryIntField","bsiI",try_int_field,"TryIntField(text,index,Int destination) parses an integer and returns False without changing destination on malformed input."},
+        {"TickMs","i",tick_ms,"TickMs() is the monotonic Windows tick counter modulo 2^31 milliseconds."},
+        {"Require","bbs",require_value,"Require(condition,message) raises a script error when the condition is False."}
+    };RegisterFunctions(Create_func,entries,sizeof(entries)/sizeof(entries[0]));RegisterDocuments(RegisterDocument,entries,sizeof(entries)/sizeof(entries[0]));
+}
+
+namespace native {
+struct Session;
+struct Worker;
+static DWORD state_tls=TlsAlloc();
+struct ResultValue {N_Value value;N_Value* reference;std::shared_ptr<N_Object> pin;bool base_view;ResultValue(const N_Value& v=N_Value(),N_Value* r=NULL):value(v),reference(r),base_view(false){}};
+struct Frame {
+    int expected;
+    size_t base;
+    funcstru function;
+    int script_function;
+    Frame(int e,size_t b):expected(e),base(b),script_function(-1){}
+};
+struct Loop {int current,finish,step;std::string variable;Loop():current(0),finish(0),step(1){}};
+struct FunctionCache {unsigned long generation;funcstru function;FunctionCache():generation((unsigned long)-1){}};
+struct UserFrame {int level,type,line,statement,owner;N_Value result,receiver;UserFrame(int l,int t):level(l),type(t),line(1),statement(-1),owner(0),result(t){}};
+struct State:public N_Poccess {
+    const Program& program;
+    ObjectHeap heap;
+    std::vector<ResultValue> values;
+    std::vector<Frame> frames;
+    std::vector<Loop> loops;
+    std::vector<FunctionCache> functions_cache;
+    std::vector<N_Value> literals;
+    std::vector<N_Value*> assignments;
+    std::vector<std::shared_ptr<N_Object> > assignment_pins;
+    std::vector<UserFrame> users;
+    Session* session;
+    Worker* worker;
+    std::string error;
+    int line,statement_id;
+    explicit State(const Program& p):program(p),heap(p.object_types),functions_cache(p.expressions.size()),literals(p.expressions.size()),session(NULL),worker(NULL),line(1),statement_id(-1){
+        std::vector<int> none;Create_var("Compile",N_BOOL,0,none);GetVar("Compile",0,none)=N_Value::boolean(initial_compile_mode);
+        for(size_t i=0;i<p.expressions.size();++i){
+            const Expr& e=p.expressions[i];
+            if(e.kind==String)literals[i]=N_Value::string(e.text);
+            if(e.kind==Number){std::istringstream input(e.text);
+                if(e.text.find('.')!=std::string::npos||(p.prefix&&e.text.find_first_of("eE")!=std::string::npos)){double v;if(!(input>>v))throw std::runtime_error("Invalid double literal");literals[i]=N_Value::real(v);}
+                else{int v;if(!(input>>v))throw std::runtime_error("Invalid integer literal");literals[i]=N_Value::integer(v);}
+                if(p.prefix){input>>std::ws;if(!input.eof())throw std::runtime_error("Invalid numeric literal: "+e.text);}
+            }
+        }
+    }
+    void leave(){EraseSpace(get_num());level_delete();}
+    bool skipped()const{return get_num()>0&&levels[get_num()].type==1&&get_f(get_num(),1);}
+    void gap(bool is_break){
+        int current=get_num(),loop=current;
+        while(loop>=0&&levels[loop].type!=2){set_f(is_break?current:loop,1,true);--loop;}
+        if(is_break&&loop>=0)set_f(loop,2,true);
+    }
+    Frame& frame(){if(frames.empty())throw std::runtime_error("Missing expression frame");return frames.back();}
+    const Expr& expr(int i)const{return program.expressions.at(i);}
+    void finish(const ResultValue& result){size_t base=frame().base;values.resize(base);values.push_back(result);frames.pop_back();}
+    N_Value pop(){if(values.empty())throw std::runtime_error("Missing expression result");N_Value v=std::move(values.back().value);values.pop_back();return v;}
+    N_Value& reference(const Expr& e){
+        std::vector<int> indices;
+        for(size_t i=frame().base;i<values.size();++i)indices.push_back((int)values[i].value.number());
+        bool array=Is_array(e.text,get_num());
+        if(array!=!e.children.empty())throw std::runtime_error(array?"Expected [":"Unexpected array index");
+        return GetVar(e.text,get_num(),indices);
+    }
+};
+// The API pointer is the first member of the bridge, independent of C++ object layout.
+struct Bridge {const Helper* api;State* state;};
+struct Worker {
+    HANDLE thread,stop;std::string argument,result,error;int function;unsigned stop_checks;
+    Session* session;
+    Worker():thread(NULL),stop(CreateEventA(NULL,TRUE,FALSE,NULL)),function(0),stop_checks(0),session(NULL){if(!stop)throw std::runtime_error("Cannot create thread stop event");}
+    ~Worker(){if(thread)CloseHandle(thread);CloseHandle(stop);}
+};
+struct Session {
+    const Program& program;void* memory;std::vector<std::shared_ptr<Worker> > workers;DWORD owner;
+    Session(const Program& p,void* m):program(p),memory(m),owner(GetCurrentThreadId()){}
+    ~Session(){for(auto& w:workers)SetEvent(w->stop);for(auto& w:workers)if(w->thread)WaitForSingleObject(w->thread,INFINITE);}
+    bool running()const{for(auto& w:workers)if(w->thread&&WaitForSingleObject(w->thread,0)==WAIT_TIMEOUT)return true;return false;}
+};
+static State& active(){State* s=static_cast<State*>(TlsGetValue(state_tls));if(!s)throw std::runtime_error("This operation requires the prefix runtime");return *s;}
+static bool stopping(State& s){return s.worker&&WaitForSingleObject(s.worker->stop,0)==WAIT_OBJECT_0;}
+static void cancel_check(State& s){if(stopping(s)&&++s.worker->stop_checks>512)throw std::runtime_error("Thread stopped");}
+template<int (*F)(State&,int,int)> int __cdecl Guard(void* context,int a,int b){
+    State& s=*static_cast<Bridge*>(context)->state;
+    try{return F(s,a,b);}catch(const std::exception& e){s.error=e.what();return 0;}
+    catch(...){s.error="Unknown runtime failure";return 0;}
+}
+static int begin_expr(State& s,int id,int expected){
+    cancel_check(s);
+    const Expr& e=s.expr(id);
+    if(expected<0&&e.kind!=Name&&e.kind!=Array&&e.kind!=StringRef&&e.kind!=Member)throw std::runtime_error("Variable expected");
+    if(expected==0&&(e.kind==String||e.kind==StringRef||e.kind==ToString))throw std::runtime_error("Numeric expression expected");
+    if(e.kind==NewObject){const ObjectType& type=s.program.object_types.at(e.aux-6);size_t count=type.is_class?(type.constructor<0?0:s.program.user_functions.at(type.constructor).types.size()):type.fields.size();if(e.children.size()!=count&&(type.is_class||!e.children.empty()))throw std::runtime_error("New argument count: "+type.name);}
+    Frame f(expected,s.values.size());
+    if(e.kind==Call){
+        FunctionCache& cache=s.functions_cache.at(id);
+        if(cache.generation!=function_generation){auto it=functions.find(e.text);if(it==functions.end())throw std::runtime_error("Unknown value: "+e.text);
+            cache.function=it->second;cache.generation=function_generation;}
+        f.function=cache.function;
+        size_t count=e.children.size();
+        if(e.text=="Load"){if(count!=1&&count!=2)throw std::runtime_error("Load needs one or two arguments");}
+        else if(count!=f.function.parameters->size())throw std::runtime_error("Function argument count: "+e.text);
+    }
+    if(expected==N_STRING&&e.kind!=Member&&e.kind!=MethodCall&&e.kind!=String&&e.kind!=StringRef&&e.kind!=ToString&&!(e.kind==Binary&&e.aux==1)&&!(e.kind==Call&&f.function.result_type==N_STRING)&&!(e.kind==UserCall&&s.program.user_functions.at(e.aux).type==N_STRING))
+        throw std::runtime_error("String expression must begin with &, @, $, +, or a String-returning function");
+    s.frames.push_back(std::move(f));return 1;
+}
+static int object_child_expected(State&,int,int);
+static int child_expected(State& s,int id,int child){
+    const Expr& e=s.expr(id);int expected=0;
+    if(e.kind==Cast)expected=e.aux==N_STRING?N_STRING:0;
+    if(e.kind==Binary&&s.frame().expected==N_STRING)expected=N_STRING;
+    if(e.kind==Call){
+        if(e.text=="Load")expected=child==0?N_STRING:0;
+        else {int t=s.frame().function.parameters->at(child);expected=t<0?t:t==N_STRING?N_STRING:0;}
+    }
+    if(e.kind==UserCall){int t=s.program.user_functions.at(e.aux).types.at(child);expected=t==N_STRING||t>=6?t:0;}
+    if(e.kind>=NewObject)return object_child_expected(s,id,child)+128;
+    // Encode expected values so success and false cannot be confused with errors.
+    return expected+128;
+}
+static int argument_ready(State& s,int id,int child){
+    const Expr& e=s.expr(id);
+    if(e.text!="Load"||e.kind!=Call){
+        int type=(e.kind==NewObject||e.kind==MethodCall)?object_child_expected(s,id,child):e.kind==UserCall?s.program.user_functions.at(e.aux).types.at(child):s.frame().function.parameters->at(child);
+        if(type>0)s.values.back().value=s.values.back().value.convert(type);
+    }
+    return 1;
+}
+static int literal(State& s,int id,int){s.finish(ResultValue(s.literals.at(id)));return 1;}
+static int variable(State& s,int id,int){
+    const Expr& e=s.expr(id);int expected=s.frame().expected;
+    if(e.kind==Name&&!s.Is_var(e.text,s.get_num())&&expected>=0){
+        auto c=constants.find(e.text);if(c!=constants.end()){s.finish(ResultValue(N_Value::integer(c->second)));return 1;}
+        throw std::runtime_error("Unknown value: "+e.text);
+    }
+    N_Value& value=s.reference(e);
+    if(expected<0&&expected!=-100&&value.type!=-expected)throw std::runtime_error("Reference parameter type mismatch");
+    if(e.kind==StringRef&&expected>=0&&value.type!=N_STRING)throw std::runtime_error("String variable expected");
+    s.finish(ResultValue(value,expected<0?&value:NULL));return 1;
+}
+static int convert(State& s,int id,int){N_Value v=s.values.back().value.convert(s.expr(id).aux);s.finish(ResultValue(v));return 1;}
+static int stringify(State& s,int,int){N_Value v=N_Value::string(s.values.back().value.text());s.finish(ResultValue(v));return 1;}
+static int negate(State& s,int,int){N_Value v=N_Value::boolean(s.values.back().value.number()==0);s.finish(ResultValue(v));return 1;}
+static int random_value(State& s,int,int){s.finish(ResultValue(N_Value::integer(std::rand())));return 1;}
+template<int Op> static int binary(State& s,int,int){
+    size_t base=s.frame().base;if(s.values.size()!=base+2)throw std::runtime_error("Invalid binary operands");
+    N_Value v;
+    if(Op==1&&s.frame().expected==N_STRING)v=N_Value::string(s.values[base].value.s+s.values[base+1].value.s);
+    else v=ApplyBinary(Op,s.values[base].value,s.values[base+1].value);
+    s.finish(ResultValue(v));return 1;
+}
+static int invoke(State& s,int id,int){
+    const Expr& e=s.expr(id);const Frame f=s.frame();size_t count=e.children.size();
+    if(e.text=="Load"){
+        if(s.worker||(s.session&&(GetCurrentThreadId()!=s.session->owner||s.session->running())))throw std::runtime_error("Load libraries before starting worker threads");
+        N_Value name=s.values.at(f.base).value.convert(N_STRING);
+        // Packing is a build setting resolved before any script side effects.
+        struct Request {bool previous;Request(bool pack):previous(packed_library_request){packed_library_request=pack;}~Request(){packed_library_request=previous;}} request(e.aux!=0);
+        void* args[]={name.pointer()};N_Value result(N_BOOL);LoadDll(args,result.pointer());s.finish(ResultValue(result));return 1;
+    }
+    if((s.worker||(s.session&&GetCurrentThreadId()!=s.session->owner))&&(e.text=="RegisterDoc"||e.text=="Help"||e.text=="Doc"))throw std::runtime_error("Documentation functions belong to the main thread");
+    if(s.worker||(s.session&&GetCurrentThreadId()!=s.session->owner)){std::string owner=FunctionOwner(e.text);if(owner=="teasyx"||owner=="io"||owner=="output"||owner=="dailysystem"||owner=="opengl3d"||e.text=="Eeg")throw std::runtime_error("Console, UI and graphics functions belong to the main thread; send a queue message instead");}
+    if(e.text=="RegisterDoc"&&s.session&&s.session->running())throw std::runtime_error("Register documents before starting worker threads");
+    std::vector<N_Value> storage(count);std::vector<void*> args(count);std::vector<N_Value*> refs(count,NULL);
+    for(size_t i=0;i<count;++i){
+        ResultValue& v=s.values.at(f.base+i);int t=f.function.parameters->at(i);
+        storage[i]=std::move(v.value);refs[i]=t<0?v.reference:NULL;args[i]=storage[i].pointer();
+    }
+    N_Value result(f.function.result_type);f.function.function(args.empty()?NULL:&args[0],result.pointer());
+    for(size_t i=0;i<count;++i)if(refs[i])*refs[i]=storage[i];
+    s.finish(ResultValue(result));return 1;
+}
+static int begin_statement(State& s,int id,int){cancel_check(s);s.statement_id=id;s.line=s.program.statements.at(id).line;return s.skipped()?1:2;}
+static int enter_block(State& s,int,int){s.level_create(1,0);return 1;}
+static int leave_scope(State& s,int,int){s.leave();return 1;}
+static int declare_variable(State& s,int id,int){
+    const Statement& st=s.program.statements.at(id);std::vector<int> dims;
+    for(size_t i=s.values.size()-st.expressions.size();i<s.values.size();++i)dims.push_back((int)s.values[i].value.number());
+    s.values.resize(s.values.size()-st.expressions.size());s.Create_var(st.name,st.type,s.get_num(),dims);if(st.type>=6&&!s.program.object_types.at(st.type-6).is_class)for(N_Value& value:s.LocalValues(st.name,s.get_num()))value=s.heap.make(st.type);return 1;
+}
+static int begin_assignment(State& s,int,int){
+    if(s.values.empty()||!s.values.back().reference)throw std::runtime_error("Assignment target expected");
+    N_Value* ref=s.values.back().reference;s.assignments.push_back(ref);s.assignment_pins.push_back(s.values.back().pin);s.values.pop_back();
+    return ref->type==N_STRING||ref->type>=6?ref->type+128:128;
+}
+static int assign_variable(State& s,int,int){
+    N_Value value=s.pop();N_Value* target=s.assignments.back();s.assignments.pop_back();s.Change_var(*target,value);s.assignment_pins.pop_back();return 1;
+}
+static int discard(State& s,int,int){s.pop();return 1;}
+static int test_if(State& s,int,int){bool execute=s.pop().number()!=0;s.set_f(s.get_num(),0,!execute);return execute?2:1;}
+static int test_else(State& s,int,int){return s.get_f(s.get_num(),0)?2:1;}
+static int begin_for(State& s,int id,int){Loop loop;loop.variable=s.program.statements.at(id).name;s.loops.push_back(loop);return 1;}
+static int set_for_field(State& s,int field,int){int value=(int)s.pop().number();Loop& loop=s.loops.back();if(field==0)loop.current=value;else if(field==1)loop.finish=value;else loop.step=value;return 1;}
+static int enter_loop(State& s,int,int){s.level_create(2,0);return 1;}
+static int test_for(State& s,int,int){
+    Loop& loop=s.loops.back();if(loop.step==0)throw std::runtime_error("For Step cannot be zero");
+    bool execute=loop.step>0?loop.current<loop.finish:loop.current>loop.finish;
+    if(execute&&!loop.variable.empty()){
+        if(s.Is_array(loop.variable,s.get_num()))throw std::runtime_error("Expected [");
+        s.Change_var(s.GetVar(loop.variable,s.get_num(),std::vector<int>()),N_Value::integer(loop.current));
+    }
+    return execute?2:1;
+}
+static int advance_for(State& s,int,int){if(s.get_f(s.get_num(),2))return 1;s.loops.back().current+=s.loops.back().step;return 2;}
+static int end_for(State& s,int,int){s.loops.pop_back();s.leave();return 1;}
+static int test_condition(State& s,int id,int){s.statement_id=id;s.line=s.program.statements.at(id).line;return s.pop().number()!=0?2:1;}
+static int test_break(State& s,int,int){return s.get_f(s.get_num(),2)?1:2;}
+static int set_gap(State& s,int,int){s.gap(false);return 1;}
+static int set_break(State& s,int,int){s.gap(true);return 1;}
+static int set_line(State& s,int id,int){s.statement_id=id;s.line=s.program.statements.at(id).line;return 1;}
+static int enter_function(State& s,int id,int){
+    if(s.users.size()>=128)throw std::runtime_error("Function recursion exceeds 128 calls");
+    const UserFunction& f=s.program.user_functions.at(s.expr(id).aux);size_t base=s.frame().base;
+    UserFrame caller(s.get_num(),f.type);caller.line=s.line;caller.statement=s.statement_id;caller.owner=f.owner;if(f.type>=6&&!s.program.object_types.at(f.type-6).is_class)caller.result=s.heap.make(f.type);s.users.push_back(caller);s.level_create(1,0);s.EnterFunctionScope(s.get_num());
+    for(size_t i=0;i<f.names.size();++i){s.Create_var(f.names[i],f.types[i],s.get_num(),std::vector<int>());s.GetVar(f.names[i],s.get_num(),std::vector<int>())=s.values.at(base+i).value.convert(f.types[i]);}
+    return 1;
+}
+static int leave_function(State& s,int,int){
+    UserFrame f=s.users.back();while(s.get_num()>f.level)s.leave();s.LeaveFunctionScope();s.users.pop_back();s.line=f.line;s.statement_id=f.statement;s.finish(ResultValue(f.result));return 1;
+}
+static int return_expected(State& s,int,int){if(s.users.empty())throw std::runtime_error("Return outside Def");return (s.users.back().type==N_STRING||s.users.back().type>=6?s.users.back().type:0)+128;}
+static int set_return(State& s,int,int){s.users.back().result=s.pop().convert(s.users.back().type);return 1;}
+static N_Value call_generated(State& s,int function,const std::vector<N_Value>& args,const N_Value& receiver=N_Value());
+static bool descendant(const Program& p,int child,int parent){while(child>=6){if(child==parent)return true;child=p.object_types.at(child-6).base;}return false;}
+static void access_member(State& s,int access,int owner){int caller=s.users.empty()?0:s.users.back().owner;if(access==0||caller==owner||(access==1&&descendant(s.program,caller,owner)))return;throw std::runtime_error("Member access denied (Private/Protected)");}
+static int method_id(State& s,const Expr& e,const ResultValue& receiver){
+    if(!receiver.value.object)throw std::runtime_error("Method call on Null or primitive");
+    const ObjectType& type=s.program.object_types.at(receiver.value.type-6);auto found=type.methods.find(e.text);if(found==type.methods.end())throw std::runtime_error("Unknown method: "+type.name+"."+e.text);access_member(s,s.program.user_functions.at(found->second).access,s.program.user_functions.at(found->second).owner);
+    int id=receiver.base_view?found->second:receiver.value.object->definition().methods.at(e.text);if(s.frame().expected==N_STRING&&s.program.user_functions.at(id).type!=N_STRING)throw std::runtime_error("String-returning method expected; use $ to stringify");if(e.children.size()!=s.program.user_functions.at(id).types.size()+1)throw std::runtime_error("Method argument count: "+e.text);return id;
+}
+static int object_child_expected(State& s,int id,int child){const Expr& e=s.expr(id);if(e.kind==Member||e.kind==IsNullValue||e.kind==IsAValue)return 127;
+    if(e.kind==MethodCall){if(child==0)return 127;int function=method_id(s,e,s.values.at(s.frame().base));s.frame().script_function=function;return s.program.user_functions.at(function).types.at(child-1);}
+    if(e.kind==NewObject){const ObjectType& type=s.program.object_types.at(e.aux-6);if(!type.is_class){if(e.children.size()!=type.fields.size())throw std::runtime_error("Struct constructor needs all fields, or no arguments");return type.fields.at(child).type;}if(type.constructor<0)throw std::runtime_error("Class has no Init parameters");const UserFunction& f=s.program.user_functions.at(type.constructor);if(e.children.size()!=f.types.size())throw std::runtime_error("Init argument count");return f.types.at(child);}return 127;
+}
+static void construct_base(State& s,int type,const N_Value& receiver){int base=s.program.object_types.at(type-6).base;if(!base)return;construct_base(s,base,receiver);int init=s.program.object_types.at(base-6).constructor;if(init>=0)call_generated(s,init,std::vector<N_Value>(),receiver);}
+static int object_operation(State& s,int id,int){const Expr& e=s.expr(id);size_t base=s.frame().base;N_Value result;
+    if(e.kind==NullValue){s.finish(ResultValue(N_Value(0)));return 1;}
+    if(e.kind==SelfValue||e.kind==BaseValue){if(s.users.empty()||!s.users.back().receiver.object)throw std::runtime_error("Self requires a method");result=s.users.back().receiver;ResultValue value(result);if(e.kind==BaseValue){int parent=s.program.object_types.at(s.users.back().owner-6).base;if(!parent)throw std::runtime_error("Base requires inheritance");value.value.type=parent;value.base_view=true;}s.finish(value);return 1;}
+    if(e.kind==Member){const ResultValue receiver=s.values.at(base);if(!receiver.value.object)throw std::runtime_error("Member access on Null or primitive");const ObjectType& type=s.program.object_types.at(receiver.value.type-6);size_t index=0;while(index<type.fields.size()&&type.fields[index].name!=e.text)++index;if(index==type.fields.size())throw std::runtime_error("Unknown field: "+e.text);const ObjectField& field=type.fields[index];access_member(s,field.access,field.owner);N_Value& slot=receiver.value.object->fields.at(index);int expected=s.frame().expected;if(expected<0&&expected!=-100&&slot.type!=-expected)throw std::runtime_error("Reference parameter type mismatch");if(expected==N_STRING&&slot.type!=N_STRING)throw std::runtime_error("String member expected");ResultValue value(slot,expected<0?&slot:NULL);value.pin=receiver.value.object;s.finish(value);return 1;}
+    if(e.kind==IsNullValue||e.kind==IsAValue){const N_Value& value=s.values.at(base).value;if(value.type>0&&value.type<6)throw std::runtime_error("Object expression required");result=N_Value::boolean(e.kind==IsNullValue?!value.object:value.object&&ObjectIsA(*value.object,e.aux));s.finish(ResultValue(result));return 1;}
+    if(e.kind==MethodCall){int function=method_id(s,e,s.values.at(base));N_Value receiver=s.values.at(base).value;std::vector<N_Value> args;for(size_t i=1;i<e.children.size();++i)args.push_back(s.values.at(base+i).value);result=call_generated(s,function,args,receiver);s.finish(ResultValue(result));return 1;}
+    if(e.kind==NewObject){const ObjectType& type=s.program.object_types.at(e.aux-6);result=s.heap.make(e.aux);std::vector<N_Value> args;for(size_t i=0;i<e.children.size();++i)args.push_back(s.values.at(base+i).value);
+        if(!type.is_class){if(!args.empty()&&args.size()!=type.fields.size())throw std::runtime_error("Struct constructor argument count");for(size_t i=0;i<args.size();++i)result.object->fields[i]=args[i].convert(type.fields[i].type);}
+        else{construct_base(s,e.aux,result);if(type.constructor>=0)call_generated(s,type.constructor,args,result);else if(!args.empty())throw std::runtime_error("Class has no Init parameters");}s.finish(ResultValue(result));return 1;}
+    throw std::runtime_error("Unknown object operation");
+}
+#define H(f) &Guard<f>
+static const Helper api[]={H(begin_expr),H(child_expected),H(literal),H(variable),H(variable),H(convert),
+    H(stringify),H(negate),H(random_value),H(invoke),
+    H(binary<1>),H(binary<2>),H(binary<3>),H(binary<4>),H(binary<5>),H(binary<6>),H(binary<7>),H(binary<8>),
+    H(binary<9>),H(binary<10>),H(binary<11>),H(binary<12>),H(binary<13>),H(binary<14>),H(binary<15>),H(binary<16>),
+    H(begin_statement),H(enter_block),H(leave_scope),H(declare_variable),H(assign_variable),H(discard),H(test_if),H(test_else),
+    H(begin_for),H(set_for_field),H(enter_loop),H(test_for),H(advance_for),H(end_for),H(test_condition),H(test_break),H(set_gap),H(set_break),H(begin_assignment),H(argument_ready),H(set_line),H(enter_function),H(leave_function),H(return_expected),H(set_return),H(object_operation)};
+#undef H
+static_assert(sizeof(api)/sizeof(api[0])==ApiCount,"Native API table must match its named contract");
+
+static N_Value call_generated(State& s,int function,const std::vector<N_Value>& args,const N_Value& receiver){
+    const UserFunction& f=s.program.user_functions.at(function);if(args.size()!=f.types.size())throw std::runtime_error("Function argument count: "+f.name);if(s.users.size()>=128)throw std::runtime_error("Function recursion exceeds 128 calls");
+    const size_t users=s.users.size(),frames=s.frames.size(),values=s.values.size(),assignments=s.assignments.size();int line=s.line,statement=s.statement_id;
+    UserFrame caller(s.get_num(),f.type);caller.owner=f.owner;caller.receiver=receiver;if(f.owner)caller.receiver.type=f.owner;if(f.type>=6&&!s.program.object_types.at(f.type-6).is_class)caller.result=s.heap.make(f.type);caller.line=line;caller.statement=statement;s.users.push_back(caller);s.level_create(1,0);s.EnterFunctionScope(s.get_num());
+    try{for(size_t i=0;i<args.size();++i){s.Create_var(f.names[i],f.types[i],s.get_num(),std::vector<int>());s.GetVar(f.names[i],s.get_num(),std::vector<int>())=args[i].convert(f.types[i]);}
+        Bridge bridge={api,&s};typedef int (__cdecl *Entry)(Bridge*,int);int status=reinterpret_cast<Entry>(static_cast<unsigned char*>(s.session->memory)+f.entry)(&bridge,0);if(!status)throw std::runtime_error(s.error);N_Value result=f.constructor?receiver:s.users.back().result;
+        while(s.get_num()>s.users.back().level)s.leave();s.LeaveFunctionScope();s.users.pop_back();s.line=line;s.statement_id=statement;return result;
+    }catch(...){while(s.users.size()>users){while(s.get_num()>s.users.back().level)s.leave();s.LeaveFunctionScope();s.users.pop_back();}s.frames.erase(s.frames.begin()+frames,s.frames.end());s.values.resize(values);s.assignments.resize(assignments);s.assignment_pins.resize(assignments);throw;}
+}
+static DWORD WINAPI worker_entry(void* context){
+    Worker& w=*static_cast<Worker*>(context);
+    try{
+        State s(w.session->program);SetObjectTypes(&s.program.object_types);s.session=w.session;s.worker=&w;TlsSetValue(state_tls,&s);Bridge bridge={api,&s};
+        const UserFunction& f=s.program.user_functions.at(w.function);s.level_create(1,0);s.EnterFunctionScope(s.get_num());s.users.push_back(UserFrame(0,f.type));
+        s.Create_var(f.names.at(0),N_STRING,s.get_num(),std::vector<int>());s.GetVar(f.names[0],s.get_num(),std::vector<int>())=N_Value::string(w.argument);
+        typedef int (__cdecl *Entry)(Bridge*,int);int result=reinterpret_cast<Entry>(static_cast<unsigned char*>(w.session->memory)+f.entry)(&bridge,0);
+        if(result==0&&!stopping(s))w.error=s.error;else w.result=s.users.back().result.text();TlsSetValue(state_tls,NULL);
+    }catch(const std::exception& e){w.error=e.what();TlsSetValue(state_tls,NULL);}catch(...){w.error="Unknown worker failure";TlsSetValue(state_tls,NULL);}return 0;
+}
+static Worker& get_worker(int id){State& s=active();if(s.worker||GetCurrentThreadId()!=s.session->owner)throw std::runtime_error("Thread handles belong to the main thread");if(id<=0||(size_t)id>s.session->workers.size())throw std::runtime_error("Invalid thread handle");return *s.session->workers.at(id-1);}
+static bool __cdecl thread_start(void* a[],void* r){
+    State& s=active();if(s.worker||GetCurrentThreadId()!=s.session->owner)throw std::runtime_error("Start workers from the main thread");if(s.session->workers.size()>=64)throw std::runtime_error("Thread limit is 64 per program");
+    std::string name=*static_cast<std::string*>(a[0]);int id=-1;for(size_t i=0;i<s.program.user_functions.size();++i)if(s.program.user_functions[i].name==name)id=(int)i;
+    if(id<0)throw std::runtime_error("Unknown worker function: "+name);const UserFunction& f=s.program.user_functions[id];if(f.types.size()!=1||f.types[0]!=N_STRING)throw std::runtime_error("Worker function requires exactly one String parameter");
+    std::shared_ptr<Worker> w(new Worker);w->session=s.session;w->function=id;w->argument=*static_cast<std::string*>(a[1]);s.session->workers.push_back(w);
+    w->thread=CreateThread(NULL,0,worker_entry,w.get(),0,NULL);if(!w->thread){s.session->workers.pop_back();throw std::runtime_error("Cannot create worker thread");}*static_cast<int*>(r)=(int)s.session->workers.size();return false;
+}
+static DWORD timeout(int value){if(value< -1||value>30000)throw std::runtime_error("Timeout must be -1 or 0..30000 ms");return value<0?INFINITE:(DWORD)value;}
+static bool __cdecl thread_join(void* a[],void* r){Worker& w=get_worker(*static_cast<int*>(a[0]));DWORD result=WaitForSingleObject(w.thread,timeout(*static_cast<int*>(a[1])));if(result==WAIT_FAILED)throw std::runtime_error("Cannot wait for thread");*static_cast<bool*>(r)=result==WAIT_OBJECT_0;return false;}
+static bool __cdecl thread_stop(void* a[],void* r){SetEvent(get_worker(*static_cast<int*>(a[0])).stop);*static_cast<bool*>(r)=true;return false;}
+static bool __cdecl thread_result(void* a[],void* r){Worker& w=get_worker(*static_cast<int*>(a[0]));if(WaitForSingleObject(w.thread,0)!=WAIT_OBJECT_0)throw std::runtime_error("Thread is still running");if(!w.error.empty())throw std::runtime_error("Worker: "+w.error);*static_cast<std::string*>(r)=w.result;return false;}
+static bool __cdecl thread_error(void* a[],void* r){Worker& w=get_worker(*static_cast<int*>(a[0]));if(WaitForSingleObject(w.thread,0)!=WAIT_OBJECT_0)throw std::runtime_error("Thread is still running");*static_cast<std::string*>(r)=w.error;return false;}
+static bool __cdecl thread_stopping(void*[],void* r){*static_cast<bool*>(r)=stopping(active());return false;}
+static bool __cdecl sleep_ms(void* a[],void* r){int ms=*static_cast<int*>(a[0]);if(ms<0||ms>30000)throw std::runtime_error("SleepMs requires 0..30000 ms");State* s=static_cast<State*>(TlsGetValue(state_tls));if(s&&s->worker)WaitForSingleObject(s->worker->stop,ms);else Sleep(ms);*static_cast<bool*>(r)=false;return false;}
+void RegisterThreadFunctions(){
+    if(state_tls==TLS_OUT_OF_INDEXES)throw std::runtime_error("Cannot allocate runtime thread-local storage");
+    const PluginFunction entries[]={
+        {"ThreadStart","iss",thread_start,"ThreadStart(function, argument) starts a Def function with one String parameter in an isolated runtime. Returns a handle. Load DLLs first. Maximum 64 workers."},
+        {"ThreadJoin","bii",thread_join,"ThreadJoin(handle, timeoutMs) waits; -1 means until finished. Returns False on timeout."},
+        {"ThreadStop","bi",thread_stop,"ThreadStop(handle) requests cooperative cancellation. Prefix execution and SleepMs observe it automatically."},
+        {"ThreadResult","si",thread_result,"ThreadResult(handle) returns the completed function result as text; throws for worker errors or unfinished work."},
+        {"ThreadError","si",thread_error,"ThreadError(handle) returns a completed worker error, or an empty String."},
+        {"ThreadStopping","b",thread_stopping,"ThreadStopping() tests the current worker stop request."},
+        {"SleepMs","bi",sleep_ms,"SleepMs(milliseconds) sleeps 0..30000 ms; worker sleeps wake on cancellation."}
+    };std::string previous=registering_library;registering_library="threads";RegisterFunctions(Create_func,entries,sizeof(entries)/sizeof(entries[0]));Setdoc set=RegisterDocument;
+#include ".cache/library-docs/threads.inc"
+    registering_library=previous;
+}
+
+static void register_program_documents(const Program& program){
+    for(const auto& type:program.object_types){std::string text=(type.is_class?"Class ":"Struct ")+type.name;if(type.base)text+=" Extends "+program.object_types.at(type.base-6).name;for(const auto& field:type.fields){static const char* builtins[]={"","Bool","Char","Int","Double","String"};text+="\n"+std::string(field.access==0?"Public ":field.access==1?"Protected ":"Private ")+"Field "+(field.type<=5?std::string(builtins[field.type]):program.object_types.at(field.type-6).name)+" "+field.name;}if(type.constructor>=0)text+="\nConstructor "+program.user_functions.at(type.constructor).name;for(const auto& method:type.methods)text+="\nMethod "+program.user_functions.at(method.second).name;RegisterScriptSignature(type.name,text);}
+    for(const UserFunction& f:program.user_functions){std::string doc=f.constructor?"Init ":"Def ";static const char* names[]={"","Bool","Char","Int","Double","String"};if(!f.constructor){doc+=f.type<=5?names[f.type]:program.object_types.at(f.type-6).name;doc+=" ";}doc+=f.name;for(size_t i=0;i<f.names.size();++i)doc+=" "+(f.types[i]<=5?std::string(names[f.types[i]]):program.object_types.at(f.types[i]-6).name)+" "+f.names[i];doc+=" EndDef\nUser function: scalars and structs copy values; classes share object identity. Recursive calls have independent local scopes.";RegisterScriptSignature(f.name,doc);}
+    for(const auto& doc:program.documents)RegisterDocument(doc.topic,doc.text);
+}
+
+int Execute(Program& program){
+    if(sizeof(void*)!=4)throw std::runtime_error("Compiled programs require x86 runtime");
+    if(program.code.empty()||program.entry>=program.code.size())throw std::runtime_error("Invalid machine code entry");
+    register_program_documents(program);
+    State state(program);const auto* previous_types=SetObjectTypes(&program.object_types);struct TypesRestore{const std::vector<ObjectType>* previous;~TypesRestore(){SetObjectTypes(previous);}} types_restore={previous_types};Bridge bridge={api,&state};
+    void* memory=VirtualAlloc(NULL,program.code.size(),MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);
+    if(!memory)throw std::runtime_error("Cannot allocate native code");
+    std::memcpy(memory,&program.code[0],program.code.size());DWORD previous=0;
+    if(!VirtualProtect(memory,program.code.size(),PAGE_EXECUTE_READ,&previous)||!FlushInstructionCache(GetCurrentProcess(),memory,program.code.size())){
+        VirtualFree(memory,0,MEM_RELEASE);throw std::runtime_error("Cannot make native code executable");
+    }
+    int result=0;
+    {Session session(program,memory);state.session=&session;TlsSetValue(state_tls,&state);
+    typedef int (__cdecl *Entry)(Bridge*,int);
+    result=reinterpret_cast<Entry>(static_cast<unsigned char*>(memory)+program.entry)(&bridge,0);
+    TlsSetValue(state_tls,NULL);}
+    VirtualFree(memory,0,MEM_RELEASE);
+    if(result==0){std::string file=program.source;if(state.statement_id>=0&&(size_t)state.statement_id<program.locations.size())file=program.locations[state.statement_id];std::cerr<<file<<":"<<state.line<<": "<<state.error<<"\n";return 1;}
+    return 0;
+}
+
+class Module {
+public:
+    Program& program;void* memory;std::unique_ptr<State> state;std::unique_ptr<Session> session;
+    CRITICAL_SECTION mutex;
+    explicit Module(Program& p):program(p),memory(NULL){InitializeCriticalSection(&mutex);}
+    ~Module(){session.reset();state.reset();if(memory)VirtualFree(memory,0,MEM_RELEASE);DeleteCriticalSection(&mutex);}
+};
+struct RuntimeContext {
+    State* previous;const std::vector<ObjectType>* previous_types;
+    explicit RuntimeContext(State* state):previous(static_cast<State*>(TlsGetValue(state_tls))),previous_types(SetObjectTypes(&state->program.object_types)){TlsSetValue(state_tls,state);}
+    ~RuntimeContext(){TlsSetValue(state_tls,previous);SetObjectTypes(previous_types);}
+};
+Module* OpenModule(Program& program){
+    if(program.code.empty()||program.entry>=program.code.size())throw std::runtime_error("Invalid DLL native entry");
+    std::unique_ptr<Module> module(new Module(program));module->memory=VirtualAlloc(NULL,program.code.size(),MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);if(!module->memory)throw std::runtime_error("Cannot allocate DLL machine code");std::memcpy(module->memory,&program.code[0],program.code.size());DWORD old;
+    if(!VirtualProtect(module->memory,program.code.size(),PAGE_EXECUTE_READ,&old)||!FlushInstructionCache(GetCurrentProcess(),module->memory,program.code.size()))throw std::runtime_error("Cannot protect DLL machine code");
+    module->state.reset(new State(program));module->session.reset(new Session(program,module->memory));module->state->session=module->session.get();RuntimeContext context(module->state.get());
+    register_program_documents(program);
+    Bridge bridge={api,module->state.get()};typedef int (__cdecl *Entry)(Bridge*,int);int status=reinterpret_cast<Entry>(static_cast<unsigned char*>(module->memory)+program.entry)(&bridge,0);if(!status)throw std::runtime_error(module->state->error);
+    return module.release();
+}
+void CallModule(Module* module,int function,void* arguments[],void* result){
+    if(!module)throw std::runtime_error("DLL module is not initialized");EnterCriticalSection(&module->mutex);
+    struct Unlock {CRITICAL_SECTION* m;~Unlock(){LeaveCriticalSection(m);}} unlock={&module->mutex};
+    State& s=*module->state;RuntimeContext context(&s);const UserFunction& f=module->program.user_functions.at(function);std::vector<N_Value> args;
+    for(size_t i=0;i<f.types.size();++i){N_Value v(f.types[i]);switch(v.type){case N_BOOL:v.b=*static_cast<bool*>(arguments[i]);break;case N_CHAR:v.c=*static_cast<signed char*>(arguments[i]);break;case N_INT:v.i=*static_cast<int*>(arguments[i]);break;case N_DOUBLE:v.d=*static_cast<double*>(arguments[i]);break;case N_STRING:v.s=*static_cast<std::string*>(arguments[i]);break;default:throw std::runtime_error("Unsupported DLL ABI parameter");}args.push_back(v);}
+    N_Value value=call_generated(s,function,args).convert(f.type);switch(f.type){case N_BOOL:*static_cast<bool*>(result)=value.b;break;case N_CHAR:*static_cast<signed char*>(result)=value.c;break;case N_INT:*static_cast<int*>(result)=value.i;break;case N_DOUBLE:*static_cast<double*>(result)=value.d;break;case N_STRING:*static_cast<std::string*>(result)=value.s;break;default:throw std::runtime_error("Unsupported DLL ABI result");}
+}
+void CloseModule(Module* module){delete module;}
+
+// Explicit little-endian encoding; never deserialize native C++ object layouts.
+class Writer {
+public:
+    std::vector<unsigned char> bytes;
+    void u32(unsigned int n){for(int i=0;i<4;++i)bytes.push_back((unsigned char)(n>>(8*i)));}
+    void text(const std::string& s){u32((unsigned int)s.size());bytes.insert(bytes.end(),s.begin(),s.end());}
+    void ints(const std::vector<int>& v){u32((unsigned int)v.size());for(size_t i=0;i<v.size();++i)u32(v[i]);}
+    void data(const std::vector<unsigned char>& v){u32((unsigned int)v.size());bytes.insert(bytes.end(),v.begin(),v.end());}
+};
+class Reader {
+    const std::vector<unsigned char>& bytes;size_t p;
+public:
+    explicit Reader(const std::vector<unsigned char>& b):bytes(b),p(0){}
+    unsigned int u32(){if(bytes.size()-p<4)throw std::runtime_error("Truncated native payload");unsigned int n=0;for(int i=0;i<4;++i)n|=(unsigned int)bytes[p++]<<(8*i);return n;}
+    size_t count(size_t minimum){size_t n=u32();if(n>(bytes.size()-p)/minimum)throw std::runtime_error("Invalid payload length");return n;}
+    std::string text(){size_t n=count(1);std::string s(bytes.begin()+p,bytes.begin()+p+n);p+=n;return s;}
+    std::vector<int> ints(){size_t n=count(4);std::vector<int> v;v.reserve(n);for(size_t i=0;i<n;++i)v.push_back((int)u32());return v;}
+    std::vector<unsigned char> data(){size_t n=count(1);std::vector<unsigned char> v(bytes.begin()+p,bytes.begin()+p+n);p+=n;return v;}
+    bool done()const{return p==bytes.size();}
+};
+std::vector<unsigned char> Encode(const Program& p){
+    Writer w;w.u32(p.prefix?3:1);w.text(p.source);w.text(p.origin);w.u32(p.entry);w.data(p.code);
+    w.u32((unsigned int)p.expressions.size());for(const Expr& e:p.expressions){w.u32(e.kind);w.u32(e.aux);w.text(e.text);w.ints(e.children);}
+    w.u32((unsigned int)p.statements.size());for(const Statement& s:p.statements){w.u32(s.kind);w.u32(s.line);w.u32(s.type);w.text(s.name);w.ints(s.expressions);w.ints(s.children);w.ints(s.fields);}
+    w.ints(p.roots);w.u32((unsigned int)p.libraries.size());for(const PackedLibrary& l:p.libraries){w.text(l.name);w.data(l.bytes);}
+    if(p.prefix){w.u32((unsigned int)p.user_functions.size());for(const UserFunction& f:p.user_functions){w.text(f.name);w.u32(f.type);w.u32(f.body);w.u32(f.entry);w.ints(f.types);w.u32((unsigned int)f.names.size());for(const std::string& name:f.names)w.text(name);}w.u32((unsigned int)p.locations.size());for(const std::string& location:p.locations)w.text(location);}
+    if(p.prefix){
+        w.text(p.module_name);w.u32((unsigned)p.object_types.size());for(const auto& t:p.object_types){w.text(t.name);w.u32(t.is_class);w.u32(t.base);w.u32(t.constructor);w.u32((unsigned)t.fields.size());for(const auto& f:t.fields){w.text(f.name);w.u32(f.type);w.u32(f.owner);w.u32(f.access);}w.u32((unsigned)t.methods.size());for(const auto& m:t.methods){w.text(m.first);w.u32(m.second);}}
+        w.u32((unsigned)p.documents.size());for(const auto& d:p.documents){w.text(d.topic);w.text(d.text);}for(const auto& f:p.user_functions){w.u32(f.owner);w.u32(f.access);w.u32(f.override_method);w.u32(f.constructor);w.u32(f.exported);}
+    }
+    return w.bytes;
+}
+static void check_ids(const std::vector<int>& ids,size_t count){for(int id:ids)if(id<0||(size_t)id>=count)throw std::runtime_error("Invalid payload reference");}
+Program Decode(const std::vector<unsigned char>& data){
+    Reader r(data);unsigned int version=r.u32();if(version!=1&&version!=2&&version!=3)throw std::runtime_error("Unsupported native payload version");Program p;p.prefix=version>=2;p.source=r.text();p.origin=r.text();p.entry=r.u32();p.code=r.data();
+    size_t n=r.count(16);p.expressions.reserve(n);
+    for(size_t i=0;i<n;++i){Expr e;e.kind=r.u32();e.aux=r.u32();e.text=r.text();e.children=r.ints();if(e.kind<Number||e.kind>(version>=3?IsAValue:p.prefix?UserCall:Call))throw std::runtime_error("Invalid expression kind");p.expressions.push_back(std::move(e));}
+    n=r.count(28);p.statements.reserve(n);
+    for(size_t i=0;i<n;++i){Statement s;s.kind=r.u32();s.line=r.u32();s.type=r.u32();s.name=r.text();s.expressions=r.ints();s.children=r.ints();s.fields=r.ints();if(s.kind<Empty||s.kind>(p.prefix?NextLoop:Exit)||s.line<1)throw std::runtime_error("Invalid statement kind");p.statements.push_back(std::move(s));}
+    p.roots=r.ints();n=r.count(8);p.libraries.reserve(n);
+    for(size_t i=0;i<n;++i){PackedLibrary l;l.name=r.text();l.bytes=r.data();p.libraries.push_back(std::move(l));}
+    if(p.prefix){n=r.count(24);for(size_t i=0;i<n;++i){UserFunction f;f.name=r.text();f.type=r.u32();f.body=r.u32();f.entry=r.u32();f.types=r.ints();size_t count=r.count(4);for(size_t j=0;j<count;++j)f.names.push_back(r.text());if(f.names.size()!=f.types.size()||f.type<1||(version<3&&f.type>5)||f.body<0||(size_t)f.body>=p.statements.size()||f.entry>=p.code.size())throw std::runtime_error("Invalid user function");for(int t:f.types)if(t<1||(version<3&&t>5))throw std::runtime_error("Invalid parameter type");p.user_functions.push_back(f);}n=r.count(4);for(size_t i=0;i<n;++i)p.locations.push_back(r.text());if(p.locations.size()!=p.statements.size())throw std::runtime_error("Invalid source locations");}
+    if(version>=3){p.module_name=r.text();n=r.count(24);for(size_t i=0;i<n;++i){ObjectType t;t.name=r.text();t.is_class=r.u32()!=0;t.base=(int)r.u32();t.constructor=(int)r.u32();size_t count=r.count(16);for(size_t j=0;j<count;++j){ObjectField f;f.name=r.text();f.type=r.u32();f.owner=r.u32();f.access=r.u32();t.fields.push_back(f);}count=r.count(8);for(size_t j=0;j<count;++j){std::string name=r.text();t.methods[name]=(int)r.u32();}p.object_types.push_back(t);}n=r.count(8);for(size_t i=0;i<n;++i){ScriptDocument d;d.topic=r.text();d.text=r.text();p.documents.push_back(d);}for(auto& f:p.user_functions){f.owner=r.u32();f.access=r.u32();f.override_method=r.u32()!=0;f.constructor=r.u32()!=0;f.exported=r.u32()!=0;}
+        int maximum=(int)p.object_types.size()+5;auto valid=[&](int t){return t>=1&&t<=maximum;};for(const auto& f:p.user_functions){if(!valid(f.type)||(f.owner&&(f.owner<6||!valid(f.owner)))||f.access<0||f.access>2)throw std::runtime_error("Invalid object function metadata");for(int t:f.types)if(!valid(t))throw std::runtime_error("Invalid parameter type");}
+        for(size_t i=0;i<p.object_types.size();++i){const auto& t=p.object_types[i];if((t.base&&(t.base<6||!valid(t.base)))||t.constructor< -1||(t.constructor>=0&&(size_t)t.constructor>=p.user_functions.size()))throw std::runtime_error("Invalid class metadata");int current=(int)i+6;for(size_t depth=0;current;depth++){if(depth>p.object_types.size()||current<6||!valid(current))throw std::runtime_error("Cyclic class metadata");current=p.object_types[current-6].base;}for(const auto& f:t.fields)if(!valid(f.type)||f.owner<6||!valid(f.owner)||f.access<0||f.access>2)throw std::runtime_error("Invalid field metadata");for(const auto& m:t.methods)if(m.second<0||(size_t)m.second>=p.user_functions.size())throw std::runtime_error("Invalid method metadata");}
+        for(const auto& e:p.expressions)if((e.kind==NewObject||e.kind==SelfValue||e.kind==BaseValue||e.kind==IsAValue)&&(e.aux<6||!valid(e.aux)))throw std::runtime_error("Invalid object expression type");
+    }
+    if(!r.done())throw std::runtime_error("Trailing native payload data");
+    for(const Expr& e:p.expressions){check_ids(e.children,p.expressions.size());if(e.kind==UserCall&&(e.aux<0||(size_t)e.aux>=p.user_functions.size()))throw std::runtime_error("Invalid user function reference");}
+    for(const Statement& s:p.statements){check_ids(s.expressions,p.expressions.size());check_ids(s.children,p.statements.size());}
+    check_ids(p.roots,p.statements.size());return p;
+}
+}

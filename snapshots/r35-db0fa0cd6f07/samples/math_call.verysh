@@ -1,0 +1,10 @@
+Prefix
+
+Do Call Load ( & "io" )
+Do Call Load ( & "math" )
+Var Double X 0
+Assign X Call sqrt ( 9 )
+If == X 3 (
+    Do Call Echo ( & "MATH_OK" )
+) ()
+Exit

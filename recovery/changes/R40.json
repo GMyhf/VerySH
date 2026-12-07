@@ -1,0 +1,21 @@
+{
+  "snapshot": "R40",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "src/numeric_integer_machine.h",
+    "src/numeric_tier.h",
+    "tests/javascript_benchmark.py",
+    "tests/numeric_tier_check.py"
+  ],
+  "removed": [],
+  "modified": [
+    "src/native.cpp"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "modified": 1,
+    "identical": 426
+  }
+}

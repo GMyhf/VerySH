@@ -1,0 +1,10 @@
+# Project: websocket2
+CPP = g++.exe
+CXXFLAGS = -m32 -std=c++11 -O2 -ffunction-sections -fdata-sections -finput-charset=GBK -fexec-charset=GBK
+LIBS = -m32 -static-libgcc -static-libstdc++ -s -Wl,--gc-sections -lws2_32 -ladvapi32
+.PHONY: all clean
+all: ../websocket2.dll
+../websocket2.dll: main.cpp ../support.h ../../plugin.h Makefile.win
+	$(CPP) $(CXXFLAGS) -shared main.cpp -o $@ $(LIBS)
+clean:
+	rm.exe -f ../websocket2.dll

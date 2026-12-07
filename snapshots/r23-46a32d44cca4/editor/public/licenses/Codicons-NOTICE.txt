@@ -1,0 +1,1 @@
+Codicons by Microsoft, https://github.com/microsoft/vscode-codicons . Licensed under CC BY 4.0; glyph geometry unchanged; theme colours and raster sizes adapted.

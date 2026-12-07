@@ -1,0 +1,15 @@
+# Project: output
+# Compatible with Dev-C++ 5.x project builds.
+CPP = g++.exe
+OBJ = main.o
+BIN = ../output.dll
+CXXFLAGS = -m32 -std=c++11 -O2 -ffunction-sections -fdata-sections -finput-charset=GBK -fexec-charset=GBK -DBUILDING_DLL=1
+LIBS = -m32 -static-libgcc -static-libstdc++ -s -Wl,--gc-sections -luser32 -lgdi32 -lshell32
+.PHONY: all clean
+all: $(BIN)
+clean:
+	rm.exe -f $(OBJ) $(BIN)
+$(BIN): $(OBJ)
+	$(CPP) -shared $(OBJ) -o $(BIN) $(LIBS)
+main.o: main.cpp dll.h console.h channels.h ../../plugin.h Makefile.win
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)

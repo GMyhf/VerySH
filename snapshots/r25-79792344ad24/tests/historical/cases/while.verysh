@@ -1,0 +1,10 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int I
+Assign I 0
+While < I 4
+(
+- Echo ( $ I )
+Assign I + I 1
+)
+Exit

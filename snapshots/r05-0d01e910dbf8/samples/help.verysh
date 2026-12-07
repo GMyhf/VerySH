@@ -1,0 +1,5 @@
+- Load ( & "console" )
+- Load ( & "math" )
+- Help ( & "ReadLine" )
+- Echo ( Doc ( & "sqrt" ) )
+Exit

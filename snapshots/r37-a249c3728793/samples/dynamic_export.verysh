@@ -1,0 +1,26 @@
+Prefix
+Do Call Load ( & "io" )
+Var Int Offset 10
+Var List Ring List ()
+Do ListPush Ring Ring
+Var Code Unit Code (
+    Def Int AddOffset ( Int X ) ( Return + X Offset )
+    Def Bool HasCycle () ( Return == ListGet Ring 0 Ring )
+    Export ( AddOffset HasCycle )
+)
+Var Artifact DLL Compile DLL Unit (
+    Output & "dynamic-calc.dll"
+    Target X64
+    Capture ( Pair Offset Offset Pair Ring Ring )
+)
+Assign Offset 99
+Var Module Calc LoadArtifact DLL
+Do Call EchoLine ( $ Call From Calc AddOffset ( 5 ) )
+Do Call EchoLine ( $ Call From Calc HasCycle () )
+Var Artifact EXE Compile EXE Code (
+    Do Call Load ( & "io" )
+    Def Int Main () (
+        Do Call EchoLine ( & "独立 VerySh 程序 😀" )
+        Return 0
+    )
+) ( Output & "dynamic-app.exe" )

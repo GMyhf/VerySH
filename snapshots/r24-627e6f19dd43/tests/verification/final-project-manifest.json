@@ -1,0 +1,147 @@
+{
+  "source_files": [
+    {
+      "path": "lib/dailysystem/dailysystem.dev",
+      "encoding": "GBK",
+      "sha256": "93f6e60de01949e54d9450a15bc7d03b1a63389ec6ad58fe0e33749186d414fb"
+    },
+    {
+      "path": "lib/dailysystem/dll.h",
+      "encoding": "GBK",
+      "sha256": "c07297898d29e877e6d8b403a9c4ef70a232a249d5fb06ea8bbce686e48a8096"
+    },
+    {
+      "path": "lib/dailysystem/main.cpp",
+      "encoding": "GBK",
+      "sha256": "46daf492a0d9f0cd7745586be180857fdfa71371dded0621d440266e7b4166a1"
+    },
+    {
+      "path": "lib/math/dll.h",
+      "encoding": "GBK",
+      "sha256": "bbbcd474b98bc4e4c27e2ddcbaa3058be83b33fe43205a9bd62730c5bfb8e401"
+    },
+    {
+      "path": "lib/math/main.cpp",
+      "encoding": "GBK",
+      "sha256": "d63cab01056a5dab38be505fe07d6e40b3b01c6746dec5527c4b127ad031640d"
+    },
+    {
+      "path": "lib/math/math.dev",
+      "encoding": "GBK",
+      "sha256": "8343cdc9b9df0c5f7bf8bfdc93666c69f42866eafb1dd5ec8f7e32bb09f820a1"
+    },
+    {
+      "path": "lib/null/dll.h",
+      "encoding": "GBK",
+      "sha256": "86c7710c847d8f85fbd09c69b52140481b7af5475fb0156ec89e2faf334638a3"
+    },
+    {
+      "path": "lib/null/main.cpp",
+      "encoding": "GBK",
+      "sha256": "9f91da4f567a0cdc538d2b0b0bb3b9e87c33fd75ee8ba158f640732142836355"
+    },
+    {
+      "path": "lib/null/null.dev",
+      "encoding": "GBK",
+      "sha256": "958b8baf7ee62210eea99b466224df53179d50937a765a9f42f12e2bd0097659"
+    },
+    {
+      "path": "lib/output/dll.h",
+      "encoding": "GBK",
+      "sha256": "4f01cb4001eb8f2024ee3e4535669bbb0b0d7f05a85435a67a70b4068fc0b233"
+    },
+    {
+      "path": "lib/output/main.cpp",
+      "encoding": "GBK",
+      "sha256": "e88c76f50371bee68653f8edcbd30894f7f77ffa09179d4026ed7a275647ef62"
+    },
+    {
+      "path": "lib/output/output.dev",
+      "encoding": "GBK",
+      "sha256": "ca51529ccf21f608bef0edfe544a3b28afa5417fddfbff83ee8daf231a9541ae"
+    },
+    {
+      "path": "lib/teasyx/dll.h",
+      "encoding": "GBK",
+      "sha256": "8727c4e00e45bfe91ee35fd8958e709074309432606af472c5c223a8bb2c36d9"
+    },
+    {
+      "path": "lib/teasyx/graphics.h",
+      "encoding": "GBK",
+      "sha256": "95a0cc501fab0d12b70639e495523a6db7d4eb079b618cc37228334ac6bb00fb"
+    },
+    {
+      "path": "lib/teasyx/main.cpp",
+      "encoding": "GBK",
+      "sha256": "5a21bc8012cde45a171dbd025c91c76c1fd4912f9fb4600d9adc6b5d91b728ff"
+    },
+    {
+      "path": "lib/teasyx/teasyx.dev",
+      "encoding": "GBK",
+      "sha256": "e74c95cae9034a018f93ce63a41d63d9d3bcc0ee66881f9280a3820b6aadf62b"
+    },
+    {
+      "path": "main.cpp",
+      "encoding": "GBK",
+      "sha256": "ad3d10b865187e09c7f48a2de6dbbfd26fcf824355595c575f6786e09132ade3"
+    },
+    {
+      "path": "plugin.h",
+      "encoding": "GBK",
+      "sha256": "a85b3a032870c3829dd22bf452622c02e784e9ec52bea12c496ef0df1f4e643b"
+    },
+    {
+      "path": "verysh.h",
+      "encoding": "GBK",
+      "sha256": "45ca3dda9e33ead1413730a5daebc2b7e3d348d7dfe40e7077fa569b65cded80"
+    },
+    {
+      "path": "VeryShG.dev",
+      "encoding": "GBK",
+      "sha256": "8b2125a3b130f200f6176da7465075db27870489d431b9b398a936673c7b22b2"
+    }
+  ],
+  "project_count": 6,
+  "runtime_dlls": 5,
+  "oracle_cases": 34,
+  "oracle_matches": 34,
+  "main_rebuilt": true,
+  "binaries": [
+    {
+      "binary": "vwtcc.exe",
+      "architecture": "x86",
+      "sha256": "81c1ade6543eb73397ebbff6b50f97e1e4c92460af66aa8106c9f4064cdeccbb",
+      "last_build": "Makefile.win"
+    },
+    {
+      "binary": "lib/dailysystem.dll",
+      "architecture": "x86",
+      "sha256": "b7c41ceb1d60aaea7fa35d6e07c10257a27a855726924f620e3856252c68e1e7",
+      "last_build": "build.ps1"
+    },
+    {
+      "binary": "lib/math.dll",
+      "architecture": "x86",
+      "sha256": "6da97176ab4413f9f84b3ca5ad4abd49f3a535ed9f91208df6e8d9921b00ab02",
+      "last_build": "build.ps1"
+    },
+    {
+      "binary": "lib/null.dll",
+      "architecture": "x86",
+      "sha256": "6c04f3e27d4b491c545ec3e88aa3aa23257dac0feb277db0e18ef44ad596f0bb",
+      "last_build": "build.ps1"
+    },
+    {
+      "binary": "lib/output.dll",
+      "architecture": "x86",
+      "sha256": "99e531044f46b88fdbb97133e26703ddeeefa63d68e1004ad04f6123bf0f7e60",
+      "last_build": "build.ps1"
+    },
+    {
+      "binary": "lib/teasyx.dll",
+      "architecture": "x86",
+      "sha256": "406fd721e2dec63aaf63644ac38f44a0af6b3e4ec525893f9b4ce8abefbb6534",
+      "last_build": "Makefile.win"
+    }
+  ]
+}

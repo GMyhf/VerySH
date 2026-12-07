@@ -1,0 +1,25 @@
+Prefix
+Do Call Load ( & "io" )
+Var String Name & "小明"
+Var Int Count 7
+Var Double Score 93.456
+Do Call EchoLine (
+    Call Format (
+        & "姓名：{}，编号：{:04d}，成绩：{:.2f}"
+        List ( Name Count Score )
+    )
+)
+Do Call EchoLine (
+    Call Format ( & "十六进制：{0:X}，重复：{0}，花括号：{{}}" List ( 255 ) )
+)
+Var Map Player Map (
+    Pair & "name" & "Alice"
+    Pair & "hp" 100
+    Pair & "rate" 87.65
+)
+Do Call EchoLine (
+    Call FormatMap (
+        & "玩家：{name}，生命：{hp}，命中率：{rate:.1f}%"
+        Player
+    )
+)

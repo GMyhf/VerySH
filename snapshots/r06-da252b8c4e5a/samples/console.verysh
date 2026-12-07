@@ -1,0 +1,8 @@
+- Load ( & "io" )
+- Echo ( & "Name: " )
+Var String Name
+Assign Name ReadLine ()
+- EchoLine ( + & "Hello, " @ Name )
+- Echo ( & "Integer: " )
+- EchoLine ( + & "Twice: " $ * ReadInt () 2 )
+Exit

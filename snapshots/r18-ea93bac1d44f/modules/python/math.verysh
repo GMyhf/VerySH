@@ -1,0 +1,17 @@
+Prefix
+Document Library & "Python math 数学函数。"
+Def Double Sqrt ( Double Value ) ( Return Native Python ( & "invoke_path" & "math" List ( & "sqrt" ) List ( Value ) Map () ) )
+Document Sqrt & "平方根。"
+Def Double Sin ( Double Radians ) ( Return Native Python ( & "invoke_path" & "math" List ( & "sin" ) List ( Radians ) Map () ) )
+Document Sin & "正弦，角度为弧度。"
+Def Double Cos ( Double Radians ) ( Return Native Python ( & "invoke_path" & "math" List ( & "cos" ) List ( Radians ) Map () ) )
+Document Cos & "余弦，角度为弧度。"
+Def Double Pow ( Double Value Double Power ) ( Return Native Python ( & "invoke_path" & "math" List ( & "pow" ) List ( Value Power ) Map () ) )
+Document Pow & "浮点幂。"
+Def Long Floor ( Double Value ) ( Return Native Python ( & "invoke_path" & "math" List ( & "floor" ) List ( Value ) Map () ) )
+Document Floor & "向下取整。"
+Def Long Ceil ( Double Value ) ( Return Native Python ( & "invoke_path" & "math" List ( & "ceil" ) List ( Value ) Map () ) )
+Document Ceil & "向上取整。"
+Def Bool IsFinite ( Double Value ) ( Return Native Python ( & "invoke_path" & "math" List ( & "isfinite" ) List ( Value ) Map () ) )
+Document IsFinite & "是否为有限数值。"
+Export ( Sqrt Sin Cos Pow Floor Ceil IsFinite )

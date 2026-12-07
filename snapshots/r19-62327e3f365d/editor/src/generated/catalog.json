@@ -1,0 +1,5672 @@
+{
+  "native": [
+    {
+      "name": "GetL",
+      "library": "dailysystem",
+      "result": "Long",
+      "params": [],
+      "doc": "Legacy GetL; plugin signature l. Window handles use Long on both targets. See Help for argument types."
+    },
+    {
+      "name": "Delay",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "Legacy Delay; plugin signature bi. See Help for argument types."
+    },
+    {
+      "name": "Key",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Long",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "Legacy Key; plugin signature blii. Window handles use Long on both targets. See Help for argument types."
+    },
+    {
+      "name": "Mouse",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Long",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "Legacy Mouse; plugin signature bliii. Window handles use Long on both targets. See Help for argument types."
+    },
+    {
+      "name": "System",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "Legacy System; plugin signature bs. See Help for argument types."
+    },
+    {
+      "name": "KeyD",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "Legacy KeyD; plugin signature bi. See Help for argument types."
+    },
+    {
+      "name": "GetCP",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": true
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": true
+        }
+      ],
+      "doc": "Legacy GetCP; plugin signature bII. See Help for argument types."
+    },
+    {
+      "name": "GetWCP",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Long",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": true
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": true
+        }
+      ],
+      "doc": "Legacy GetWCP; plugin signature blII. Window handles use Long on both targets. See Help for argument types."
+    },
+    {
+      "name": "SetCP",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "Legacy SetCP; plugin signature bii. See Help for argument types."
+    },
+    {
+      "name": "GetFW",
+      "library": "dailysystem",
+      "result": "Long",
+      "params": [],
+      "doc": "Legacy GetFW; plugin signature l. Window handles use Long on both targets. See Help for argument types."
+    },
+    {
+      "name": "GetCW",
+      "library": "dailysystem",
+      "result": "Long",
+      "params": [],
+      "doc": "Legacy GetCW; plugin signature l. Window handles use Long on both targets. See Help for argument types."
+    },
+    {
+      "name": "WindowS",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Long",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "Legacy WindowS; plugin signature bli. Window handles use Long on both targets. See Help for argument types."
+    },
+    {
+      "name": "Beep",
+      "library": "dailysystem",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "Legacy Beep; plugin signature bii. See Help for argument types."
+    },
+    {
+      "name": "Echo",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "Echo ( String text ): write text without adding a newline. $$n/$$t/$$$$ are script string escapes."
+    },
+    {
+      "name": "Text",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "Text ( Int window, String text, Int delayMs, Bool enter ): send characters to the selected window."
+    },
+    {
+      "name": "Speak",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "Speak ( String text ): legacy Windows speech output."
+    },
+    {
+      "name": "EchoLine",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "EchoLine ( String text ): write text followed by a newline."
+    },
+    {
+      "name": "Flush",
+      "library": "io",
+      "result": "Bool",
+      "params": [],
+      "doc": "Flush (): flush console output."
+    },
+    {
+      "name": "ReadLine",
+      "library": "io",
+      "result": "String",
+      "params": [],
+      "doc": "ReadLine (): read one line including spaces, excluding its line ending. EOF raises an error. Assign S ReadLine ()."
+    },
+    {
+      "name": "ReadToken",
+      "library": "io",
+      "result": "String",
+      "params": [],
+      "doc": "ReadToken (): read a whitespace-delimited token. EOF raises an error."
+    },
+    {
+      "name": "ReadInt",
+      "library": "io",
+      "result": "Int",
+      "params": [],
+      "doc": "ReadInt (): consume one complete signed integer token. Invalid input or EOF raises an error."
+    },
+    {
+      "name": "ReadDouble",
+      "library": "io",
+      "result": "Double",
+      "params": [],
+      "doc": "ReadDouble (): consume one complete floating-point token. Invalid input or EOF raises an error."
+    },
+    {
+      "name": "ReadBool",
+      "library": "io",
+      "result": "Bool",
+      "params": [],
+      "doc": "ReadBool (): accept True, False, true, false, 1, or 0."
+    },
+    {
+      "name": "ReadChar",
+      "library": "io",
+      "result": "Char",
+      "params": [],
+      "doc": "ReadChar (): read a raw byte, including whitespace; Char uses the script's GBK byte encoding."
+    },
+    {
+      "name": "TryReadLine",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": true
+        }
+      ],
+      "doc": "TryReadLine ( String& destination ): return False at EOF; preserve destination on failure."
+    },
+    {
+      "name": "TryReadInt",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": true
+        }
+      ],
+      "doc": "TryReadInt ( Int& destination ): return False for invalid input or EOF, leaving destination unchanged; invalid tokens are consumed."
+    },
+    {
+      "name": "TryReadDouble",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": true
+        }
+      ],
+      "doc": "TryReadDouble ( Double& destination ): read a full numeric token; return False and preserve destination on failure."
+    },
+    {
+      "name": "TryReadBool",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Bool",
+          "name": "Arg1",
+          "ref": true
+        }
+      ],
+      "doc": "TryReadBool ( Bool& destination ): return False and preserve destination for invalid Bool tokens or EOF."
+    },
+    {
+      "name": "TryReadChar",
+      "library": "io",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Char",
+          "name": "Arg1",
+          "ref": true
+        }
+      ],
+      "doc": "TryReadChar ( Char& destination ): read a raw byte; return False at EOF."
+    },
+    {
+      "name": "InputEOF",
+      "library": "io",
+      "result": "Bool",
+      "params": [],
+      "doc": "InputEOF (): report whether the previous input operation reached EOF."
+    },
+    {
+      "name": "ClearInput",
+      "library": "io",
+      "result": "Bool",
+      "params": [],
+      "doc": "ClearInput (): clear stream error/EOF flags; does not discard bytes."
+    },
+    {
+      "name": "DiscardLine",
+      "library": "io",
+      "result": "Bool",
+      "params": [],
+      "doc": "DiscardLine (): consume the remainder of the current line, including its newline. Useful between ReadToken/ReadInt and ReadLine."
+    },
+    {
+      "name": "GetKey",
+      "library": "io",
+      "result": "Int",
+      "params": [],
+      "doc": "GetKey (): blocking console key input without echo. Extended keys return a 0/224 prefix, then a key code on the next call. Requires an interactive console."
+    },
+    {
+      "name": "KeyHit",
+      "library": "io",
+      "result": "Bool",
+      "params": [],
+      "doc": "KeyHit (): return whether an interactive console key is waiting."
+    },
+    {
+      "name": "sin",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "sin(angle): sine; angle is in radians."
+    },
+    {
+      "name": "cos",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "cos(angle): cosine; angle is in radians."
+    },
+    {
+      "name": "tan",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "tan(angle): tangent; angle is in radians."
+    },
+    {
+      "name": "Asin",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "Asin(value): arcsine in radians."
+    },
+    {
+      "name": "Acos",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "Acos(value): arccosine in radians."
+    },
+    {
+      "name": "Atan",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "Atan(value): arctangent in radians."
+    },
+    {
+      "name": "Max",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "Max(a,b): larger of two Double values."
+    },
+    {
+      "name": "Min",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "Min(a,b): smaller of two Double values."
+    },
+    {
+      "name": "sqrt",
+      "library": "math",
+      "result": "Double",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "sqrt(value): square root. Example: Call sqrt ( 9 )."
+    },
+    {
+      "name": "ABC",
+      "library": "null",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "Original ABC example. Parameters: Int, Double, Double; returns Bool."
+    },
+    {
+      "name": "GLOpen",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "GLOpen(width,height,title) creates one depth-buffered OpenGL window on the calling thread."
+    },
+    {
+      "name": "GLPoll",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [],
+      "doc": "GLPoll() processes window events and returns False after the user closes the window."
+    },
+    {
+      "name": "GLBeginFrame",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GLBeginFrame(0xRRGGBB-as-decimal) clears color/depth and sets perspective projection."
+    },
+    {
+      "name": "GLCamera",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "GLCamera(x,y,z,targetX,targetY,targetZ) sets a camera with +Y up; call after GLBeginFrame."
+    },
+    {
+      "name": "GLBox",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg6",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg7",
+          "ref": false
+        }
+      ],
+      "doc": "GLBox(x,y,z,width,height,depth,rgb) draws a shaded, depth-tested box centered at the position."
+    },
+    {
+      "name": "GLPresent",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [],
+      "doc": "GLPresent() swaps the completed frame."
+    },
+    {
+      "name": "GLKey",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GLKey(virtualKey) tests a held key only while this window is foreground."
+    },
+    {
+      "name": "GLTitle",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GLTitle(text) updates the window title, useful for scores and status."
+    },
+    {
+      "name": "GLPixel",
+      "library": "opengl3d",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "GLPixel(x,y) returns an RGB pixel using top-left screen coordinates; read before GLPresent."
+    },
+    {
+      "name": "GLSave",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GLSave(path) saves the frame before GLPresent to a 24-bit BMP."
+    },
+    {
+      "name": "GLClose",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [],
+      "doc": "GLClose() releases the window and context; repeated calls are safe."
+    },
+    {
+      "name": "Eeg",
+      "library": "opengl3d",
+      "result": "Bool",
+      "params": [],
+      "doc": "Internal cleanup."
+    },
+    {
+      "name": "initg",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "initg(width,height): original alias for initgraph with EX_SHOWCONSOLE; returns True."
+    },
+    {
+      "name": "closeg",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "closeg(): close graphics and release all managed EasyX objects; original alias, returns True."
+    },
+    {
+      "name": "colorpoint",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "colorpoint(x,y,color): original putpixel alias; returns True."
+    },
+    {
+      "name": "clearcolor",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "clearcolor(color): original setbkcolor alias; returns True."
+    },
+    {
+      "name": "clearg",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "clearg(): original cleardevice alias; returns True."
+    },
+    {
+      "name": "makergbcolor",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "makergbcolor(red,green,blue): original RGB alias."
+    },
+    {
+      "name": "loadimage_resource_ids",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "loadimage_resource_ids(image,typeId,nameId,width,height,resize): Win32 integer resource identifiers."
+    },
+    {
+      "name": "loadimage_resource_type_id",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "loadimage_resource_type_id(image,typeId,name,width,height,resize)."
+    },
+    {
+      "name": "loadimage_resource_name_id",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "loadimage_resource_name_id(image,type,nameId,width,height,resize)."
+    },
+    {
+      "name": "initgraph",
+      "library": "teasyx",
+      "result": "Long",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "initgraph(width,height) -> window handle; preserves the console."
+    },
+    {
+      "name": "initgraph_ex",
+      "library": "teasyx",
+      "result": "Long",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "initgraph_ex(width,height,flags) -> window handle."
+    },
+    {
+      "name": "closegraph",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "closegraph(): release this graphics session's managed objects, then close the graphics window. Handles from the closed session become invalid."
+    },
+    {
+      "name": "cleardevice",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "cleardevice(). Example: Do Call cleardevice ()"
+    },
+    {
+      "name": "clearcliprgn",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "clearcliprgn(). Example: Do Call clearcliprgn ()"
+    },
+    {
+      "name": "setorigin",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "setorigin(x, y). Example: Do Call setorigin ( 0 0 )"
+    },
+    {
+      "name": "setaspectratio",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "setaspectratio(xasp, yasp). Example: Do Call setaspectratio ( 1.0 1.0 )"
+    },
+    {
+      "name": "setrop2",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setrop2(mode). Example: Do Call setrop2 ( R2_COPYPEN )"
+    },
+    {
+      "name": "setpolyfillmode",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setpolyfillmode(mode). Example: Do Call setpolyfillmode ( WINDING )"
+    },
+    {
+      "name": "graphdefaults",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "graphdefaults(). Example: Do Call graphdefaults ()"
+    },
+    {
+      "name": "setlinecolor",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setlinecolor(color). Example: Do Call setlinecolor ( Call RGB ( 255 0 0 ) )"
+    },
+    {
+      "name": "settextcolor",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "settextcolor(color). Example: Do Call settextcolor ( Call RGB ( 255 0 0 ) )"
+    },
+    {
+      "name": "setfillcolor",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setfillcolor(color). Example: Do Call setfillcolor ( Call RGB ( 255 0 0 ) )"
+    },
+    {
+      "name": "setbkcolor",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setbkcolor(color). Example: Do Call setbkcolor ( Call RGB ( 255 0 0 ) )"
+    },
+    {
+      "name": "setbkmode",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setbkmode(mode). Example: Do Call setbkmode ( OPAQUE )"
+    },
+    {
+      "name": "putpixel",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "putpixel(x, y, color). Example: Do Call putpixel ( 0 0 Call RGB ( 255 0 0 ) )"
+    },
+    {
+      "name": "line",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "line(x1, y1, x2, y2). Example: Do Call line ( 0 0 100 100 )"
+    },
+    {
+      "name": "BeginBatchDraw",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "BeginBatchDraw(). Example: Do Call BeginBatchDraw ()"
+    },
+    {
+      "name": "FlushBatchDraw",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "FlushBatchDraw(). Example: Do Call FlushBatchDraw ()"
+    },
+    {
+      "name": "EndBatchDraw",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "EndBatchDraw(). Example: Do Call EndBatchDraw ()"
+    },
+    {
+      "name": "setcapture",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "setcapture(). Example: Do Call setcapture ()"
+    },
+    {
+      "name": "releasecapture",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "releasecapture(). Example: Do Call releasecapture ()"
+    },
+    {
+      "name": "getrop2",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getrop2(). Example: Do Call Echo ( $$ Call getrop2 () )"
+    },
+    {
+      "name": "getpolyfillmode",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getpolyfillmode(). Example: Do Call Echo ( $$ Call getpolyfillmode () )"
+    },
+    {
+      "name": "getlinecolor",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getlinecolor(). Example: Do Call Echo ( $$ Call getlinecolor () )"
+    },
+    {
+      "name": "gettextcolor",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "gettextcolor(). Example: Do Call Echo ( $$ Call gettextcolor () )"
+    },
+    {
+      "name": "getfillcolor",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getfillcolor(). Example: Do Call Echo ( $$ Call getfillcolor () )"
+    },
+    {
+      "name": "getbkcolor",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getbkcolor(). Example: Do Call Echo ( $$ Call getbkcolor () )"
+    },
+    {
+      "name": "getbkmode",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getbkmode(). Example: Do Call Echo ( $$ Call getbkmode () )"
+    },
+    {
+      "name": "getpixel",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "getpixel(x, y). Example: Do Call Echo ( $$ Call getpixel ( 0 0 ) )"
+    },
+    {
+      "name": "getwidth",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getwidth(). Example: Do Call Echo ( $$ Call getwidth () )"
+    },
+    {
+      "name": "getheight",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getheight(). Example: Do Call Echo ( $$ Call getheight () )"
+    },
+    {
+      "name": "RGBtoGRAY",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "RGBtoGRAY(rgb). Example: Do Call Echo ( $$ Call RGBtoGRAY ( Call RGB ( 255 0 0 ) ) )"
+    },
+    {
+      "name": "HSLtoRGB",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "HSLtoRGB(H, S, L). Example: Do Call Echo ( $$ Call HSLtoRGB ( 0.5 0.5 0.5 ) )"
+    },
+    {
+      "name": "HSVtoRGB",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "HSVtoRGB(H, S, V). Example: Do Call Echo ( $$ Call HSVtoRGB ( 0.5 0.5 0.5 ) )"
+    },
+    {
+      "name": "textwidth",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "textwidth(str). Example: Do Call Echo ( $$ Call textwidth ( & $\"Hello$\" ) )"
+    },
+    {
+      "name": "textheight",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "textheight(str). Example: Do Call Echo ( $$ Call textheight ( & $\"Hello$\" ) )"
+    },
+    {
+      "name": "RGB",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "RGB(red,green,blue) -> Windows COLORREF (0x00BBGGRR)."
+    },
+    {
+      "name": "BGR",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "BGR(arg1). Example: Do Call Echo ( $$ Call BGR ( 0 ) )"
+    },
+    {
+      "name": "GetRValue",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GetRValue(arg1). Example: Do Call Echo ( $$ Call GetRValue ( 0 ) )"
+    },
+    {
+      "name": "GetGValue",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GetGValue(arg1). Example: Do Call Echo ( $$ Call GetGValue ( 0 ) )"
+    },
+    {
+      "name": "GetBValue",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GetBValue(arg1). Example: Do Call Echo ( $$ Call GetBValue ( 0 ) )"
+    },
+    {
+      "name": "rectangle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "rectangle(left, top, right, bottom). Example: Do Call rectangle ( 0 0 100 100 )"
+    },
+    {
+      "name": "fillrectangle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "fillrectangle(left, top, right, bottom). Example: Do Call fillrectangle ( 0 0 100 100 )"
+    },
+    {
+      "name": "solidrectangle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "solidrectangle(left, top, right, bottom). Example: Do Call solidrectangle ( 0 0 100 100 )"
+    },
+    {
+      "name": "clearrectangle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "clearrectangle(left, top, right, bottom). Example: Do Call clearrectangle ( 0 0 100 100 )"
+    },
+    {
+      "name": "circle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "circle(x, y, radius). Example: Do Call circle ( 0 0 20 )"
+    },
+    {
+      "name": "fillcircle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "fillcircle(x, y, radius). Example: Do Call fillcircle ( 0 0 20 )"
+    },
+    {
+      "name": "solidcircle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "solidcircle(x, y, radius). Example: Do Call solidcircle ( 0 0 20 )"
+    },
+    {
+      "name": "clearcircle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "clearcircle(x, y, radius). Example: Do Call clearcircle ( 0 0 20 )"
+    },
+    {
+      "name": "ellipse",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "ellipse(left, top, right, bottom). Example: Do Call ellipse ( 0 0 100 100 )"
+    },
+    {
+      "name": "fillellipse",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "fillellipse(left, top, right, bottom). Example: Do Call fillellipse ( 0 0 100 100 )"
+    },
+    {
+      "name": "solidellipse",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "solidellipse(left, top, right, bottom). Example: Do Call solidellipse ( 0 0 100 100 )"
+    },
+    {
+      "name": "clearellipse",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "clearellipse(left, top, right, bottom). Example: Do Call clearellipse ( 0 0 100 100 )"
+    },
+    {
+      "name": "roundrect",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "roundrect(left, top, right, bottom, ellipsewidth, ellipseheight). Example: Do Call roundrect ( 0 0 100 100 40 40 )"
+    },
+    {
+      "name": "fillroundrect",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "fillroundrect(left, top, right, bottom, ellipsewidth, ellipseheight). Example: Do Call fillroundrect ( 0 0 100 100 40 40 )"
+    },
+    {
+      "name": "solidroundrect",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "solidroundrect(left, top, right, bottom, ellipsewidth, ellipseheight). Example: Do Call solidroundrect ( 0 0 100 100 40 40 )"
+    },
+    {
+      "name": "clearroundrect",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "clearroundrect(left, top, right, bottom, ellipsewidth, ellipseheight). Example: Do Call clearroundrect ( 0 0 100 100 40 40 )"
+    },
+    {
+      "name": "pie",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "pie(left, top, right, bottom, stangle, endangle). Example: Do Call pie ( 0 0 100 100 0.5 0.5 )"
+    },
+    {
+      "name": "fillpie",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "fillpie(left, top, right, bottom, stangle, endangle). Example: Do Call fillpie ( 0 0 100 100 0.5 0.5 )"
+    },
+    {
+      "name": "solidpie",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "solidpie(left, top, right, bottom, stangle, endangle). Example: Do Call solidpie ( 0 0 100 100 0.5 0.5 )"
+    },
+    {
+      "name": "clearpie",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "clearpie(left, top, right, bottom, stangle, endangle). Example: Do Call clearpie ( 0 0 100 100 0.5 0.5 )"
+    },
+    {
+      "name": "arc",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "arc(left, top, right, bottom, stangle, endangle). Example: Do Call arc ( 0 0 100 100 0.5 0.5 )"
+    },
+    {
+      "name": "getaspectratio",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Double",
+          "name": "Arg1",
+          "ref": true
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": true
+        }
+      ],
+      "doc": "getaspectratio(Double& x,Double& y): read coordinate scale."
+    },
+    {
+      "name": "RGBtoHSL",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": true
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": true
+        },
+        {
+          "type": "Double",
+          "name": "Arg4",
+          "ref": true
+        }
+      ],
+      "doc": "RGBtoHSL(color,Double& h,Double& s,Double& component)."
+    },
+    {
+      "name": "RGBtoHSV",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg2",
+          "ref": true
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": true
+        },
+        {
+          "type": "Double",
+          "name": "Arg4",
+          "ref": true
+        }
+      ],
+      "doc": "RGBtoHSV(color,Double& h,Double& s,Double& component)."
+    },
+    {
+      "name": "polyline",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "polyline(pointsHandle): draw all managed POINTs; polybezier requires 3*n+1 points."
+    },
+    {
+      "name": "polyline_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "polyline_ex(pointsHandle,count): draw a prefix of the managed POINT list."
+    },
+    {
+      "name": "polygon",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "polygon(pointsHandle): draw all managed POINTs; polybezier requires 3*n+1 points."
+    },
+    {
+      "name": "polygon_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "polygon_ex(pointsHandle,count): draw a prefix of the managed POINT list."
+    },
+    {
+      "name": "fillpolygon",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "fillpolygon(pointsHandle): draw all managed POINTs; polybezier requires 3*n+1 points."
+    },
+    {
+      "name": "fillpolygon_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "fillpolygon_ex(pointsHandle,count): draw a prefix of the managed POINT list."
+    },
+    {
+      "name": "solidpolygon",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "solidpolygon(pointsHandle): draw all managed POINTs; polybezier requires 3*n+1 points."
+    },
+    {
+      "name": "solidpolygon_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "solidpolygon_ex(pointsHandle,count): draw a prefix of the managed POINT list."
+    },
+    {
+      "name": "clearpolygon",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "clearpolygon(pointsHandle): draw all managed POINTs; polybezier requires 3*n+1 points."
+    },
+    {
+      "name": "clearpolygon_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "clearpolygon_ex(pointsHandle,count): draw a prefix of the managed POINT list."
+    },
+    {
+      "name": "polybezier",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "polybezier(pointsHandle): draw all managed POINTs; polybezier requires 3*n+1 points."
+    },
+    {
+      "name": "polybezier_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "polybezier_ex(pointsHandle,count): draw a prefix of the managed POINT list."
+    },
+    {
+      "name": "floodfill",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "floodfill(arg1, arg2, arg3). Example: Do Call floodfill ( 0 0 0 )"
+    },
+    {
+      "name": "floodfill_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "floodfill_ex(x, y, color, filltype). Example: Do Call floodfill_ex ( 0 0 Call RGB ( 255 0 0 ) 0 )"
+    },
+    {
+      "name": "outtextxy",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "outtextxy(x, y, str). Example: Do Call outtextxy ( 0 0 & $\"Hello$\" )"
+    },
+    {
+      "name": "outtextxy_char",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Char",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "outtextxy_char(x, y, str). Example: Do Call outtextxy_char ( 0 0 Char 65 )"
+    },
+    {
+      "name": "textwidth_char",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Char",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "textwidth_char(str). Example: Do Call Echo ( $$ Call textwidth_char ( Char 65 ) )"
+    },
+    {
+      "name": "textheight_char",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Char",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "textheight_char(str). Example: Do Call Echo ( $$ Call textheight_char ( Char 65 ) )"
+    },
+    {
+      "name": "drawtext",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "drawtext(text,rectHandle,format) -> text height; updates the rectangle for DT_CALCRECT."
+    },
+    {
+      "name": "drawtext_char",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Char",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "drawtext_char(Char value,rectHandle,format) -> text height."
+    },
+    {
+      "name": "settextstyle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "settextstyle(height,width,fontFace): set font; width 0 preserves proportions."
+    },
+    {
+      "name": "settextstyle_full",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg7",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg8",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg9",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg10",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg11",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg12",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg13",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg14",
+          "ref": false
+        }
+      ],
+      "doc": "settextstyle_full(height,width,face,escapement,orientation,weight,italic,underline,strikeout,charset,outprecision,clipprecision,quality,pitchandfamily)."
+    },
+    {
+      "name": "settextstyle_font",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "settextstyle_font(fontHandle): apply every LOGFONT field."
+    },
+    {
+      "name": "gettextstyle",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "gettextstyle() -> owned LOGFONT snapshot. Use GetObjectInt/SetObjectInt and GetFontFace/SetFontFace, then settextstyle_font."
+    },
+    {
+      "name": "getlinestyle",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getlinestyle() -> owned LINESTYLE snapshot. Fields: style, thickness, count."
+    },
+    {
+      "name": "setlinestyle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setlinestyle(pstyle). Example: Do Call setlinestyle ( 0 )"
+    },
+    {
+      "name": "setlinestyle_width",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "setlinestyle_width(arg1, arg2). Example: Do Call setlinestyle_width ( 0 0 )"
+    },
+    {
+      "name": "setlinestyle_object",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setlinestyle_object(styleHandle): apply a LINESTYLE snapshot."
+    },
+    {
+      "name": "setlinestyle_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "setlinestyle_ex(style,thickness,bufferHandle,count): custom DWORD dash pattern."
+    },
+    {
+      "name": "getfillstyle",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getfillstyle() -> owned FILLSTYLE snapshot. Fields: style, hatch; FillStyleImage returns a pattern image copy."
+    },
+    {
+      "name": "setfillstyle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setfillstyle(pstyle). Example: Do Call setfillstyle ( 0 )"
+    },
+    {
+      "name": "setfillstyle_hatch",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "setfillstyle_hatch(arg1, arg2). Example: Do Call setfillstyle_hatch ( 0 0 )"
+    },
+    {
+      "name": "setfillstyle_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "setfillstyle_ex(style,hatch,imageHandle): BS_DIBPATTERN tiles image colors; BS_PATTERN treats black as background and other pixels as a mask colored by settextcolor. The IMAGE is retained while in use."
+    },
+    {
+      "name": "setfillstyle_object",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setfillstyle_object(styleHandle): apply a FILLSTYLE snapshot."
+    },
+    {
+      "name": "setfillstyle_pattern",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setfillstyle_pattern(bufferHandle): eight low bytes define the 8x8 monochrome pattern."
+    },
+    {
+      "name": "setcliprgn",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setcliprgn(regionHandle): set a managed GDI clipping region; 0 clears it."
+    },
+    {
+      "name": "ImageCreate",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "ImageCreate(width,height) -> owned IMAGE handle. 0x0 is allowed before loadimage."
+    },
+    {
+      "name": "ImageCopy",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "ImageCopy(imageHandle) -> deep IMAGE copy."
+    },
+    {
+      "name": "ImageAssign",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "ImageAssign(destination,source): deep IMAGE assignment."
+    },
+    {
+      "name": "loadimage",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "loadimage(imageHandle,file) -> SDK status; 0 targets the screen."
+    },
+    {
+      "name": "loadimage_ex",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg5",
+          "ref": false
+        }
+      ],
+      "doc": "loadimage_ex(image,file,width,height,resize) -> SDK status; zero dimensions preserve source size."
+    },
+    {
+      "name": "loadimage_resource",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "loadimage_resource(image,resourceType,resourceName,width,height,resize) -> SDK status."
+    },
+    {
+      "name": "saveimage",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "saveimage(file,imageHandle): save bmp/gif/jpg/png/tif; 0 saves the screen."
+    },
+    {
+      "name": "getimage",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        }
+      ],
+      "doc": "getimage(destination,x,y,width,height): capture the current device into an IMAGE."
+    },
+    {
+      "name": "putimage",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "putimage(x,y,imageHandle): draw with SRCCOPY."
+    },
+    {
+      "name": "putimage_rop",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "putimage_rop(x,y,imageHandle,rop): draw with a ternary raster operation."
+    },
+    {
+      "name": "putimage_region",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg7",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg8",
+          "ref": false
+        }
+      ],
+      "doc": "putimage_region(x,y,width,height,image,sourceX,sourceY,rop): draw an image region."
+    },
+    {
+      "name": "rotateimage",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "rotateimage(destination,source,radians): rotate with default black background."
+    },
+    {
+      "name": "rotateimage_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Double",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "rotateimage_ex(destination,source,radians,background,autosize,highquality)."
+    },
+    {
+      "name": "Resize",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "Resize(imageHandle,width,height): resize an IMAGE or the screen (0)."
+    },
+    {
+      "name": "GetImageBuffer",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GetImageBuffer(imageHandle) -> managed DWORD buffer, not a raw pointer. 0 means screen; image buffers retain their IMAGE."
+    },
+    {
+      "name": "GetWorkingImage",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "GetWorkingImage() -> current owned IMAGE handle or 0 for screen."
+    },
+    {
+      "name": "SetWorkingImage",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "SetWorkingImage(imageHandle): select drawing target; 0 selects screen."
+    },
+    {
+      "name": "GetImageHDC",
+      "library": "teasyx",
+      "result": "Long",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GetImageHDC(imageHandle) -> borrowed Win32 HDC; 0 selects screen. Do not delete the HDC."
+    },
+    {
+      "name": "FlushBatchDraw_region",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "FlushBatchDraw_region(left, top, right, bottom). Example: Do Call FlushBatchDraw_region ( 0 0 100 100 )"
+    },
+    {
+      "name": "EndBatchDraw_region",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "EndBatchDraw_region(left, top, right, bottom). Example: Do Call EndBatchDraw_region ( 0 0 100 100 )"
+    },
+    {
+      "name": "GetHWnd",
+      "library": "teasyx",
+      "result": "Long",
+      "params": [],
+      "doc": "GetHWnd() -> borrowed graphics window HWND."
+    },
+    {
+      "name": "GetEasyXVer",
+      "library": "teasyx",
+      "result": "String",
+      "params": [],
+      "doc": "GetEasyXVer() -> actual official EasyX SDK version."
+    },
+    {
+      "name": "InputBox",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": true
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "InputBox(String& output,capacity,prompt) -> Bool; preserve output when cancelled."
+    },
+    {
+      "name": "InputBox_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": true
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg7",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg8",
+          "ref": false
+        }
+      ],
+      "doc": "InputBox_ex(String& output,capacity,prompt,title,initial,width,height,onlyOK) -> Bool."
+    },
+    {
+      "name": "getmessage",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getmessage() -> owned ExMessage handle; blocks until a message arrives."
+    },
+    {
+      "name": "getmessage_filter",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "getmessage_filter(filter) -> owned ExMessage handle."
+    },
+    {
+      "name": "getmessage_into",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "getmessage_into(messageHandle,filter): blocking message retrieval into an existing object."
+    },
+    {
+      "name": "peekmessage",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "peekmessage(messageHandle) -> Bool; remove a queued event if present."
+    },
+    {
+      "name": "peekmessage_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "peekmessage_ex(messageHandle,filter,remove) -> Bool; preserves object if no event is present."
+    },
+    {
+      "name": "flushmessage",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "flushmessage(). Example: Do Call flushmessage ()"
+    },
+    {
+      "name": "flushmessage_filter",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "flushmessage_filter(filter). Example: Do Call flushmessage_filter ( 0 )"
+    },
+    {
+      "name": "ReleaseObject",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "ReleaseObject(handle): invalidate a managed object handle. Handles are not reused during this DLL session."
+    },
+    {
+      "name": "CreatePoints",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "CreatePoints(count) -> owned POINT list; fill with SetPoint."
+    },
+    {
+      "name": "SetPoint",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "SetPoint(pointsHandle,index,x,y): set one POINT."
+    },
+    {
+      "name": "GetPointX",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "GetPointX(pointsHandle,index)."
+    },
+    {
+      "name": "GetPointY",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "GetPointY(pointsHandle,index)."
+    },
+    {
+      "name": "CreateRect",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "CreateRect(left,top,right,bottom) -> owned RECT."
+    },
+    {
+      "name": "CreateMessage",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "CreateMessage() -> empty owned ExMessage; use peekmessage/getmessage_into."
+    },
+    {
+      "name": "CreateMouseMessage",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "CreateMouseMessage() -> empty legacy MOUSEMSG."
+    },
+    {
+      "name": "CreateBuffer",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "CreateBuffer(count) -> zero-initialized owned DWORD buffer."
+    },
+    {
+      "name": "BufferSize",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "BufferSize(bufferHandle) -> number of DWORD elements."
+    },
+    {
+      "name": "BufferGet",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "BufferGet(bufferHandle,index): raw DWORD, including image buffers in EasyX 0x00RRGGBB layout."
+    },
+    {
+      "name": "BufferSet",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "BufferSet(bufferHandle,index,value): update a raw DWORD; flush batch drawing to display raw pixel changes."
+    },
+    {
+      "name": "GetObjectInt",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "GetObjectInt(handle,field): RECT left/top/right/bottom; IMAGE width/height; LINESTYLE style/thickness/count; FILLSTYLE style/hatch; LOGFONT numeric fields; ExMessage/MOUSEMSG event fields."
+    },
+    {
+      "name": "SetObjectInt",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "SetObjectInt(handle,field,value): edit RECT, LINESTYLE, FILLSTYLE or LOGFONT snapshots; apply using the matching setter. Image/message fields are read-only."
+    },
+    {
+      "name": "GetFontFace",
+      "library": "teasyx",
+      "result": "String",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GetFontFace(fontHandle) -> LOGFONT face name."
+    },
+    {
+      "name": "SetFontFace",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "SetFontFace(fontHandle,name): set LOGFONT face, respecting LF_FACESIZE."
+    },
+    {
+      "name": "LineStyleBuffer",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "LineStyleBuffer(styleHandle) -> owned copy of the custom DWORD dash array."
+    },
+    {
+      "name": "LineStyleSetPattern",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "LineStyleSetPattern(styleHandle,bufferHandle,count): replace the snapshot custom dash pattern."
+    },
+    {
+      "name": "FillStyleImage",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "FillStyleImage(styleHandle) -> owned copy of its pattern IMAGE, or 0 when no pattern exists."
+    },
+    {
+      "name": "CreateRectRegion",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "CreateRectRegion(left,top,right,bottom) -> owned HRGN."
+    },
+    {
+      "name": "CreateEllipseRegion",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "CreateEllipseRegion(left,top,right,bottom) -> owned HRGN."
+    },
+    {
+      "name": "CreatePolygonRegion",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "CreatePolygonRegion(pointsHandle,fillMode) -> owned HRGN."
+    },
+    {
+      "name": "CombineRegion",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "CombineRegion(destination,source1,source2,mode) -> GDI region result."
+    },
+    {
+      "name": "GetRegionBox",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "GetRegionBox(regionHandle) -> owned RECT snapshot."
+    },
+    {
+      "name": "bar",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        }
+      ],
+      "doc": "bar(left, top, right, bottom). Example: Do Call bar ( 0 0 100 100 )"
+    },
+    {
+      "name": "bar3d",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg6",
+          "ref": false
+        }
+      ],
+      "doc": "bar3d(left, top, right, bottom, depth, topflag). Example: Do Call bar3d ( 0 0 100 100 0 True )"
+    },
+    {
+      "name": "getmaxx",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getmaxx(). Example: Do Call Echo ( $$ Call getmaxx () )"
+    },
+    {
+      "name": "getmaxy",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getmaxy(). Example: Do Call Echo ( $$ Call getmaxy () )"
+    },
+    {
+      "name": "getcolor",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getcolor(). Example: Do Call Echo ( $$ Call getcolor () )"
+    },
+    {
+      "name": "setcolor",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setcolor(color). Example: Do Call setcolor ( Call RGB ( 255 0 0 ) )"
+    },
+    {
+      "name": "setwritemode",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setwritemode(mode). Example: Do Call setwritemode ( OPAQUE )"
+    },
+    {
+      "name": "getx",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getx(). Example: Do Call Echo ( $$ Call getx () )"
+    },
+    {
+      "name": "gety",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "gety(). Example: Do Call Echo ( $$ Call gety () )"
+    },
+    {
+      "name": "moveto",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "moveto(x, y). Example: Do Call moveto ( 0 0 )"
+    },
+    {
+      "name": "moverel",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "moverel(dx, dy). Example: Do Call moverel ( 0 0 )"
+    },
+    {
+      "name": "lineto",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "lineto(x, y). Example: Do Call lineto ( 0 0 )"
+    },
+    {
+      "name": "linerel",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "linerel(dx, dy). Example: Do Call linerel ( 0 0 )"
+    },
+    {
+      "name": "outtext",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "outtext(str). Example: Do Call outtext ( & $\"Hello$\" )"
+    },
+    {
+      "name": "outtext_char",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Char",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "outtext_char(str). Example: Do Call outtext_char ( Char 65 )"
+    },
+    {
+      "name": "drawpoly",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "drawpoly(pointsHandle): legacy polygon outline."
+    },
+    {
+      "name": "fillpoly",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "fillpoly(pointsHandle): legacy filled polygon."
+    },
+    {
+      "name": "setfont",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "setfont(nHeight, nWidth, lpszFace). Example: Do Call setfont ( 40 40 & $\"Arial$\" )"
+    },
+    {
+      "name": "setfont_full",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg7",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg8",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg9",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg10",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg11",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg12",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg13",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg14",
+          "ref": false
+        }
+      ],
+      "doc": "setfont_full(nHeight, nWidth, lpszFace, nEscapement, nOrientation, nWeight, bItalic, bUnderline, bStrikeOut, fbCharSet, fbOutPrecision, fbClipPrecision, fbQuality, fbPitchAndFamily). Example: Do Call setfont_full ( 40 40 & $\"Arial$\" 0 0 0 True True True 0 0 0 0 0 )"
+    },
+    {
+      "name": "setfont_object",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "setfont_object(fontHandle): legacy LOGFONT setter."
+    },
+    {
+      "name": "getfont",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "getfont() -> owned legacy LOGFONT snapshot."
+    },
+    {
+      "name": "MouseHit",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "MouseHit() -> whether the legacy mouse queue has a message."
+    },
+    {
+      "name": "GetMouseMsg",
+      "library": "teasyx",
+      "result": "Int",
+      "params": [],
+      "doc": "GetMouseMsg() -> owned MOUSEMSG handle; blocks for input."
+    },
+    {
+      "name": "PeekMouseMsg",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "PeekMouseMsg(mouseMessageHandle) -> Bool; remove a message if present."
+    },
+    {
+      "name": "PeekMouseMsg_ex",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "PeekMouseMsg_ex(mouseMessageHandle,remove) -> Bool."
+    },
+    {
+      "name": "FlushMouseMsgBuffer",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [],
+      "doc": "FlushMouseMsgBuffer(). Example: Do Call FlushMouseMsgBuffer ()"
+    },
+    {
+      "name": "LegacyFillStyle",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "LegacyFillStyle(name): apply a legacy composite or 8x8 fill macro by name, e.g. CROSS_FILL or DOT3_FILL."
+    },
+    {
+      "name": "settextstyle_style",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg7",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg8",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg9",
+          "ref": false
+        }
+      ],
+      "doc": "settextstyle_style(height,width,face,escapement,orientation,weight,italic,underline,strikeout)."
+    },
+    {
+      "name": "setfont_style",
+      "library": "teasyx",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg3",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg4",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg5",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg6",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg7",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg8",
+          "ref": false
+        },
+        {
+          "type": "Bool",
+          "name": "Arg9",
+          "ref": false
+        }
+      ],
+      "doc": "setfont_style(height,width,face,escapement,orientation,weight,italic,underline,strikeout)."
+    },
+    {
+      "name": "QueueCreate",
+      "library": "threads",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "QueueCreate(capacity) creates a bounded thread-safe String queue (1..4096 messages)."
+    },
+    {
+      "name": "QueuePush",
+      "library": "threads",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "QueuePush(queue,text) returns False if full or closed. Messages are copied; maximum 64 KiB."
+    },
+    {
+      "name": "QueuePop",
+      "library": "threads",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": true
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "QueuePop(queue,String destination,timeoutMs) waits 0..30000 ms. False preserves destination; closed queues drain existing messages."
+    },
+    {
+      "name": "QueueClose",
+      "library": "threads",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "QueueClose(queue) rejects new messages and wakes waiting consumers."
+    },
+    {
+      "name": "QueueRelease",
+      "library": "threads",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "QueueRelease(queue) closes and invalidates the handle."
+    },
+    {
+      "name": "Eeg",
+      "library": "threads",
+      "result": "Bool",
+      "params": [],
+      "doc": "Internal cleanup; all workers are joined before library cleanup."
+    },
+    {
+      "name": "WsListen",
+      "library": "websocket2",
+      "result": "Int",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "WsListen(bindIPv4,port) creates a WebSocket listener. Empty address binds all interfaces; use 127.0.0.1 for local tests."
+    },
+    {
+      "name": "WsAccept",
+      "library": "websocket2",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "WsAccept(listener,timeoutMs) returns a connection or 0 on accept timeout. An accepted HTTP handshake has at least 1000 ms to complete."
+    },
+    {
+      "name": "WsConnect",
+      "library": "websocket2",
+      "result": "Int",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "Int",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "WsConnect(wsUrl,timeoutMs) opens an RFC6455 text connection over IPv4. ws:// only, no TLS. DNS uses system resolution."
+    },
+    {
+      "name": "WsSend",
+      "library": "websocket2",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": false
+        }
+      ],
+      "doc": "WsSend(connection,text) sends a GBK String as UTF-8. Maximum 65535 UTF-8 bytes; send timeout 3000 ms."
+    },
+    {
+      "name": "WsReceive",
+      "library": "websocket2",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        },
+        {
+          "type": "String",
+          "name": "Arg2",
+          "ref": true
+        },
+        {
+          "type": "Int",
+          "name": "Arg3",
+          "ref": false
+        }
+      ],
+      "doc": "WsReceive(connection,String destination,timeoutMs) receives one complete text message. False on timeout/close preserves destination. 0 polls. Supports fragmentation and ping/pong."
+    },
+    {
+      "name": "WsAlive",
+      "library": "websocket2",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "WsAlive(connection) reports known connection state; call WsReceive to process remote close frames."
+    },
+    {
+      "name": "WsClose",
+      "library": "websocket2",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1",
+          "ref": false
+        }
+      ],
+      "doc": "WsClose(handle) closes and releases a listener or connection. All remaining sockets close on unload."
+    },
+    {
+      "name": "Eeg",
+      "library": "websocket2",
+      "result": "Bool",
+      "params": [],
+      "doc": "Internal library cleanup."
+    }
+  ],
+  "modules": {
+    "gl.verysh": "Prefix\r\nDocument Library & \"gl: OpenGL/freeglut C ABI 2 bindings. UTF-8, explicit handles and callbacks on the owning thread.\"\r\nDef Bool Clear ( Double R Double G Double B Double A ) ( Return Native Cpp ( & \"graphics\" & \"Clear\" R G B A ) )\r\nDocument Clear & \"Clear color and depth buffers.\"\r\nDef Bool Viewport ( Int X Int Y Int Width Int Height ) ( Return Native Cpp ( & \"graphics\" & \"Viewport\" X Y Width Height ) )\r\nDocument Viewport & \"Set the GL viewport.\"\r\nDef Int Program ( String Vertex String Fragment ) ( Return Native Cpp ( & \"graphics\" & \"Program\" Vertex Fragment ) )\r\nDocument Program & \"Compile GLSL shaders and link a program; diagnostics raise Error.\"\r\nDef Bool UseProgram ( Int Program ) ( Return Native Cpp ( & \"graphics\" & \"UseProgram\" Program ) )\r\nDocument UseProgram & \"Select the current shader program.\"\r\nDef Int VertexArray (  ) ( Return Native Cpp ( & \"graphics\" & \"VertexArray\"  ) )\r\nDocument VertexArray & \"Create and bind a vertex array.\"\r\nDef Bool BindVertexArray ( Int Array ) ( Return Native Cpp ( & \"graphics\" & \"BindVertexArray\" Array ) )\r\nDocument BindVertexArray & \"Bind a vertex array.\"\r\nDef Int Buffer ( List Floats ) ( Return Native Cpp ( & \"graphics\" & \"Buffer\" Floats ) )\r\nDocument Buffer & \"Create an array buffer from a List of numbers.\"\r\nDef Bool BindBuffer ( Int Buffer ) ( Return Native Cpp ( & \"graphics\" & \"BindBuffer\" Buffer ) )\r\nDocument BindBuffer & \"Bind an array buffer.\"\r\nDef Bool Attribute ( Int Index Int Size Int Stride Long Offset ) ( Return Native Cpp ( & \"graphics\" & \"Attribute\" Index Size Stride Offset ) )\r\nDocument Attribute & \"Describe a floating-point vertex attribute. Stride and offset are bytes.\"\r\nDef Bool Draw ( Int Mode Int First Int Count ) ( Return Native Cpp ( & \"graphics\" & \"Draw\" Mode First Count ) )\r\nDocument Draw & \"Draw array primitives.\"\r\nDef Bool Uniform ( Int Program String Name List Values ) ( Return Native Cpp ( & \"graphics\" & \"Uniform\" Program Name Values ) )\r\nDocument Uniform & \"Set one float, three floats, or a column-major 4x4 matrix.\"\r\nDef Int Texture ( Int Width Int Height List RGBA ) ( Return Native Cpp ( & \"graphics\" & \"Texture\" Width Height RGBA ) )\r\nDocument Texture & \"Create a managed-context RGBA8 2D texture.\"\r\nDef Bool BindTexture ( Int Texture ) ( Return Native Cpp ( & \"graphics\" & \"BindTexture\" Texture ) )\r\nDocument BindTexture & \"Bind a texture.\"\r\nDef Bool Delete ( String Kind Int Handle ) ( Return Native Cpp ( & \"graphics\" & \"Delete\" Kind Handle ) )\r\nDocument Delete & \"Delete Program, Buffer, VertexArray or Texture before closing its context.\"\r\nVar Int TRIANGLES 4\r\nVar Int LINES 1\r\nVar Int POINTS 0\r\nExport ( Clear Viewport Program UseProgram VertexArray BindVertexArray Buffer BindBuffer Attribute Draw Uniform Texture BindTexture Delete TRIANGLES LINES POINTS )\r\n",
+    "glut.verysh": "Prefix\r\nDocument Library & \"glut: OpenGL/freeglut C ABI 2 bindings. UTF-8, explicit handles and callbacks on the owning thread.\"\r\nDef Int Window ( String Title Int Width Int Height Int Major Int Minor ) ( Return Native Cpp ( & \"graphics\" & \"Window\" Title Width Height Major Minor ) )\r\nDocument Window & \"Create an OpenGL core-profile window on the owning thread.\"\r\nDef Bool Poll (  ) ( Return Native Cpp ( & \"graphics\" & \"Poll\"  ) )\r\nDocument Poll & \"Process one event batch and return False after the last window closes. Callback failures raise Error.\"\r\nDef Bool Close ( Int Window ) ( Return Native Cpp ( & \"graphics\" & \"Close\" Window ) )\r\nDocument Close & \"Destroy a window.\"\r\nDef Bool UseWindow ( Int Window ) ( Return Native Cpp ( & \"graphics\" & \"UseWindow\" Window ) )\r\nDocument UseWindow & \"Select the current window.\"\r\nDef Bool OnDraw ( Func Callback ) ( Return Native Cpp ( & \"graphics\" & \"OnDraw\" Callback ) )\r\nDocument OnDraw & \"Register a zero-argument draw callback.\"\r\nDef Bool OnKey ( Func Callback ) ( Return Native Cpp ( & \"graphics\" & \"OnKey\" Callback ) )\r\nDocument OnKey & \"Register a callback with Int Key, Int X, Int Y.\"\r\nDef Bool OnMouse ( Func Callback ) ( Return Native Cpp ( & \"graphics\" & \"OnMouse\" Callback ) )\r\nDocument OnMouse & \"Register a callback with Int Button, Int State, Int X, Int Y.\"\r\nDef Bool OnResize ( Func Callback ) ( Return Native Cpp ( & \"graphics\" & \"OnResize\" Callback ) )\r\nDocument OnResize & \"Register a callback with Int Width, Int Height.\"\r\nDef Bool Timer ( Int Milliseconds Func Callback ) ( Return Native Cpp ( & \"graphics\" & \"Timer\" Milliseconds Callback ) )\r\nDocument Timer & \"Schedule a zero-argument callback on the window thread.\"\r\nDef Bool Redraw (  ) ( Return Native Cpp ( & \"graphics\" & \"Redraw\"  ) )\r\nDocument Redraw & \"Schedule a draw event.\"\r\nDef Bool Swap (  ) ( Return Native Cpp ( & \"graphics\" & \"Swap\"  ) )\r\nDocument Swap & \"Swap double buffers.\"\r\nVar Int LEFT_BUTTON 0\r\nVar Int DOWN 0\r\nVar Int UP 1\r\nExport ( Window Poll Close UseWindow OnDraw OnKey OnMouse OnResize Timer Redraw Swap LEFT_BUTTON DOWN UP )\r\n",
+    "openai.verysh": "Prefix\r\nDocument Library & \"Official OpenAI Python SDK 2.47.0. Pass api_key in CreateClient Options or use OPENAI_API_KEY. Select model in request Options or OPENAI_MODEL.\"\r\nDef PythonObject CreateClient ( Map Options ) ( Return Native Python ( & \"openai_client\" Options ) )\r\nDef String Respond ( PythonObject Client Any Input Map Options ) ( Return Native Python ( & \"openai_response\" Client Input Options ) )\r\nDef PythonObject StartStream ( PythonObject Client Any Input Map Options ) ( Return Native Python ( & \"openai_stream\" Client Input Options ) )\r\nDef Any NextEvent ( PythonObject Stream Int TimeoutMs ) ( Return Native Python ( & \"next_event\" Stream TimeoutMs ) )\r\nDef Bool Cancel ( PythonObject Stream ) ( Return Native Python ( & \"cancel\" Stream ) )\r\nDef Bool Close ( PythonObject Object ) ( Return Native Python ( & \"release\" Object ) )\r\nDocument Respond & \"Responses API text output. Options may contain model and previous_response_id; credentials stay in the Python process.\"\r\nDocument StartStream & \"Start a background stream; NextEvent returns delta, completed, error or closed events.\"\r\nExport ( CreateClient Respond StartStream NextEvent Cancel Close )\r\nDocument CreateClient & \"CreateClient ( Map Options ) → PythonObject. Supports api_key, base_url, timeout and max_retries. An explicit api_key takes precedence over OPENAI_API_KEY. Keys may come from a local config file; the client is created in the local Python process.\"\r\nDocument NextEvent & \"Poll one delta/completed/error/closed event with a timeout in milliseconds; Null means no event.\"\r\nDocument Cancel & \"Cancel the local HTTP stream and stop generating local stream events.\"\r\nDocument Close & \"Release a stream or close its OpenAI client.\"\r\n",
+    "python.verysh": "Prefix\r\nDocument Library & \"64-bit CPython bindings. Values cross as UTF-8; complex objects use explicit handles.\"\r\nDef PythonObject ImportModule ( String Name ) ( Return Native Python ( & \"import\" @ Name ) )\r\nDef Any GetAttr ( PythonObject Object List Path ) ( Return Native Python ( & \"attr\" Object Path ) )\r\nDef Any Invoke ( PythonObject Callable List Args Map Keywords ) ( Return Native Python ( & \"call\" Callable Args Keywords ) )\r\nDef Any InvokeMember ( PythonObject Object List Path List Args Map Keywords ) ( Return Native Python ( & \"method\" Object Path Args Keywords ) )\r\nDef Bool Release ( PythonObject Object ) ( Return Native Python ( & \"release\" Object ) )\r\nDef PythonObject Iterate ( Any Object ) ( Return Native Python ( & \"iter\" Object ) )\r\nDef Map Next ( PythonObject Iterator ) ( Return Native Python ( & \"next\" Iterator ) )\r\nDef Any Await ( PythonObject Object ) ( Return Native Python ( & \"await\" Object ) )\r\nDef Bool SetAttr ( PythonObject Object String Name Any Value ) ( Return Native Python ( & \"setattr\" Object Name Value ) )\r\nExport ( SetAttr  ImportModule GetAttr Invoke InvokeMember Release Iterate Next Await )\r\nDocument ImportModule & \"Import a Python module into the isolated 64-bit worker.\"\r\nDocument GetAttr & \"Read attributes using a List of path segments.\"\r\nDocument Invoke & \"Call a function or constructor with positional Args and a Keywords Map. Awaitables are resolved on a persistent event loop.\"\r\nDocument InvokeMember & \"Call an object method selected by a List of attribute names.\"\r\nDocument Release & \"Explicitly release an opaque worker object; close it when applicable.\"\r\nDocument Iterate & \"Obtain a synchronous or asynchronous iterator.\"\r\nDocument Next & \"Return Map(done, value); done=True marks completion.\"\r\nDocument Await & \"Resolve an explicit awaitable object.\"\r\nDocument SetAttr & \"Assign a Python attribute; Python exceptions become VerySh Error including traceback.\"\r\n",
+    "system.verysh": "Prefix\nDocument Library & \"跨平台系统接口。环境变量作用于当前 VerySh 进程、它之后启动的子进程及已启动的 Python 工作进程；不会修改操作系统永久设置。\"\nDef Any GetEnv ( String Name ) ( Return Native System ( & \"get_env\" @ Name ) )\nDocument GetEnv & \"GetEnv ( String Name ) → Any。读取 UTF-8 环境变量；不存在返回 Null，已设置为空则返回空字符串。\"\nDef Bool HasEnv ( String Name ) ( Return Native System ( & \"has_env\" @ Name ) )\nDocument HasEnv & \"HasEnv ( String Name ) → Bool。判断变量是否存在，空字符串也算存在。\"\nDef Bool SetEnv ( String Name String Value ) ( Return Native System ( & \"set_env\" @ Name @ Value ) )\nDocument SetEnv & \"SetEnv ( String Name String Value ) → Bool。设置进程环境并同步到 Python 工作进程；失败抛出 Error。支持 Unicode，禁止空名称、等号名称和 NUL。\"\nDef Bool UnsetEnv ( String Name ) ( Return Native System ( & \"unset_env\" @ Name ) )\nDocument UnsetEnv & \"UnsetEnv ( String Name ) → Bool。删除当前进程变量并同步 Python；删除不存在的名称也成功。\"\nDef String Platform () ( Return Native System ( & \"platform\" ) )\nDocument Platform & \"Platform () → String。返回 Windows、Linux 或 Darwin（macOS）。\"\nDef String Architecture () ( Return Native System ( & \"architecture\" ) )\nDocument Architecture & \"Architecture () → String。返回当前运行时架构 X64、X86 或 ARM64。\"\nExport ( GetEnv HasEnv SetEnv UnsetEnv Platform Architecture )\n",
+    "autopku/assignments.verysh": "Prefix\r\nDocument Library & \"通过 pku3b 查询、下载和提交作业。仅显式调用对应函数时执行。\"\r\nDef String List ( Bool AllTerms ) ( Return Native Python ( & \"autopku_assignments\" AllTerms ) )\r\nDocument List & \"列出按截止日期排序的作业，True 查询全部学期。\"\r\nDef String Download ( String Id String Directory ) ( Return Native Python ( & \"autopku_download\" @ Id @ Directory ) )\r\nDocument Download & \"下载指定作业要求和附件到 Directory，返回命令输出。\"\r\nDef String Submit ( String Id String File ) ( Return Native Python ( & \"autopku_submit\" @ Id @ File ) )\r\nDocument Submit & \"将指定本地文件提交到教学网；这是实际提交操作，仅在你确定提交时调用。\"\r\nExport ( List Download Submit )\r\n",
+    "autopku/courses.verysh": "Prefix\r\nDocument Library & \"通过 pku3b 读取课表和选课结果。使用已有本地登录配置。\"\r\nDef Any Timetable (  ) ( Return Native Python ( & \"autopku_timetable\"  ) )\r\nDocument Timetable & \"返回 pku3b coursetable --raw 的实际 JSON 对象。\"\r\nDef String Selected (  ) ( Return Native Python ( & \"autopku_courses\"  ) )\r\nDocument Selected & \"返回 pku3b syllabus show 的文本，去除 ANSI 控制码。\"\r\nExport ( Timetable Selected )\r\n",
+    "autopku/module.verysh": "Prefix\r\nDocument Library & \"AutoPKU：固定上游 MIT 工作流文档与 pku3b 0.16.1 命令适配。导入不会登录、联网或执行工作流。\"\r\nDef Map Info (  ) ( Return Native Python ( & \"autopku_info\"  ) )\r\nDocument Info & \"返回包来源、版本、提交号和许可证。\"\r\nDef Bool Available (  ) ( Return Native Python ( & \"autopku_available\"  ) )\r\nDocument Available & \"检查本地是否可找到 pku3b，不进行登录。\"\r\nDef String Version (  ) ( Return Native Python ( & \"autopku_version\"  ) )\r\nDocument Version & \"运行 pku3b --version，不连接教学网。\"\r\nDef Bool Configure ( Map Options ) ( Return Native Python ( & \"autopku_configure\" Options ) )\r\nDocument Configure & \"配置 executable、config、timeout（1—600 秒）。空配置使用随包命令或 PATH；登录请先在终端执行 pku3b init。\"\r\nImport Workflows & \"workflows.verysh\"\r\nDocument Workflows & \"Workflows 子库。\"\r\nImport Courses & \"courses.verysh\"\r\nDocument Courses & \"Courses 子库。\"\r\nImport Notices & \"notices.verysh\"\r\nDocument Notices & \"Notices 子库。\"\r\nImport Assignments & \"assignments.verysh\"\r\nDocument Assignments & \"Assignments 子库。\"\r\nExport ( Info Available Version Configure Workflows Courses Notices Assignments )\r\n",
+    "autopku/notices.verysh": "Prefix\r\nDocument Library & \"通过 pku3b 查询课程公告。\"\r\nDef String List ( Bool AllTerms ) ( Return Native Python ( & \"autopku_announcements\" AllTerms ) )\r\nDocument List & \"列出公告；True 查询全部学期。返回真实文本，不虚构结构化字段。\"\r\nDef String Show ( String Id ) ( Return Native Python ( & \"autopku_announcement\" @ Id ) )\r\nDocument Show & \"按公告 ID 获取正文。\"\r\nExport ( List Show )\r\n",
+    "autopku/workflows.verysh": "Prefix\r\nDocument Library & \"AutoPKU 上游工作流文档。返回 Markdown 数据，程序不会自动执行文档中的指令。\"\r\nDef List List (  ) ( Return Native Python ( & \"autopku_workflows\"  ) )\r\nDocument List & \"列出随包 Markdown 的相对路径。\"\r\nDef String Read ( String Path ) ( Return Native Python ( & \"autopku_workflow\" @ Path ) )\r\nDocument Read & \"读取 List 返回的文档路径；拒绝越出包目录。\"\r\nExport ( List Read )\r\n",
+    "python/basic.verysh": "Prefix\r\nDocument Library & \"Python 基础：值转换、函数和对象调用、列表、迭代器、异常及显式释放。\"\r\nImport Bridge & \"../python.verysh\"\r\nDef PythonObject ImportModule ( String Name ) ( Return Call From Bridge ImportModule ( @ Name ) )\r\nDocument ImportModule & \"Python 对象桥接：ImportModule。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef Any GetAttr ( PythonObject Object List Path ) ( Return Call From Bridge GetAttr ( Object Path ) )\r\nDocument GetAttr & \"Python 对象桥接：GetAttr。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef Any Invoke ( PythonObject Callable List Args Map Keywords ) ( Return Call From Bridge Invoke ( Callable Args Keywords ) )\r\nDocument Invoke & \"Python 对象桥接：Invoke。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef Any InvokeMember ( PythonObject Object List Path List Args Map Keywords ) ( Return Call From Bridge InvokeMember ( Object Path Args Keywords ) )\r\nDocument InvokeMember & \"Python 对象桥接：InvokeMember。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef Bool Release ( PythonObject Object ) ( Return Call From Bridge Release ( Object ) )\r\nDocument Release & \"Python 对象桥接：Release。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef PythonObject Iterate ( Any Value ) ( Return Call From Bridge Iterate ( Value ) )\r\nDocument Iterate & \"Python 对象桥接：Iterate。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef Map Next ( PythonObject Iterator ) ( Return Call From Bridge Next ( Iterator ) )\r\nDocument Next & \"Python 对象桥接：Next。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef Any Await ( PythonObject Object ) ( Return Call From Bridge Await ( Object ) )\r\nDocument Await & \"Python 对象桥接：Await。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef Bool SetAttr ( PythonObject Object String Name Any Value ) ( Return Call From Bridge SetAttr ( Object @ Name Value ) )\r\nDocument SetAttr & \"Python 对象桥接：SetAttr。对象句柄使用后调用 Release；Python 异常转为 Error。\"\r\nDef Long Len ( Any Value ) ( Return Native Python ( & \"invoke_path\" & \"builtins\" List ( & \"len\" ) List ( Value ) Map () ) )\r\nDocument Len & \"字符串、List、Map 或 Python 对象长度。\"\r\nDef Long ToInt ( Any Value ) ( Return Native Python ( & \"invoke_path\" & \"builtins\" List ( & \"int\" ) List ( Value ) Map () ) )\r\nDocument ToInt & \"按 Python 规则转换整数。\"\r\nDef Double ToDouble ( Any Value ) ( Return Native Python ( & \"invoke_path\" & \"builtins\" List ( & \"float\" ) List ( Value ) Map () ) )\r\nDocument ToDouble & \"按 Python 规则转换浮点数。\"\r\nDef String ToString ( Any Value ) ( Return Native Python ( & \"invoke_path\" & \"builtins\" List ( & \"str\" ) List ( Value ) Map () ) )\r\nDocument ToString & \"按 Python 规则转换字符串。\"\r\nDef Bool ToBool ( Any Value ) ( Return Native Python ( & \"invoke_path\" & \"builtins\" List ( & \"bool\" ) List ( Value ) Map () ) )\r\nDocument ToBool & \"按 Python 规则判断真值。\"\r\nDef List ToList ( Any Value ) ( Return Native Python ( & \"invoke_path\" & \"builtins\" List ( & \"list\" ) List ( Value ) Map () ) )\r\nDocument ToList & \"把可迭代对象转换为 List。\"\r\nDef Any Sum ( List Values ) ( Return Native Python ( & \"invoke_path\" & \"builtins\" List ( & \"sum\" ) List ( Values ) Map () ) )\r\nDocument Sum & \"求数值列表之和。\"\r\nDef List Sorted ( List Values ) ( Return Native Python ( & \"invoke_path\" & \"builtins\" List ( & \"sorted\" ) List ( Values ) Map () ) )\r\nDocument Sorted & \"返回排序后的新列表。\"\r\nDef List Enumerate ( List Values ) ( Return Native Python ( & \"enumerate\" Values ) )\r\nDocument Enumerate & \"返回 [索引, 值] 列表。\"\r\nDef List Range ( Int Start Int Stop Int Step ) ( Return Native Python ( & \"range\" Start Stop Step ) )\r\nDocument Range & \"构造整数序列，不包含 Stop；Step 不可为零。\"\r\nDef String TypeName ( Any Value ) ( Return Native Python ( & \"type_name\" Value ) )\r\nDocument TypeName & \"返回 Python 类型名。\"\r\nDef Any GetItem ( Any Object Any Key ) ( Return Native Python ( & \"invoke_path\" & \"operator\" List ( & \"getitem\" ) List ( Object Key ) Map () ) )\r\nDocument GetItem & \"按 Python 索引或键读取对象。\"\r\nDef Bool Contains ( Any Object Any Value ) ( Return Native Python ( & \"invoke_path\" & \"operator\" List ( & \"contains\" ) List ( Object Value ) Map () ) )\r\nDocument Contains & \"判断容器是否包含值。\"\r\nExport ( ImportModule GetAttr Invoke InvokeMember Release Iterate Next Await SetAttr Len ToInt ToDouble ToString ToBool ToList Sum Sorted Enumerate Range TypeName GetItem Contains )\r\n",
+    "python/collections.verysh": "Prefix\r\nDocument Library & \"常用集合处理。\"\r\nDef List Unique ( List Values ) ( Return Native Python ( & \"unique\" Values ) )\r\nDocument Unique & \"对可哈希值去重并保持首次出现顺序。\"\r\nDef Map Frequencies ( List Values ) ( Return Native Python ( & \"frequencies\" Values ) )\r\nDocument Frequencies & \"统计字符串列表中各项出现次数。\"\r\nExport ( Unique Frequencies )\r\n",
+    "python/files.verysh": "Prefix\r\nDocument Library & \"UTF-8 文本文件操作，调用结束后自动关闭文件。\"\r\nDef String ReadText ( String Path ) ( Return Native Python ( & \"read_text\" @ Path ) )\r\nDocument ReadText & \"读取 UTF-8 文本。\"\r\nDef Bool WriteText ( String Path String Text ) ( Return Native Python ( & \"write_text\" @ Path @ Text ) )\r\nDocument WriteText & \"写入 UTF-8 文本，已有文件会被覆盖。\"\r\nDef Bool AppendText ( String Path String Text ) ( Return Native Python ( & \"append_text\" @ Path @ Text ) )\r\nDocument AppendText & \"追加 UTF-8 文本。\"\r\nDef List ListDirectory ( String Path ) ( Return Native Python ( & \"list_directory\" @ Path ) )\r\nDocument ListDirectory & \"返回排序后的目录项名称。\"\r\nDef Bool MakeDirectory ( String Path ) ( Return Native Python ( & \"make_directory\" @ Path ) )\r\nDocument MakeDirectory & \"递归创建目录；已有目录视为成功。\"\r\nExport ( ReadText WriteText AppendText ListDirectory MakeDirectory )\r\n",
+    "python/json.verysh": "Prefix\r\nDocument Library & \"Python json：UTF-8 JSON 字符串及文件，List/Map/基础值互转。\"\r\nDef Any Loads ( String Text ) ( Return Native Python ( & \"invoke_path\" & \"json\" List ( & \"loads\" ) List ( @ Text ) Map () ) )\r\nDocument Loads & \"解析 JSON；对象变 Map，数组变 List，null 变 Null。非法 JSON 抛出 Error。\"\r\nDef String Dumps ( Any Value ) ( Return Native Python ( & \"invoke_path\" & \"json\" List ( & \"dumps\" ) List ( Value ) Map ( Pair & \"ensure_ascii\" False Pair & \"allow_nan\" False ) ) )\r\nDocument Dumps & \"生成 JSON 字符串，保留 Unicode，拒绝非有限浮点数。\"\r\nDef String DumpsOptions ( Any Value Map Options ) ( Return Native Python ( & \"json_dumps\" Value Options ) )\r\nDocument DumpsOptions & \"传递 indent、sort_keys 等 json.dumps 选项；默认保留 Unicode。\"\r\nDef Any LoadFile ( String Path ) ( Return Native Python ( & \"json_load\" @ Path ) )\r\nDocument LoadFile & \"读取 UTF-8 JSON 文件。\"\r\nDef Bool SaveFile ( String Path Any Value ) ( Return Native Python ( & \"json_save\" @ Path Value ) )\r\nDocument SaveFile & \"写入 UTF-8 JSON 文件，自动关闭文件。\"\r\nExport ( Loads Dumps DumpsOptions LoadFile SaveFile )\r\n",
+    "python/math.verysh": "Prefix\r\nDocument Library & \"Python math 数学函数。\"\r\nDef Double Sqrt ( Double Value ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"sqrt\" ) List ( Value ) Map () ) )\r\nDocument Sqrt & \"平方根。\"\r\nDef Double Sin ( Double Radians ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"sin\" ) List ( Radians ) Map () ) )\r\nDocument Sin & \"正弦，角度为弧度。\"\r\nDef Double Cos ( Double Radians ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"cos\" ) List ( Radians ) Map () ) )\r\nDocument Cos & \"余弦，角度为弧度。\"\r\nDef Double Pow ( Double Value Double Power ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"pow\" ) List ( Value Power ) Map () ) )\r\nDocument Pow & \"浮点幂。\"\r\nDef Long Floor ( Double Value ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"floor\" ) List ( Value ) Map () ) )\r\nDocument Floor & \"向下取整。\"\r\nDef Long Ceil ( Double Value ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"ceil\" ) List ( Value ) Map () ) )\r\nDocument Ceil & \"向上取整。\"\r\nDef Bool IsFinite ( Double Value ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"isfinite\" ) List ( Value ) Map () ) )\r\nDocument IsFinite & \"是否为有限数值。\"\r\nExport ( Sqrt Sin Cos Pow Floor Ceil IsFinite )\r\n",
+    "python/module.verysh": "Prefix\r\nDocument Library & \"Python 基础总库。Import Py & $\"python$\"；Call From From Py Json Loads (...)；可继续嵌套 From 选择更深的子库。\"\r\nImport Basic & \"basic.verysh\"\r\nDocument Basic & \"Basic 子库，使用 From Py Basic 选择。\"\r\nImport Json & \"json.verysh\"\r\nDocument Json & \"Json 子库，使用 From Py Json 选择。\"\r\nImport Math & \"math.verysh\"\r\nDocument Math & \"Math 子库，使用 From Py Math 选择。\"\r\nImport Time & \"time.verysh\"\r\nDocument Time & \"Time 子库，使用 From Py Time 选择。\"\r\nImport Path & \"path.verysh\"\r\nDocument Path & \"Path 子库，使用 From Py Path 选择。\"\r\nImport Files & \"files.verysh\"\r\nDocument Files & \"Files 子库，使用 From Py Files 选择。\"\r\nImport Collections & \"collections.verysh\"\r\nDocument Collections & \"Collections 子库，使用 From Py Collections 选择。\"\r\nImport Random & \"random.verysh\"\r\nDocument Random & \"Random 子库，使用 From Py Random 选择。\"\r\nImport Text & \"text\"\r\nDocument Text & \"Text 子库，使用 From Py Text 选择。\"\r\nImport OpenAI & \"../openai.verysh\"\r\nDocument OpenAI & \"OpenAI 子库，使用 From Py OpenAI 选择。\"\r\nExport ( Basic Json Math Time Path Files Collections Random Text OpenAI )\r\n",
+    "python/path.verysh": "Prefix\r\nDocument Library & \"Python os.path 路径处理。\"\r\nDef String Join ( List Parts ) ( Return Native Python ( & \"invoke_path\" & \"os.path\" List ( & \"join\" ) Parts Map () ) )\r\nDocument Join & \"拼接路径片段列表。\"\r\nDef Bool Exists ( String Path ) ( Return Native Python ( & \"invoke_path\" & \"os.path\" List ( & \"exists\" ) List ( @ Path ) Map () ) )\r\nDocument Exists & \"路径是否存在。\"\r\nDef Bool IsFile ( String Path ) ( Return Native Python ( & \"invoke_path\" & \"os.path\" List ( & \"isfile\" ) List ( @ Path ) Map () ) )\r\nDocument IsFile & \"是否是文件。\"\r\nDef Bool IsDirectory ( String Path ) ( Return Native Python ( & \"invoke_path\" & \"os.path\" List ( & \"isdir\" ) List ( @ Path ) Map () ) )\r\nDocument IsDirectory & \"是否是目录。\"\r\nDef String Absolute ( String Path ) ( Return Native Python ( & \"invoke_path\" & \"os.path\" List ( & \"abspath\" ) List ( @ Path ) Map () ) )\r\nDocument Absolute & \"转换绝对路径。\"\r\nDef String Name ( String Path ) ( Return Native Python ( & \"invoke_path\" & \"os.path\" List ( & \"basename\" ) List ( @ Path ) Map () ) )\r\nDocument Name & \"末尾文件或目录名。\"\r\nDef String Parent ( String Path ) ( Return Native Python ( & \"invoke_path\" & \"os.path\" List ( & \"dirname\" ) List ( @ Path ) Map () ) )\r\nDocument Parent & \"父目录路径。\"\r\nExport ( Join Exists IsFile IsDirectory Absolute Name Parent )\r\n",
+    "python/random.verysh": "Prefix\r\nDocument Library & \"Python random 常用随机操作。\"\r\nDef Int Integer ( Int Minimum Int Maximum ) ( Return Native Python ( & \"invoke_path\" & \"random\" List ( & \"randint\" ) List ( Minimum Maximum ) Map () ) )\r\nDocument Integer & \"生成闭区间中的随机整数。\"\r\nDef Any Choice ( List Values ) ( Return Native Python ( & \"invoke_path\" & \"random\" List ( & \"choice\" ) List ( Values ) Map () ) )\r\nDocument Choice & \"随机选择一项，空列表抛错。\"\r\nDef List Shuffle ( List Values ) ( Return Native Python ( & \"shuffle\" Values ) )\r\nDocument Shuffle & \"返回打乱顺序的新列表。\"\r\nDef Bool Seed ( Long Value ) ( Do Native Python ( & \"invoke_path\" & \"random\" List ( & \"seed\" ) List ( Value ) Map () ) Return True )\r\nDocument Seed & \"设置随机种子以便复现。\"\r\nExport ( Integer Choice Shuffle Seed )\r\n",
+    "python/time.verysh": "Prefix\r\nDocument Library & \"Python 时间与日期基础。\"\r\nDef Double Unix (  ) ( Return Native Python ( & \"invoke_path\" & \"time\" List ( & \"time\" ) List (  ) Map () ) )\r\nDocument Unix & \"当前 Unix 秒数。\"\r\nDef String Now (  ) ( Return Native Python ( & \"time_now\"  ) )\r\nDocument Now & \"本地日期时间的 ISO 字符串。\"\r\nDef Bool Sleep ( Double Seconds ) ( Do Native Python ( & \"invoke_path\" & \"time\" List ( & \"sleep\" ) List ( Seconds ) Map () ) Return True )\r\nDocument Sleep & \"暂停指定秒数。\"\r\nDef String Format ( Double Timestamp String Pattern ) ( Return Native Python ( & \"time_format\" Timestamp @ Pattern ) )\r\nDocument Format & \"用 strftime 格式输出时间。\"\r\nExport ( Unix Now Sleep Format )\r\n",
+    "python/text/module.verysh": "Prefix\r\nDocument Library & \"Python 文本总库，包含 Regex 正则子库。\"\r\nImport Regex & \"regex.verysh\"\r\nDef String Lower ( String Text ) ( Return Native Python ( & \"string_method\" & \"lower\" @ Text List () ) )\r\nDocument Lower & \"转为小写。\"\r\nDef String Upper ( String Text ) ( Return Native Python ( & \"string_method\" & \"upper\" @ Text List () ) )\r\nDocument Upper & \"转为大写。\"\r\nDef String Strip ( String Text ) ( Return Native Python ( & \"string_method\" & \"strip\" @ Text List () ) )\r\nDocument Strip & \"去除首尾空白。\"\r\nDef List Split ( String Text String Separator ) ( Return Native Python ( & \"string_method\" & \"split\" @ Text List ( @ Separator ) ) )\r\nDocument Split & \"按分隔符拆分。\"\r\nDef String Join ( String Separator List Values ) ( Return Native Python ( & \"string_method\" & \"join\" @ Separator List ( Values ) ) )\r\nDocument Join & \"连接字符串列表。\"\r\nDef String Replace ( String Text String Old String NewValue ) ( Return Native Python ( & \"string_method\" & \"replace\" @ Text List ( @ Old @ NewValue ) ) )\r\nDocument Replace & \"替换字符串内容。\"\r\nExport ( Regex Equals Lower Upper Strip Split Join Replace )\r\nDocument Regex & \"正则子库：From From Py Text Regex。\"\r\nDef Bool Equals ( String Left String Right ) ( Return Native Python ( & \"invoke_path\" & \"operator\" List ( & \"eq\" ) List ( @ Left @ Right ) Map () ) )\r\nDocument Equals & \"比较两个字符串是否完全相同。\"\r\n",
+    "python/text/regex.verysh": "Prefix\r\nDocument Library & \"Python re 正则表达式子库。\"\r\nDef List FindAll ( String Pattern String Text ) ( Return Native Python ( & \"invoke_path\" & \"re\" List ( & \"findall\" ) List ( @ Pattern @ Text ) Map () ) )\r\nDocument FindAll & \"返回全部匹配；多捕获组返回列表。\"\r\nDef String Substitute ( String Pattern String Replacement String Text ) ( Return Native Python ( & \"invoke_path\" & \"re\" List ( & \"sub\" ) List ( @ Pattern @ Replacement @ Text ) Map () ) )\r\nDocument Substitute & \"正则替换。\"\r\nDef Bool IsMatch ( String Pattern String Text ) ( Return Native Python ( & \"regex_match\" @ Pattern @ Text ) )\r\nDocument IsMatch & \"是否完全匹配。\"\r\nDef Any Search ( String Pattern String Text ) ( Return Native Python ( & \"regex_search\" @ Pattern @ Text ) )\r\nDocument Search & \"返回 Map(text,start,end,groups)，不匹配返回 Null。\"\r\nExport ( FindAll Substitute IsMatch Search )\r\n",
+    "generated/sample_cpp/module.verysh": "Prefix\r\nDocument Library & \"Clang-generated C++ bindings: sample_cpp; PODs map to named Maps, classes use explicit NativeObject handles.\"\r\nDef Any LengthSquared ( Any p ) ( Return Native Cpp ( & \"sample_cpp\" & \"LengthSquared\" p ) )\r\nDocument LengthSquared & \"Generated Clang binding: LengthSquared; double (Point)\"\r\nDef Any Scale ( Any Data Any Count ) ( Return Native Cpp ( & \"sample_cpp\" & \"Scale\" Data Count ) )\r\nDocument Scale & \"Generated Clang binding: Scale; void (float *, int)\"\r\nDef Any Apply ( Any Value Any Callback ) ( Return Native Cpp ( & \"sample_cpp\" & \"Apply\" Value Callback ) )\r\nDocument Apply & \"Generated Clang binding: Apply; int (int, int (*)(int))\"\r\nDef Any AddLong ( Any a Any b ) ( Return Native Cpp ( & \"sample_cpp\" & \"AddLong\" a b ) )\r\nDocument AddLong & \"Generated Clang binding: AddLong; long long (long long, long long)\"\r\nDef Any Counter_Create ( Any initial ) ( Return Native Cpp ( & \"sample_cpp\" & \"Counter_Create\" initial ) )\r\nDocument Counter_Create & \"Generated Clang binding: Counter; Counter * (int)\"\r\nDef Any Counter_Add ( Any Object Any n ) ( Return Native Cpp ( & \"sample_cpp\" & \"Counter_Add\" Object n ) )\r\nDocument Counter_Add & \"Generated Clang binding: Counter::Add; int (int)\"\r\nDef Any Counter_Get ( Any Object ) ( Return Native Cpp ( & \"sample_cpp\" & \"Counter_Get\" Object ) )\r\nDocument Counter_Get & \"Generated Clang binding: Counter::Get; int ()\"\r\nDef Map Point_Make ( Any X Any Y ) ( Return Map ( Pair & \"X\" X Pair & \"Y\" Y ) )\r\nDocument Point_Make & \"Construct a POD Map for Point with fields X, Y\"\r\nDef Bool Release ( NativeObject Object ) ( Return Native Cpp ( & \"sample_cpp\" & \"$$release\" Object ) )\r\nDocument Release & \"Release an explicitly managed native class instance.\"\r\nVar Long Blue 1\r\nVar Long Orange 2\r\nExport ( LengthSquared Scale Apply AddLong Counter_Create Counter_Add Counter_Get Point_Make Blue Orange Release )\r\n",
+    "generated/python_math.verysh": "Prefix\r\nDocument Library & \"Generated Python module: math; CPython 64-bit worker, UTF-8 values and explicit object handles.\"\r\nDef Any sqrt ( List Args Map Keywords ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"sqrt\" ) Args Keywords ) )\r\nDocument sqrt & \"(x, /)$nReturn the square root of x.\"\r\nDef Any pow ( List Args Map Keywords ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"pow\" ) Args Keywords ) )\r\nDocument pow & \"(x, y, /)$nReturn x**y (x to the power of y).\"\r\nDef Any isclose ( List Args Map Keywords ) ( Return Native Python ( & \"invoke_path\" & \"math\" List ( & \"isclose\" ) Args Keywords ) )\r\nDocument isclose & \"(a, b, *, rel_tol=1e-09, abs_tol=0.0)$nDetermine whether two floating-point numbers are close in value.$n$n  rel_tol$n    maximum difference for being considered $\"close$\", relative to the$n    magnitude of the input values$n  abs_tol$n    maximum difference for being considered $\"close$\", regardless of the$n    magnitude of the input values$n$nReturn True if a is close in value to b, and False otherwise.$n$nFor the values to be considered close, the difference between them$nmust be smaller than at least one of the tolerances.$n$n-inf, inf and NaN behave similarly to the IEEE 754 Standard.  That$nis, NaN is not close to anything, even itself.  inf and -inf are$nonly close to themselves.\"\r\nExport ( sqrt pow isclose )\r\n"
+  },
+  "keywords": [
+    "Def",
+    "list",
+    "Init",
+    "Lambda",
+    "Class",
+    "Struct",
+    "Extends",
+    "Public",
+    "Private",
+    "Protected",
+    "Override",
+    "Field",
+    "Var",
+    "For",
+    "Step",
+    "Try",
+    "ForEach",
+    "If",
+    "While",
+    "Scope",
+    "Code",
+    "Import",
+    "Export",
+    "Library",
+    "Document",
+    "Assign",
+    "Do",
+    "Return",
+    "Throw",
+    "Call",
+    "Value",
+    "From",
+    "Member",
+    "New",
+    "IsA",
+    "Function",
+    "Native",
+    "Compile",
+    "True",
+    "False",
+    "Output",
+    "Target",
+    "Entry",
+    "Capture",
+    "List",
+    "Map",
+    "Pair",
+    "ParseCode",
+    "string",
+    "ListGet",
+    "ListPush",
+    "MapGet",
+    "MapHas",
+    "MapRemove",
+    "ListSet",
+    "MapSet",
+    "IsNull",
+    "Int",
+    "Long",
+    "Bool",
+    "Char",
+    "Double",
+    "String",
+    "Any",
+    "Error",
+    "ListPop",
+    "ListSize",
+    "MapSize",
+    "LoadArtifact",
+    "Prefix",
+    "Null",
+    "Random",
+    "Break",
+    "Gap",
+    "Exit",
+    "Nop",
+    "Self",
+    "Base",
+    "Func",
+    "Artifact",
+    "Module",
+    "PythonObject",
+    "NativeObject",
+    "X64",
+    "X86",
+    "EXE",
+    "DLL"
+  ],
+  "constants": [
+    {
+      "name": "BLACK",
+      "library": "teasyx"
+    },
+    {
+      "name": "BLUE",
+      "library": "teasyx"
+    },
+    {
+      "name": "GREEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "CYAN",
+      "library": "teasyx"
+    },
+    {
+      "name": "RED",
+      "library": "teasyx"
+    },
+    {
+      "name": "MAGENTA",
+      "library": "teasyx"
+    },
+    {
+      "name": "BROWN",
+      "library": "teasyx"
+    },
+    {
+      "name": "LIGHTGRAY",
+      "library": "teasyx"
+    },
+    {
+      "name": "DARKGRAY",
+      "library": "teasyx"
+    },
+    {
+      "name": "LIGHTBLUE",
+      "library": "teasyx"
+    },
+    {
+      "name": "LIGHTGREEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "LIGHTCYAN",
+      "library": "teasyx"
+    },
+    {
+      "name": "LIGHTRED",
+      "library": "teasyx"
+    },
+    {
+      "name": "LIGHTMAGENTA",
+      "library": "teasyx"
+    },
+    {
+      "name": "YELLOW",
+      "library": "teasyx"
+    },
+    {
+      "name": "WHITE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EX_SHOWCONSOLE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EX_NOCLOSE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EX_NOMINIMIZE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EX_DBLCLKS",
+      "library": "teasyx"
+    },
+    {
+      "name": "EX_MOUSE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EX_KEY",
+      "library": "teasyx"
+    },
+    {
+      "name": "EX_CHAR",
+      "library": "teasyx"
+    },
+    {
+      "name": "EX_WINDOW",
+      "library": "teasyx"
+    },
+    {
+      "name": "SHOWCONSOLE",
+      "library": "teasyx"
+    },
+    {
+      "name": "NOCLOSE",
+      "library": "teasyx"
+    },
+    {
+      "name": "NOMINIMIZE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EW_SHOWCONSOLE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EW_NOCLOSE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EW_NOMINIMIZE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EW_DBLCLKS",
+      "library": "teasyx"
+    },
+    {
+      "name": "EM_MOUSE",
+      "library": "teasyx"
+    },
+    {
+      "name": "EM_KEY",
+      "library": "teasyx"
+    },
+    {
+      "name": "EM_CHAR",
+      "library": "teasyx"
+    },
+    {
+      "name": "EM_WINDOW",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_SOLID",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_DASH",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_DOT",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_DASHDOT",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_DASHDOTDOT",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_NULL",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_INSIDEFRAME",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_USERSTYLE",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_GEOMETRIC",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_ENDCAP_ROUND",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_ENDCAP_SQUARE",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_ENDCAP_FLAT",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_JOIN_ROUND",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_JOIN_BEVEL",
+      "library": "teasyx"
+    },
+    {
+      "name": "PS_JOIN_MITER",
+      "library": "teasyx"
+    },
+    {
+      "name": "BS_SOLID",
+      "library": "teasyx"
+    },
+    {
+      "name": "BS_NULL",
+      "library": "teasyx"
+    },
+    {
+      "name": "BS_HOLLOW",
+      "library": "teasyx"
+    },
+    {
+      "name": "BS_HATCHED",
+      "library": "teasyx"
+    },
+    {
+      "name": "BS_PATTERN",
+      "library": "teasyx"
+    },
+    {
+      "name": "BS_DIBPATTERN",
+      "library": "teasyx"
+    },
+    {
+      "name": "HS_HORIZONTAL",
+      "library": "teasyx"
+    },
+    {
+      "name": "HS_VERTICAL",
+      "library": "teasyx"
+    },
+    {
+      "name": "HS_FDIAGONAL",
+      "library": "teasyx"
+    },
+    {
+      "name": "HS_BDIAGONAL",
+      "library": "teasyx"
+    },
+    {
+      "name": "HS_CROSS",
+      "library": "teasyx"
+    },
+    {
+      "name": "HS_DIAGCROSS",
+      "library": "teasyx"
+    },
+    {
+      "name": "NULL_FILL",
+      "library": "teasyx"
+    },
+    {
+      "name": "EMPTY_FILL",
+      "library": "teasyx"
+    },
+    {
+      "name": "SOLID_FILL",
+      "library": "teasyx"
+    },
+    {
+      "name": "TRANSPARENT",
+      "library": "teasyx"
+    },
+    {
+      "name": "OPAQUE",
+      "library": "teasyx"
+    },
+    {
+      "name": "ALTERNATE",
+      "library": "teasyx"
+    },
+    {
+      "name": "WINDING",
+      "library": "teasyx"
+    },
+    {
+      "name": "FLOODFILLBORDER",
+      "library": "teasyx"
+    },
+    {
+      "name": "FLOODFILLSURFACE",
+      "library": "teasyx"
+    },
+    {
+      "name": "SRCCOPY",
+      "library": "teasyx"
+    },
+    {
+      "name": "SRCPAINT",
+      "library": "teasyx"
+    },
+    {
+      "name": "SRCAND",
+      "library": "teasyx"
+    },
+    {
+      "name": "SRCINVERT",
+      "library": "teasyx"
+    },
+    {
+      "name": "SRCERASE",
+      "library": "teasyx"
+    },
+    {
+      "name": "NOTSRCCOPY",
+      "library": "teasyx"
+    },
+    {
+      "name": "NOTSRCERASE",
+      "library": "teasyx"
+    },
+    {
+      "name": "MERGECOPY",
+      "library": "teasyx"
+    },
+    {
+      "name": "MERGEPAINT",
+      "library": "teasyx"
+    },
+    {
+      "name": "PATCOPY",
+      "library": "teasyx"
+    },
+    {
+      "name": "PATPAINT",
+      "library": "teasyx"
+    },
+    {
+      "name": "PATINVERT",
+      "library": "teasyx"
+    },
+    {
+      "name": "DSTINVERT",
+      "library": "teasyx"
+    },
+    {
+      "name": "BLACKNESS",
+      "library": "teasyx"
+    },
+    {
+      "name": "WHITENESS",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_BLACK",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_WHITE",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_COPYPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_XORPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_NOT",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_NOP",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_MASKPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_MERGEPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_NOTCOPYPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_NOTMERGEPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_MASKNOTPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_MASKPENNOT",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_NOTMASKPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_MERGENOTPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_MERGEPENNOT",
+      "library": "teasyx"
+    },
+    {
+      "name": "R2_NOTXORPEN",
+      "library": "teasyx"
+    },
+    {
+      "name": "NULLREGION",
+      "library": "teasyx"
+    },
+    {
+      "name": "SIMPLEREGION",
+      "library": "teasyx"
+    },
+    {
+      "name": "COMPLEXREGION",
+      "library": "teasyx"
+    },
+    {
+      "name": "RGN_AND",
+      "library": "teasyx"
+    },
+    {
+      "name": "RGN_OR",
+      "library": "teasyx"
+    },
+    {
+      "name": "RGN_XOR",
+      "library": "teasyx"
+    },
+    {
+      "name": "RGN_DIFF",
+      "library": "teasyx"
+    },
+    {
+      "name": "RGN_COPY",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_LEFT",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_CENTER",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_RIGHT",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_TOP",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_VCENTER",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_BOTTOM",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_WORDBREAK",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_SINGLELINE",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_CALCRECT",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_NOPREFIX",
+      "library": "teasyx"
+    },
+    {
+      "name": "DT_END_ELLIPSIS",
+      "library": "teasyx"
+    },
+    {
+      "name": "FW_NORMAL",
+      "library": "teasyx"
+    },
+    {
+      "name": "FW_BOLD",
+      "library": "teasyx"
+    },
+    {
+      "name": "DEFAULT_CHARSET",
+      "library": "teasyx"
+    },
+    {
+      "name": "GB2312_CHARSET",
+      "library": "teasyx"
+    },
+    {
+      "name": "ANTIALIASED_QUALITY",
+      "library": "teasyx"
+    },
+    {
+      "name": "CLEARTYPE_QUALITY",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_MOUSEMOVE",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_MOUSEWHEEL",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_LBUTTONDOWN",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_LBUTTONUP",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_LBUTTONDBLCLK",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_RBUTTONDOWN",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_RBUTTONUP",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_RBUTTONDBLCLK",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_MBUTTONDOWN",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_MBUTTONUP",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_MBUTTONDBLCLK",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_KEYDOWN",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_KEYUP",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_CHAR",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_ACTIVATE",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_MOVE",
+      "library": "teasyx"
+    },
+    {
+      "name": "WM_SIZE",
+      "library": "teasyx"
+    },
+    {
+      "name": "VK_ESCAPE",
+      "library": "teasyx"
+    },
+    {
+      "name": "VK_RETURN",
+      "library": "teasyx"
+    },
+    {
+      "name": "VK_SPACE",
+      "library": "teasyx"
+    },
+    {
+      "name": "VK_LEFT",
+      "library": "teasyx"
+    },
+    {
+      "name": "VK_RIGHT",
+      "library": "teasyx"
+    },
+    {
+      "name": "VK_UP",
+      "library": "teasyx"
+    },
+    {
+      "name": "VK_DOWN",
+      "library": "teasyx"
+    }
+  ],
+  "runtime": [
+    {
+      "name": "ArgCount",
+      "result": "Int",
+      "params": []
+    },
+    {
+      "name": "Arg",
+      "result": "String",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1"
+        }
+      ]
+    },
+    {
+      "name": "TextEqual",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1"
+        },
+        {
+          "type": "String",
+          "name": "Arg2"
+        }
+      ]
+    },
+    {
+      "name": "TextLength",
+      "result": "Int",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1"
+        }
+      ]
+    },
+    {
+      "name": "Field",
+      "result": "String",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1"
+        },
+        {
+          "type": "Int",
+          "name": "Arg2"
+        }
+      ]
+    },
+    {
+      "name": "IntField",
+      "result": "Int",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1"
+        },
+        {
+          "type": "Int",
+          "name": "Arg2"
+        }
+      ]
+    },
+    {
+      "name": "TryIntField",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1"
+        },
+        {
+          "type": "Int",
+          "name": "Arg2"
+        },
+        {
+          "type": "Int",
+          "name": "Arg3"
+        }
+      ]
+    },
+    {
+      "name": "TickMs",
+      "result": "Int",
+      "params": []
+    },
+    {
+      "name": "Require",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Bool",
+          "name": "Arg1"
+        },
+        {
+          "type": "String",
+          "name": "Arg2"
+        }
+      ]
+    },
+    {
+      "name": "ThreadStart",
+      "result": "Int",
+      "params": [
+        {
+          "type": "Any",
+          "name": "Arg1"
+        },
+        {
+          "type": "String",
+          "name": "Arg2"
+        }
+      ]
+    },
+    {
+      "name": "ThreadJoin",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1"
+        },
+        {
+          "type": "Int",
+          "name": "Arg2"
+        }
+      ]
+    },
+    {
+      "name": "ThreadStop",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1"
+        }
+      ]
+    },
+    {
+      "name": "ThreadResult",
+      "result": "String",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1"
+        }
+      ]
+    },
+    {
+      "name": "ThreadError",
+      "result": "String",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1"
+        }
+      ]
+    },
+    {
+      "name": "ThreadStopping",
+      "result": "Bool",
+      "params": []
+    },
+    {
+      "name": "SleepMs",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "Int",
+          "name": "Arg1"
+        }
+      ]
+    },
+    {
+      "name": "Help",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1"
+        }
+      ]
+    },
+    {
+      "name": "Doc",
+      "result": "String",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1"
+        }
+      ]
+    },
+    {
+      "name": "RegisterDoc",
+      "result": "Bool",
+      "params": [
+        {
+          "type": "String",
+          "name": "Arg1"
+        },
+        {
+          "type": "String",
+          "name": "Arg2"
+        }
+      ]
+    }
+  ]
+}

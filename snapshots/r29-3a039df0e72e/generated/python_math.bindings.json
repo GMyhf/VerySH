@@ -1,0 +1,9 @@
+{
+  "module": "math",
+  "exports": [
+    "sqrt",
+    "pow",
+    "isclose"
+  ],
+  "unsupported": []
+}

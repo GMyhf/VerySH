@@ -1,0 +1,197 @@
+{
+  "semantic-checks": [
+    {
+      "command": [
+        "tests/struct_copy_check.py",
+        "--backend",
+        "both",
+        "--artifacts"
+      ],
+      "code": 0,
+      "stdout": "{\"host\": \"D:\\\\Work\\\\Works\\\\rea\\\\analysis\\\\verysh\\\\recovered\\\\.cache\\\\cmake-x64\\\\bin\\\\vwtcc.exe\", \"backends\": [\"ir\", \"jit\"], \"artifacts\": true, \"passed\": [\"Struct assignment/declaration/self-assignment/array/field\", \"nested Struct and String value copies\", \"List/Map/Class sharing and independent field rebinding\", \"ordinary/function-value/method parameters and returns\", \"local return lifetime across collection\", \"Any value boundaries\"]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/escape_analysis_check.py",
+        "--backend",
+        "ir",
+        "--artifacts"
+      ],
+      "code": 0,
+      "stdout": "{\"backend\": \"ir\", \"artifacts\": true, \"allocations\": {\"0\": {\"cumulative\": true, \"heap_objects\": 10119, \"pooled_objects\": 0, \"struct_copies\": 2040, \"elided_copies\": 0, \"pool_upstream_blocks\": 0, \"pool_upstream_bytes\": 0, \"collections\": 7, \"gc_scanned\": 7174, \"gc_edges\": 0, \"gc_reclaimed\": 7167, \"gc_ms\": 1.107, \"native_objects\": 0, \"native_aux\": 0, \"native_collections\": 0, \"native_scanned\": 0, \"native_reclaimed\": 0, \"native_gc_ms\": 0}, \"1\": {\"cumulative\": true, \"heap_objects\": 46, \"pooled_objects\": 8043, \"struct_copies\": 10, \"elided_copies\": 2027, \"pool_upstream_blocks\": 2, \"pool_upstream_bytes\": 2152, \"collections\": 0, \"gc_scanned\": 0, \"gc_edges\": 0, \"gc_reclaimed\": 0, \"gc_ms\": 0, \"native_objects\": 0, \"native_aux\": 0, \"native_collections\": 0, \"native_scanned\": 0, \"native_reclaimed\": 0, \"native_gc_ms\": 0}}}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/numeric_tier_check.py",
+        "--backend",
+        "ir",
+        "--artifacts"
+      ],
+      "code": 0,
+      "stdout": "{\"passed\": [\"control\", \"functions\", \"changing_bounds\", \"constant_shadow\", \"guards\", \"fallback\", \"operators\", \"map_alias\", \"map_order\", \"map_control\", \"map_error\", \"mixed_map\", \"constant_remainders\"], \"backend\": \"ir\", \"native_runs\": 56, \"vm_runs\": 14, \"deopts\": 1}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/numeric_tier_check.py",
+        "--backend",
+        "jit"
+      ],
+      "code": 0,
+      "stdout": "{\"passed\": [\"control\", \"functions\", \"changing_bounds\", \"constant_shadow\", \"guards\", \"fallback\", \"operators\", \"map_alias\", \"map_order\", \"map_control\", \"map_error\", \"mixed_map\", \"constant_remainders\"], \"backend\": \"jit\", \"native_runs\": 56, \"vm_runs\": 14, \"deopts\": 1}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/io_format_check.py"
+      ],
+      "code": 0,
+      "stdout": "25 format cases, catchable errors, cyclic graph, exact Long, complete example and exported EXE passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/debugger_check.py"
+      ],
+      "code": 0,
+      "stdout": "Entry/breakpoint/step/continue/stop, function and cross-file frames, List/struct inspection, exact error node, independent stdin, pause and Compile True source debugging passed.\n",
+      "stderr": ""
+    }
+  ],
+  "x86-checks": [
+    {
+      "command": [
+        "tests/struct_copy_check.py",
+        "--host",
+        "D:\\Work\\Works\\rea\\analysis\\verysh\\recovered\\.cache\\cmake-x86\\bin\\vwtcc.exe",
+        "--backend",
+        "ir",
+        "--artifacts"
+      ],
+      "code": 0,
+      "stdout": "{\"host\": \"D:\\\\Work\\\\Works\\\\rea\\\\analysis\\\\verysh\\\\recovered\\\\.cache\\\\cmake-x86\\\\bin\\\\vwtcc.exe\", \"backends\": [\"ir\"], \"artifacts\": true, \"passed\": [\"Struct assignment/declaration/self-assignment/array/field\", \"nested Struct and String value copies\", \"List/Map/Class sharing and independent field rebinding\", \"ordinary/function-value/method parameters and returns\", \"local return lifetime across collection\", \"Any value boundaries\"]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/escape_analysis_check.py",
+        "--host",
+        "D:\\Work\\Works\\rea\\analysis\\verysh\\recovered\\.cache\\cmake-x86\\bin\\vwtcc.exe",
+        "--backend",
+        "ir"
+      ],
+      "code": 0,
+      "stdout": "{\"backend\": \"ir\", \"artifacts\": false, \"allocations\": {\"0\": {\"cumulative\": true, \"heap_objects\": 10119, \"pooled_objects\": 0, \"struct_copies\": 2040, \"elided_copies\": 0, \"pool_upstream_blocks\": 0, \"pool_upstream_bytes\": 0, \"collections\": 7, \"gc_scanned\": 7174, \"gc_edges\": 0, \"gc_reclaimed\": 7167, \"gc_ms\": 1.0441, \"native_objects\": 0, \"native_aux\": 0, \"native_collections\": 0, \"native_scanned\": 0, \"native_reclaimed\": 0, \"native_gc_ms\": 0}, \"1\": {\"cumulative\": true, \"heap_objects\": 46, \"pooled_objects\": 8043, \"struct_copies\": 10, \"elided_copies\": 2027, \"pool_upstream_blocks\": 2, \"pool_upstream_bytes\": 1076, \"collections\": 0, \"gc_scanned\": 0, \"gc_edges\": 0, \"gc_reclaimed\": 0, \"gc_ms\": 0, \"native_objects\": 0, \"native_aux\": 0, \"native_collections\": 0, \"native_scanned\": 0, \"native_reclaimed\": 0, \"native_gc_ms\": 0}}}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/io_format_check.py",
+        "D:\\Work\\Works\\rea\\analysis\\verysh\\recovered\\.cache\\cmake-x86\\bin\\vwtcc.exe"
+      ],
+      "code": 0,
+      "stdout": "25 format cases, catchable errors, cyclic graph, exact Long, complete example and exported EXE passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "tests/regex_check.py",
+        "--host",
+        "D:\\Work\\Works\\rea\\analysis\\verysh\\recovered\\.cache\\cmake-x86\\bin\\vwtcc.exe"
+      ],
+      "code": 0,
+      "stdout": "PCRE2 UTF-8, empty matches, replacements, errors and documentation passed\n",
+      "stderr": ""
+    }
+  ],
+  "native_cases": {
+    "defaults": {
+      "native_calls": 2,
+      "stdout": "19\n24\n",
+      "error_checked": false
+    },
+    "values": {
+      "native_calls": 1,
+      "stdout": "2005\n",
+      "error_checked": false
+    },
+    "numeric": {
+      "native_calls": 1,
+      "stdout": "5\n5\n4\n4\n4\n9007199254741000\nTrue\n22\n",
+      "error_checked": false
+    },
+    "gc_graph": {
+      "native_calls": 1,
+      "stdout": "20096\n",
+      "error_checked": false
+    },
+    "iteration": {
+      "native_calls": 1,
+      "stdout": "b2\nc7\na8\n19\n",
+      "error_checked": false
+    },
+    "error": {
+      "native_calls": 1,
+      "stdout": "",
+      "error_checked": true
+    },
+    "recursion": {
+      "native_calls": 1,
+      "stdout": "",
+      "error_checked": false
+    },
+    "error_recovery": {
+      "native_calls": 1,
+      "stdout": "List index out of range or not an integer\nrecovered\n",
+      "error_checked": false
+    },
+    "fallback": {
+      "native_calls": 0,
+      "stdout": "2\n",
+      "error_checked": false
+    }
+  },
+  "thread_guard": "Foreign module thread retains the console ownership check",
+  "startup": {
+    "frontend": {
+      "blockStyle": "blockly-geras",
+      "blocks": 36,
+      "codeMirror": true,
+      "compactRows": true,
+      "debugger": true,
+      "fileAssociation": true,
+      "freeCanvas": true,
+      "helpSearch": true,
+      "leafRows": true,
+      "mode": "desktop",
+      "quickFixes": true,
+      "scopedKeys": true,
+      "sharedAnalysis": true,
+      "shortNotes": true,
+      "symbolCompletion": true,
+      "symbolRename": true,
+      "trash": true,
+      "treeModel": "full-ast",
+      "wasm": true
+    },
+    "nativeCompiler": true,
+    "platform": "windows",
+    "ready": true,
+    "runtime": "D:\\Work\\Works\\rea\\analysis\\verysh\\recovered\\dist\\portable\\runtime",
+    "runtimeBackend": "shared-ir",
+    "shared_syntax": true,
+    "startupError": null,
+    "startupFile": null,
+    "startupProject": null,
+    "version": "0.7.20"
+  },
+  "installed_runtime_sha256": "2845d0613a0e18e7c66fcd948bce547e483297ae57e3ff54b702a8f5d73c7ee8",
+  "sdk_sha256": {
+    "tools/native_codegen.py": "1b1704ae3f633f922476fb2b261891bbb2136cd8eff4c3013ace1c2c03968b55",
+    "include/native_kernel_runtime.h": "bba5922af6c10e7f7444b2d0d0a484c002ccfad36eba1bbca95e44e98b202513",
+    "include/native_kernel_abi.h": "4c1263a3049556cb54af8b62b8622058a50ad897fa997e332c866d2a3b122877",
+    "include/gc_trace.h": "15b3b3d693b0a2a2386502e2cc358f9ac29de7b2897efe938faac5516ce59d3e"
+  }
+}

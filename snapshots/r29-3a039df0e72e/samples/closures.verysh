@@ -1,0 +1,12 @@
+Prefix
+Do Call Load ( & "io" )
+Def Func MakeCounter ( Long Start ) (
+    Return Lambda Long ( Long Step ) ( Start ) (
+        Assign Start + Start Step
+        Return Start
+    )
+)
+Var Func Counter Call MakeCounter ( 9007199254740993 )
+Var List Functions List ( Counter )
+Do Call EchoLine ( $ Call Value ListGet Functions 0 ( 2 ) )
+Do Call EchoLine ( $ Call Value Counter ( 3 ) )

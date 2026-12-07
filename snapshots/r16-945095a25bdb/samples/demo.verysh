@@ -1,0 +1,12 @@
+Prefix
+
+Do Call Load ( & "io" )
+Do Call Load ( & "math" )
+Do Call Echo ( & "VerySh 主解释器已恢复。$n" )
+Var Int I 0
+For Int I From 0 To 3 Step 1 (
+    Do Call Echo ( + $ I & " " )
+)
+Do Call Echo ( + & "$nsqrt(9)=" $ Call sqrt ( 9 ) )
+Do Call Echo ( & "$n" )
+Exit

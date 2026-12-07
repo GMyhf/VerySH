@@ -1,0 +1,21 @@
+Prefix
+Do Call Load ( & "io" )
+Import Py & "python"
+# 直接使用总库里的子库；无需点号访问。
+Var List Numbers Call From From Py Basic Range ( 0 5 1 )
+Do Call EchoLine ( $ Call From From Py Basic Sum ( Numbers ) )
+Var Map Person Map ( Pair & "name" & "小明😀" Pair & "scores" Numbers )
+Var String Text Call From From Py Json Dumps ( Person )
+Do Call EchoLine ( @ Text )
+Var Map Restored Call From From Py Json Loads ( @ Text )
+Do Call EchoLine ( MapGet Restored & "name" )
+# 第三级子库：Py → Text → Regex。
+Var List Matches Call From From From Py Text Regex FindAll ( & "[0-9]+" & "A12 B34" )
+Do Call EchoLine ( $ Matches )
+# 通用桥接仍可调用其他已安装 Python 模块。
+Var PythonObject MathModule Call From From Py Basic ImportModule ( & "math" )
+Do Call EchoLine ( $ Call From From Py Basic InvokeMember ( MathModule List ( & "sqrt" ) List ( 81 ) Map () ) )
+Do Call From From Py Basic Release ( MathModule )
+Var PythonObject It Call From From Py Basic Iterate ( Numbers )
+Do Call EchoLine ( $ Call From From Py Basic Next ( It ) )
+Do Call From From Py Basic Release ( It )

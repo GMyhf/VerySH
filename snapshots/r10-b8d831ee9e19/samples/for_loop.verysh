@@ -1,0 +1,7 @@
+- Load ( & "io" )
+Var Int I
+For Sf 0 Ef 3 Step 1 Vf I
+(
+- Echo ( & "L" )
+)
+Exit

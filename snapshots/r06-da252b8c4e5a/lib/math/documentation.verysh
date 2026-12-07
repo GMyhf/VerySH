@@ -1,0 +1,12 @@
+Prefix
+# Documentation source embedded into this library at build time.
+Document Library & "Trigonometry and scalar math. Angles are radians."
+Document Acos & "Acos(value): arccosine in radians."
+Document Asin & "Asin(value): arcsine in radians."
+Document Atan & "Atan(value): arctangent in radians."
+Document Max & "Max(a,b): larger of two Double values."
+Document Min & "Min(a,b): smaller of two Double values."
+Document cos & "cos(angle): cosine; angle is in radians."
+Document sin & "sin(angle): sine; angle is in radians."
+Document sqrt & "sqrt(value): square root. Example: sqrt ( 9 )."
+Document tan & "tan(angle): tangent; angle is in radians."

@@ -1,0 +1,37 @@
+{
+  "snapshot": "R27",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "editor/src/canvas_drag.ts",
+    "editor/src/keyboard_scope.ts",
+    "tests/studio_interaction_check.ts"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/block_shape.ts",
+    "editor/src/blocks.ts",
+    "editor/src/dock.ts",
+    "editor/src/main.ts",
+    "editor/src/style.css",
+    "editor/src/syntax_tree.ts",
+    "tests/tree_editor_check.ts"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 3,
+    "removed": 0,
+    "modified": 18,
+    "identical": 362
+  }
+}

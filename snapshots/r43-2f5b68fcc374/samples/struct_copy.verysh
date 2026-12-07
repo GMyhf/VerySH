@@ -1,0 +1,31 @@
+Prefix
+Do Call Load ( & "io" )
+Struct Point ( Field Int X )
+Class Counter ( Public Field Int Count )
+Struct Packet (
+    Field Point Position
+    Field List Items
+    Field Map Properties
+    Field Counter Owner
+)
+Def Packet Make () (
+    Var Packet Local New Packet (
+        New Point ( 1 )
+        List ( 10 20 )
+        Map ( Pair & "score" 3 )
+        New Counter ()
+    )
+    Return Local
+)
+Var Packet A Call Make ()
+Var Packet B A
+Assign Member X Member Position B 9
+Do ListPush Member Items B 30
+Do MapSet Member Properties B & "score" 42
+Assign Member Count Member Owner B 5
+# Point is copied; List, Map and Counter remain shared.
+Do Call EchoLine ( $ Member X Member Position A )
+Do Call EchoLine ( $ ListSize Member Items A )
+Do Call EchoLine ( $ MapGet Member Properties A & "score" )
+Do Call EchoLine ( $ Member Count Member Owner A )
+# Expected: 1 / 3 / 42 / 5, on separate lines.

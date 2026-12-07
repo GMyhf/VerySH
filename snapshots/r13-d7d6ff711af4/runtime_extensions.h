@@ -1,0 +1,59 @@
+// Included in native.cpp after the core runtime helpers, inside namespace native.
+static N_Value copy_value(const N_Value& v){return v.type>=6?v.convert(v.type):v;}
+static std::string source_file(State& s,int statement){return statement>=0&&(size_t)statement<s.program.locations.size()?s.program.locations[statement]:s.program.source;}
+static N_Value make_error(State& s,const std::string& message){
+    N_Value result=s.heap.make(ErrorType);auto& f=result.object->fields;
+    f[0]=N_Value::string(message);f[1]=N_Value::string(source_file(s,s.statement_id));f[2]=N_Value::integer(s.line);
+    std::string trace;int statement=s.statement_id,line=s.line;
+    for(int i=(int)s.users.size();i>=0;--i){std::string name="<main>";if(i&&s.users[i-1].function>=0){name=s.program.user_functions.at(s.users[i-1].function).name;size_t at=name.rfind("::");if(at!=std::string::npos)name=name.substr(at+2);}
+        trace+="  at "+name+" ("+source_file(s,statement)+":"+std::to_string(line)+")\n";
+        if(i){statement=s.users[i-1].statement;line=s.users[i-1].line;}}
+    f[3]=N_Value::string(trace);return result;
+}
+static void set_error(State& s,const N_Value& fault){s.fault=fault;s.error=fault.object->fields[0].s+"\n"+fault.object->fields[3].s;}
+static void capture_error(State& s,const std::string& message){if(!s.error.empty())return;try{set_error(s,make_error(s,message));}catch(...){s.error=message;}}
+static int collection_operation(State& s,int id,int){
+    const Expr& e=s.expr(id);size_t base=s.frame().base;auto value=[&](int i)->const N_Value&{return s.values.at(base+i).value;};N_Value result;
+    if(e.aux==MakeError){result=make_error(s,value(0).s);s.finish(ResultValue(result));return 1;}
+    if(e.aux==MakeList||e.aux==MakeMap){
+        if(e.children.size()>(e.aux==MakeList?1000000u:2000000u))throw std::runtime_error("Container exceeds its item limit");
+        result=s.heap.make(e.aux==MakeList?ListType:MapType);
+        if(e.aux==MakeList){for(size_t i=0;i<e.children.size();++i)result.object->fields.push_back(copy_value(value((int)i)));}
+        else for(size_t i=0;i<e.children.size();i+=2){auto& fields=result.object->fields;size_t at=0;while(at<fields.size()&&fields[at].s!=value((int)i).s)at+=2;if(at==fields.size()){fields.push_back(value((int)i));fields.push_back(copy_value(value((int)i+1)));}else fields[at+1]=copy_value(value((int)i+1));}
+        s.finish(ResultValue(result));return 1;
+    }
+    const N_Value receiver=value(0);bool list=e.aux>=ListGet&&e.aux<=ListSize;
+    if(!receiver.object||receiver.type!=(list?ListType:MapType))throw std::runtime_error(list?"List operation requires a non-null List":"Map operation requires a non-null Map");
+    auto& fields=receiver.object->fields;
+    if(e.aux==ListSize||e.aux==MapSize)result=N_Value::integer((int)(list?fields.size():fields.size()/2));
+    else if(e.aux==ListPush){if(fields.size()>=1000000)throw std::runtime_error("List exceeds one million items");fields.push_back(copy_value(value(1)));result=N_Value::integer((int)fields.size());}
+    else if(e.aux==ListPop){if(fields.empty())throw std::runtime_error("ListPop on an empty List");result=copy_value(fields.back());fields.pop_back();}
+    else if(list){double n=value(1).number();if(!(n>=0&&n<fields.size())||n!=(size_t)n)throw std::runtime_error("List index out of range or not an integer");size_t at=(size_t)n;
+        if(e.aux==ListGet)result=copy_value(fields[at]);else{fields[at]=copy_value(value(2));result=N_Value::boolean(true);}}
+    else{const std::string& name=value(1).s;size_t at=0;while(at<fields.size()&&fields[at].s!=name)at+=2;bool found=at<fields.size();
+        if(e.aux==MapHas)result=N_Value::boolean(found);
+        else if(e.aux==MapGet){if(!found)throw std::runtime_error("Missing Map key: "+name);result=copy_value(fields[at+1]);}
+        else if(e.aux==MapRemove){if(found)fields.erase(fields.begin()+at,fields.begin()+at+2);result=N_Value::boolean(found);}
+        else{if(!found){if(fields.size()>=2000000)throw std::runtime_error("Map exceeds one million entries");fields.push_back(value(1));fields.push_back(copy_value(value(2)));}else fields[at+1]=copy_value(value(2));result=N_Value::boolean(true);}}
+    if(s.frame().expected==N_STRING&&result.type!=N_STRING)throw std::runtime_error("String value expected; use $ to stringify");
+    s.finish(ResultValue(result));return 1;
+}
+static int enter_try(State& s,int,int){CatchFrame f={s.users.size(),s.frames.size(),s.values.size(),s.loops.size(),s.each.size(),s.assignments.size(),s.assignment_pins.size(),s.get_num(),s.line,s.statement_id};s.catches.push_back(f);return 1;}
+static int leave_try(State& s,int,int){s.catches.pop_back();return 1;}
+static int catch_error(State& s,int id,int){
+    CatchFrame f=s.catches.back();s.catches.pop_back();N_Value fault=s.fault;if(!fault.object)fault=make_error(s,s.error);
+    while(s.users.size()>f.users){while(s.get_num()>s.users.back().level)s.leave();s.LeaveFunctionScope();s.users.pop_back();}
+    while(s.get_num()>f.level)s.leave();s.frames.erase(s.frames.begin()+f.frames,s.frames.end());s.values.resize(f.values);s.loops.resize(f.loops);s.each.resize(f.each);s.assignments.resize(f.assignments);s.assignment_pins.resize(f.pins);
+    s.line=f.line;s.statement_id=f.statement;s.error.clear();s.fault=N_Value();s.level_create(1,0);
+    const std::string& name=s.program.statements.at(id).name;s.Create_var(name,ErrorType,s.get_num(),{});s.GetVar(name,s.get_num(),{})=fault;return 1;
+}
+static int raise_error(State& s,int,int){N_Value value=s.pop();if(value.type==N_STRING)set_error(s,make_error(s,value.s));else if(value.type==ErrorType&&value.object)set_error(s,value);else throw std::runtime_error("Throw requires String or Error");return 0;}
+static int enter_each(State& s,int,int){N_Value value=s.pop();if(!value.object||(value.type!=ListType&&value.type!=MapType))throw std::runtime_error("ForEach requires a non-null List or Map");EachFrame f;f.map=value.type==MapType;auto& fields=value.object->fields;
+    if(f.map){for(size_t i=0;i<fields.size();i+=2){f.keys.push_back(fields[i]);f.values.push_back(copy_value(fields[i+1]));}}
+    else for(size_t i=0;i<fields.size();++i){f.keys.push_back(N_Value::integer((int)i));f.values.push_back(copy_value(fields[i]));}
+    s.each.push_back(std::move(f));s.level_create(2,0);return 1;
+}
+static int next_each(State& s,int id,int){EachFrame& f=s.each.back();if(f.position==f.values.size())return 1;const auto& names=s.program.statements.at(id).bindings;
+    for(size_t i=0;i<names.size();++i){N_Value v=names.size()==1?(f.map?f.keys[f.position]:f.values[f.position]):i==0?f.keys[f.position]:f.values[f.position];s.Create_var(names[i],v.type,s.get_num(),{});s.GetVar(names[i],s.get_num(),{})=copy_value(v);}++f.position;return 2;
+}
+static int leave_each(State& s,int,int){s.each.pop_back();s.leave();return 1;}

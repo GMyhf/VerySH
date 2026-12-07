@@ -1,0 +1,3725 @@
+{
+  "ordering": "local loose-object mtime; display order only, not commit ancestry",
+  "snapshots": [
+    {
+      "id": "R01",
+      "directory": "r01-fc562b36fb1a",
+      "root_tree": "fc562b36fb1abd0f6fc3c86f2e16e2a263beb665",
+      "observed_object_mtime": "2026-10-22T00:01:26.172586+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 91,
+      "referenced_blob_bytes": 174471,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 56,
+        "removed": 506,
+        "modified": 27,
+        "identical": 8
+      },
+      "changes_from_previous_display_entry": null
+    },
+    {
+      "id": "R02",
+      "directory": "r02-dd370a304884",
+      "root_tree": "dd370a3048844bd8cdd4e96b3639fbe16d726b36",
+      "observed_object_mtime": "2026-10-22T00:18:45.677633+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 91,
+      "referenced_blob_bytes": 174495,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 56,
+        "removed": 506,
+        "modified": 27,
+        "identical": 8
+      },
+      "changes_from_previous_display_entry": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "README.md",
+          "RECOVERY.md"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "modified": 2,
+          "identical": 89
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "directory": "r03-544b4960e584",
+      "root_tree": "544b4960e5847605f09cf0a9074c6b380ac307fa",
+      "observed_object_mtime": "2026-10-22T01:37:56.957802+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 106,
+      "referenced_blob_bytes": 300134,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 59,
+        "removed": 494,
+        "modified": 38,
+        "identical": 9
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "THIRD_PARTY.md",
+          "docs.cpp",
+          "docs.h",
+          "docs/EASYX.md",
+          "docs/PLUGINS.md",
+          "docs/VALIDATION.md",
+          "lib/output/channels.h",
+          "lib/output/console.h",
+          "lib/teasyx/bindings.inc",
+          "lib/teasyx/bridge.h",
+          "lib/teasyx/standard_streams.h",
+          "samples/console.verysh",
+          "samples/easyx_full.verysh",
+          "samples/help.verysh",
+          "tests/io_easyx_check.py",
+          "tools/easyx_catalog.py",
+          "tools/fetch_easyx.py"
+        ],
+        "removed": [
+          "lib/teasyx/dll.h",
+          "lib/teasyx/graphics.h"
+        ],
+        "modified": [
+          ".gitignore",
+          "Makefile.win",
+          "PERFORMANCE.md",
+          "README.md",
+          "RECOVERY.md",
+          "VeryShG.dev",
+          "build.ps1",
+          "lib/math/main.cpp",
+          "lib/output/Makefile.win",
+          "lib/output/dll.h",
+          "lib/output/main.cpp",
+          "lib/output/output.dev",
+          "lib/teasyx/Makefile.win",
+          "lib/teasyx/main.cpp",
+          "lib/teasyx/teasyx.dev",
+          "main.cpp",
+          "native.cpp",
+          "package.cpp",
+          "plugin.h",
+          "tests/native_check.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 17,
+          "removed": 2,
+          "modified": 20,
+          "identical": 69
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "directory": "r04-88d0d18c869a",
+      "root_tree": "88d0d18c869a7984dcd697c431f27eb34da325b6",
+      "observed_object_mtime": "2026-10-22T13:20:50.589435+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 128,
+      "referenced_blob_bytes": 421581,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 64,
+        "removed": 477,
+        "modified": 55,
+        "identical": 9
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/NETWORKING.md",
+          "docs/PREFIX.md",
+          "lib/opengl3d/Makefile.win",
+          "lib/opengl3d/main.cpp",
+          "lib/support.h",
+          "lib/threads/Makefile.win",
+          "lib/threads/main.cpp",
+          "lib/websocket2/Makefile.win",
+          "lib/websocket2/main.cpp",
+          "prefix.cpp",
+          "samples/modules/numbers.verysh",
+          "samples/prefix.verysh",
+          "samples/tanks/README.md",
+          "samples/tanks/client.verysh",
+          "samples/tanks/network.verysh",
+          "samples/tanks/play.ps1",
+          "samples/tanks/render.verysh",
+          "samples/tanks/rules.verysh",
+          "samples/tanks/server.verysh",
+          "tests/prefix_network_check.py",
+          "tests/tanks_check.py",
+          "tools/build_tanks.ps1"
+        ],
+        "removed": [],
+        "modified": [
+          "Makefile.win",
+          "README.md",
+          "THIRD_PARTY.md",
+          "VeryShG.dev",
+          "build.ps1",
+          "compiler.cpp",
+          "docs.cpp",
+          "docs.h",
+          "docs/VALIDATION.md",
+          "main.cpp",
+          "native.cpp",
+          "native.h",
+          "package.cpp",
+          "verysh.h"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 22,
+          "removed": 0,
+          "modified": 14,
+          "identical": 92
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "directory": "r05-0d01e910dbf8",
+      "root_tree": "0d01e910dbf88416e796c2db280aa797b51d56ab",
+      "observed_object_mtime": "2026-10-22T13:52:20.027021+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 130,
+      "referenced_blob_bytes": 445117,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 66,
+        "removed": 477,
+        "modified": 55,
+        "identical": 9
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "objects.cpp",
+          "objects.h"
+        ],
+        "removed": [],
+        "modified": [
+          "compiler.cpp",
+          "main.cpp",
+          "native.cpp",
+          "native.h",
+          "prefix.cpp",
+          "verysh.h"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 2,
+          "removed": 0,
+          "modified": 6,
+          "identical": 122
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "directory": "r06-da252b8c4e5a",
+      "root_tree": "da252b8c4e5a14c6f9bf331eaa6c6fd5f13ae16f",
+      "observed_object_mtime": "2026-10-22T15:08:19.596973+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 149,
+      "referenced_blob_bytes": 523631,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 64,
+        "removed": 456,
+        "modified": 76,
+        "identical": 9
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/LIBRARIES.md",
+          "docs/OBJECTS.md",
+          "language_docs.h",
+          "lib/dailysystem/documentation.verysh",
+          "lib/io/Makefile.win",
+          "lib/io/channels.h",
+          "lib/io/console.h",
+          "lib/io/dll.h",
+          "lib/io/documentation.verysh",
+          "lib/io/io.dev",
+          "lib/io/main.cpp",
+          "lib/math/documentation.verysh",
+          "lib/null/documentation.verysh",
+          "lib/opengl3d/documentation.verysh",
+          "lib/teasyx/documentation.verysh",
+          "lib/threads/documentation.verysh",
+          "lib/websocket2/documentation.verysh",
+          "module.cpp",
+          "samples/libraries/counters.verysh",
+          "samples/libraries/use_counters.verysh",
+          "samples/modules/actors.verysh",
+          "samples/objects.verysh",
+          "tests/fixtures/script_module_host.cpp",
+          "tests/object_library_check.py",
+          "tools/library_docs.py"
+        ],
+        "removed": [
+          "lib/output/Makefile.win",
+          "lib/output/channels.h",
+          "lib/output/console.h",
+          "lib/output/dll.h",
+          "lib/output/main.cpp",
+          "lib/output/output.dev"
+        ],
+        "modified": [
+          "Makefile.win",
+          "README.md",
+          "VeryShG.dev",
+          "build.ps1",
+          "compiler.cpp",
+          "docs.cpp",
+          "docs.h",
+          "docs/PLUGINS.md",
+          "docs/PREFIX.md",
+          "lib/dailysystem/Makefile.win",
+          "lib/dailysystem/dailysystem.dev",
+          "lib/dailysystem/main.cpp",
+          "lib/math/Makefile.win",
+          "lib/math/main.cpp",
+          "lib/math/math.dev",
+          "lib/null/Makefile.win",
+          "lib/null/main.cpp",
+          "lib/null/null.dev",
+          "lib/opengl3d/Makefile.win",
+          "lib/opengl3d/main.cpp",
+          "lib/teasyx/Makefile.win",
+          "lib/teasyx/main.cpp",
+          "lib/threads/Makefile.win",
+          "lib/threads/main.cpp",
+          "lib/websocket2/Makefile.win",
+          "lib/websocket2/main.cpp",
+          "main.cpp",
+          "native.cpp",
+          "native.h",
+          "objects.cpp",
+          "package.cpp",
+          "package.h",
+          "prefix.cpp",
+          "runtime.rc",
+          "samples/arithmetic_if.verysh",
+          "samples/compiled.verysh",
+          "samples/console.verysh",
+          "samples/demo.verysh",
+          "samples/easyx.verysh",
+          "samples/echo.verysh",
+          "samples/for_loop.verysh",
+          "samples/help.verysh",
+          "samples/math_call.verysh",
+          "samples/prefix.verysh",
+          "samples/tanks/client.verysh",
+          "samples/tanks/server.verysh",
+          "tests/io_easyx_check.py",
+          "tests/native_check.py"
+        ],
+        "same_blob_at_new_path": [
+          {
+            "from": "lib/output/channels.h",
+            "to": "lib/io/channels.h",
+            "blob": "7b2279306f78ae821d91c4a1de7da0225faff862"
+          },
+          {
+            "from": "lib/output/console.h",
+            "to": "lib/io/console.h",
+            "blob": "47bb1515be3ebca9813a322a1da6ed4bce2a793f"
+          },
+          {
+            "from": "lib/output/dll.h",
+            "to": "lib/io/dll.h",
+            "blob": "c71a87d3fe34ed424ebb69e515e0037169fd7764"
+          }
+        ],
+        "counts": {
+          "added": 25,
+          "removed": 6,
+          "modified": 48,
+          "identical": 76
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "directory": "r07-99133b74bad7",
+      "root_tree": "99133b74bad7dba0d7814456948958df1923cebd",
+      "observed_object_mtime": "2026-10-22T15:34:29.819251+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 150,
+      "referenced_blob_bytes": 528329,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 65,
+        "removed": 456,
+        "modified": 75,
+        "identical": 10
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "io_abi.h"
+        ],
+        "removed": [],
+        "modified": [
+          "Makefile.win",
+          "docs/LIBRARIES.md",
+          "docs/OBJECTS.md",
+          "docs/VALIDATION.md",
+          "language_docs.h",
+          "lib/io/Makefile.win",
+          "lib/io/main.cpp",
+          "lib/math/main.cpp",
+          "lib/opengl3d/main.cpp",
+          "lib/teasyx/main.cpp",
+          "lib/threads/documentation.verysh",
+          "lib/threads/main.cpp",
+          "lib/websocket2/main.cpp",
+          "main.cpp",
+          "native.cpp",
+          "objects.cpp",
+          "prefix.cpp",
+          "samples/libraries/counters.verysh",
+          "samples/modules/actors.verysh",
+          "samples/objects.verysh",
+          "tests/object_library_check.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 1,
+          "removed": 0,
+          "modified": 21,
+          "identical": 128
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "directory": "r08-f1820c5bc265",
+      "root_tree": "f1820c5bc2658b7f1c2d0e2ed0d177a475ceb719",
+      "observed_object_mtime": "2026-10-22T15:44:52.046606+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 152,
+      "referenced_blob_bytes": 540249,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 66,
+        "removed": 455,
+        "modified": 76,
+        "identical": 10
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "repl.cpp",
+          "tests/repl_check.py"
+        ],
+        "removed": [],
+        "modified": [
+          "Makefile.win",
+          "README.md",
+          "VeryShG.dev",
+          "build.ps1",
+          "compiler.cpp",
+          "main.cpp",
+          "native.cpp",
+          "native.h",
+          "verysh.h"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 2,
+          "removed": 0,
+          "modified": 9,
+          "identical": 141
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "directory": "r09-138d9c18f3dd",
+      "root_tree": "138d9c18f3dd5a9b42aa48df1ffafa5d14b178e7",
+      "observed_object_mtime": "2026-10-22T16:06:20.146484+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 153,
+      "referenced_blob_bytes": 553519,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 67,
+        "removed": 455,
+        "modified": 76,
+        "identical": 10
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "repl_editor.h"
+        ],
+        "removed": [],
+        "modified": [
+          "Makefile.win",
+          "README.md",
+          "native.cpp",
+          "native.h",
+          "prefix.cpp",
+          "repl.cpp",
+          "samples/easyx.verysh",
+          "samples/echo.verysh",
+          "tests/repl_check.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 1,
+          "removed": 0,
+          "modified": 9,
+          "identical": 143
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "directory": "r10-b8d831ee9e19",
+      "root_tree": "b8d831ee9e1966d21ae478d6737729e61c5748c5",
+      "observed_object_mtime": "2026-10-22T16:14:07.230273+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 154,
+      "referenced_blob_bytes": 557624,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 67,
+        "removed": 454,
+        "modified": 77,
+        "identical": 10
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "samples/lists.verysh"
+        ],
+        "removed": [],
+        "modified": [
+          "compiler.cpp",
+          "docs.cpp",
+          "docs/LIBRARIES.md",
+          "docs/NETWORKING.md",
+          "native.cpp",
+          "prefix.cpp",
+          "repl.cpp",
+          "samples/libraries/counters.verysh",
+          "samples/libraries/use_counters.verysh",
+          "samples/modules/actors.verysh",
+          "samples/modules/numbers.verysh",
+          "samples/objects.verysh",
+          "samples/prefix.verysh",
+          "samples/tanks/client.verysh",
+          "samples/tanks/network.verysh",
+          "samples/tanks/render.verysh",
+          "samples/tanks/rules.verysh",
+          "samples/tanks/server.verysh",
+          "tools/build_tanks.ps1"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 1,
+          "removed": 0,
+          "modified": 19,
+          "identical": 134
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "directory": "r11-87b24380ac3e",
+      "root_tree": "87b24380ac3ec0dea6ae82a82523c021c627a498",
+      "observed_object_mtime": "2026-10-22T16:28:17.460072+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 157,
+      "referenced_blob_bytes": 540984,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 31,
+        "removed": 415,
+        "modified": 72,
+        "identical": 54
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "tests/historical/README.md",
+          "tests/historical/benchmark.py",
+          "tests/historical/cases/arithmetic.verysh",
+          "tests/historical/cases/array.verysh",
+          "tests/historical/cases/assignment.verysh",
+          "tests/historical/cases/break.verysh",
+          "tests/historical/cases/char_array.verysh",
+          "tests/historical/cases/chinese.verysh",
+          "tests/historical/cases/comments.verysh",
+          "tests/historical/cases/comparisons.verysh",
+          "tests/historical/cases/conversion.verysh",
+          "tests/historical/cases/float_promotion.verysh",
+          "tests/historical/cases/for.verysh",
+          "tests/historical/cases/for_down.verysh",
+          "tests/historical/cases/gap.verysh",
+          "tests/historical/cases/if_false.verysh",
+          "tests/historical/cases/if_true.verysh",
+          "tests/historical/cases/inner_exit.verysh",
+          "tests/historical/cases/integer_bits.verysh",
+          "tests/historical/cases/key_constants.verysh",
+          "tests/historical/cases/loop_exit.verysh",
+          "tests/historical/cases/math.verysh",
+          "tests/historical/cases/nested_for.verysh",
+          "tests/historical/cases/nested_while.verysh",
+          "tests/historical/cases/random.verysh",
+          "tests/historical/cases/scope_write.verysh",
+          "tests/historical/cases/shadow.verysh",
+          "tests/historical/cases/single_exit.verysh",
+          "tests/historical/cases/single_if.verysh",
+          "tests/historical/cases/string_array.verysh",
+          "tests/historical/cases/string_variable.verysh",
+          "tests/historical/cases/strings.verysh",
+          "tests/historical/cases/while.verysh",
+          "tests/historical/check.py",
+          "tests/historical/expected.json",
+          "tests/historical/io_easyx_check.py",
+          "tests/historical/native_check.py",
+          "tests/historical/object_library_check.py",
+          "tests/historical/prefix_network_check.py",
+          "tests/historical/repl_check.py"
+        ],
+        "removed": [
+          "tests/benchmark.py",
+          "tests/cases/arithmetic.verysh",
+          "tests/cases/array.verysh",
+          "tests/cases/assignment.verysh",
+          "tests/cases/break.verysh",
+          "tests/cases/char_array.verysh",
+          "tests/cases/chinese.verysh",
+          "tests/cases/comments.verysh",
+          "tests/cases/comparisons.verysh",
+          "tests/cases/conversion.verysh",
+          "tests/cases/float_promotion.verysh",
+          "tests/cases/for.verysh",
+          "tests/cases/for_down.verysh",
+          "tests/cases/gap.verysh",
+          "tests/cases/if_false.verysh",
+          "tests/cases/if_true.verysh",
+          "tests/cases/inner_exit.verysh",
+          "tests/cases/integer_bits.verysh",
+          "tests/cases/key_constants.verysh",
+          "tests/cases/loop_exit.verysh",
+          "tests/cases/math.verysh",
+          "tests/cases/nested_for.verysh",
+          "tests/cases/nested_while.verysh",
+          "tests/cases/random.verysh",
+          "tests/cases/scope_write.verysh",
+          "tests/cases/shadow.verysh",
+          "tests/cases/single_exit.verysh",
+          "tests/cases/single_if.verysh",
+          "tests/cases/string_array.verysh",
+          "tests/cases/string_variable.verysh",
+          "tests/cases/strings.verysh",
+          "tests/cases/while.verysh",
+          "tests/expected.json",
+          "tests/io_easyx_check.py",
+          "tests/native_check.py",
+          "tests/object_library_check.py",
+          "tests/prefix_network_check.py"
+        ],
+        "modified": [
+          "README.md",
+          "compiler.cpp",
+          "docs.cpp",
+          "docs/EASYX.md",
+          "docs/LIBRARIES.md",
+          "docs/NETWORKING.md",
+          "docs/OBJECTS.md",
+          "docs/PLUGINS.md",
+          "docs/PREFIX.md",
+          "docs/VALIDATION.md",
+          "language_docs.h",
+          "lib/math/documentation.verysh",
+          "lib/teasyx/bindings.inc",
+          "lib/teasyx/documentation.verysh",
+          "main.cpp",
+          "native.cpp",
+          "native.h",
+          "prefix.cpp",
+          "repl.cpp",
+          "samples/arithmetic_if.verysh",
+          "samples/compiled.verysh",
+          "samples/console.verysh",
+          "samples/demo.verysh",
+          "samples/easyx.verysh",
+          "samples/easyx_full.verysh",
+          "samples/echo.verysh",
+          "samples/for_loop.verysh",
+          "samples/help.verysh",
+          "samples/libraries/counters.verysh",
+          "samples/libraries/use_counters.verysh",
+          "samples/lists.verysh",
+          "samples/math_call.verysh",
+          "samples/modules/actors.verysh",
+          "samples/modules/numbers.verysh",
+          "samples/objects.verysh",
+          "samples/prefix.verysh",
+          "samples/tanks/README.md",
+          "samples/tanks/client.verysh",
+          "samples/tanks/network.verysh",
+          "samples/tanks/render.verysh",
+          "samples/tanks/rules.verysh",
+          "samples/tanks/server.verysh",
+          "tests/check.py",
+          "tests/repl_check.py",
+          "tests/tanks_check.py",
+          "tools/build_tanks.ps1",
+          "tools/easyx_catalog.py",
+          "verysh.h"
+        ],
+        "same_blob_at_new_path": [
+          {
+            "from": "tests/benchmark.py",
+            "to": "tests/historical/benchmark.py",
+            "blob": "9ba202094a118847fe98708f6c086c1c78c2b65b"
+          },
+          {
+            "from": "tests/cases/arithmetic.verysh",
+            "to": "tests/historical/cases/arithmetic.verysh",
+            "blob": "95647e291c754556475e5888d925413c43bcf3ba"
+          },
+          {
+            "from": "tests/cases/array.verysh",
+            "to": "tests/historical/cases/array.verysh",
+            "blob": "9f7dd164fafb9426a50932776ebba65cf31e4d51"
+          },
+          {
+            "from": "tests/cases/assignment.verysh",
+            "to": "tests/historical/cases/assignment.verysh",
+            "blob": "470a9554433e90a6341e4e449764f6f3f3ba767c"
+          },
+          {
+            "from": "tests/cases/break.verysh",
+            "to": "tests/historical/cases/break.verysh",
+            "blob": "36d108ab392954e95b893de0e3c9c1313cddb798"
+          },
+          {
+            "from": "tests/cases/char_array.verysh",
+            "to": "tests/historical/cases/char_array.verysh",
+            "blob": "ba3b980d350ba43563797cab339e6dd176525722"
+          },
+          {
+            "from": "tests/cases/chinese.verysh",
+            "to": "tests/historical/cases/chinese.verysh",
+            "blob": "4363b76556eef5ac8d02326f3aaeb72988ee171e"
+          },
+          {
+            "from": "tests/cases/comments.verysh",
+            "to": "tests/historical/cases/comments.verysh",
+            "blob": "7a92fdef7fd3b713ff95c1edb0a46313f73b400b"
+          },
+          {
+            "from": "tests/cases/comparisons.verysh",
+            "to": "tests/historical/cases/comparisons.verysh",
+            "blob": "9b0cd44c5657bde1fff94b17cc378ad85f8eb668"
+          },
+          {
+            "from": "tests/cases/conversion.verysh",
+            "to": "tests/historical/cases/conversion.verysh",
+            "blob": "79c9ceaa8e116ecc1d55f7c7a9083d225e1fbd56"
+          },
+          {
+            "from": "tests/cases/float_promotion.verysh",
+            "to": "tests/historical/cases/float_promotion.verysh",
+            "blob": "4f0cd199ddba1915aa9f596f19451f9c300891ea"
+          },
+          {
+            "from": "tests/cases/for.verysh",
+            "to": "tests/historical/cases/for.verysh",
+            "blob": "e70f0fde6df6390140e8dea13bcb1effc47215fe"
+          },
+          {
+            "from": "tests/cases/for_down.verysh",
+            "to": "tests/historical/cases/for_down.verysh",
+            "blob": "dedf9f6c76561b40e58bf4f60d94158d1c954981"
+          },
+          {
+            "from": "tests/cases/gap.verysh",
+            "to": "tests/historical/cases/gap.verysh",
+            "blob": "890c4ff7e5ad8098ff092c2d3582ac6a975cb9fd"
+          },
+          {
+            "from": "tests/cases/if_false.verysh",
+            "to": "tests/historical/cases/if_false.verysh",
+            "blob": "4d779b50d32e91018bf563ab9ec4b0b49be947f9"
+          },
+          {
+            "from": "tests/cases/if_true.verysh",
+            "to": "tests/historical/cases/if_true.verysh",
+            "blob": "71de0bebf8054e1f83982c3c01320d72709ed45c"
+          },
+          {
+            "from": "tests/cases/inner_exit.verysh",
+            "to": "tests/historical/cases/inner_exit.verysh",
+            "blob": "2b09e15694148ac7c28bc73f1f713656e9ba4569"
+          },
+          {
+            "from": "tests/cases/integer_bits.verysh",
+            "to": "tests/historical/cases/integer_bits.verysh",
+            "blob": "e9908d595468b3e11aced85c846798e42a083500"
+          },
+          {
+            "from": "tests/cases/key_constants.verysh",
+            "to": "tests/historical/cases/key_constants.verysh",
+            "blob": "54db5e733eaa8733dae330e63d20a13f46fed55c"
+          },
+          {
+            "from": "tests/cases/loop_exit.verysh",
+            "to": "tests/historical/cases/loop_exit.verysh",
+            "blob": "e528863ba573438110beaff2c24f813102289b98"
+          },
+          {
+            "from": "tests/cases/math.verysh",
+            "to": "tests/historical/cases/math.verysh",
+            "blob": "9b582392083789a934591c625ca04e9a7790ab16"
+          },
+          {
+            "from": "tests/cases/nested_for.verysh",
+            "to": "tests/historical/cases/nested_for.verysh",
+            "blob": "ac69de3bf58655e4a57ec51725b921f33961e13a"
+          },
+          {
+            "from": "tests/cases/nested_while.verysh",
+            "to": "tests/historical/cases/nested_while.verysh",
+            "blob": "3e331d2f40da59731fe04bf50a1674cf49a67fe2"
+          },
+          {
+            "from": "tests/cases/random.verysh",
+            "to": "tests/historical/cases/random.verysh",
+            "blob": "b9618cb2a85e043b5707234e70b528c73d05282e"
+          },
+          {
+            "from": "tests/cases/scope_write.verysh",
+            "to": "tests/historical/cases/scope_write.verysh",
+            "blob": "e5c3b829a3b7117d62eca0dd10e8868031cd4f90"
+          },
+          {
+            "from": "tests/cases/shadow.verysh",
+            "to": "tests/historical/cases/shadow.verysh",
+            "blob": "d5c2e505cadfb0dfc8a39b47200b0746c180e3fb"
+          },
+          {
+            "from": "tests/cases/single_exit.verysh",
+            "to": "tests/historical/cases/single_exit.verysh",
+            "blob": "f53c5d9fc582714ffa2091a83868fb322eda0ac1"
+          },
+          {
+            "from": "tests/cases/single_if.verysh",
+            "to": "tests/historical/cases/single_if.verysh",
+            "blob": "a41235e24353b0f18b1f2ab0c629f3989a5cbbf5"
+          },
+          {
+            "from": "tests/cases/string_array.verysh",
+            "to": "tests/historical/cases/string_array.verysh",
+            "blob": "87f88058c48af43886b8649945eaf5ae3b3265fa"
+          },
+          {
+            "from": "tests/cases/string_variable.verysh",
+            "to": "tests/historical/cases/string_variable.verysh",
+            "blob": "aa37c3768a36520f18b106c5e221414bd9956fdf"
+          },
+          {
+            "from": "tests/cases/strings.verysh",
+            "to": "tests/historical/cases/strings.verysh",
+            "blob": "49e4ba0a6689c74bda49df7622af633299754e82"
+          },
+          {
+            "from": "tests/cases/while.verysh",
+            "to": "tests/historical/cases/while.verysh",
+            "blob": "2089e3f09c0d6a9d7e46c8459032c19cecc89efb"
+          },
+          {
+            "from": "tests/expected.json",
+            "to": "tests/historical/expected.json",
+            "blob": "209801beed3463a06f8b36be7b9b220819ba7ee5"
+          },
+          {
+            "from": "tests/io_easyx_check.py",
+            "to": "tests/historical/io_easyx_check.py",
+            "blob": "122bbed22c3d7d6125307913938c587b7006afd8"
+          },
+          {
+            "from": "tests/native_check.py",
+            "to": "tests/historical/native_check.py",
+            "blob": "15ba51ff699bf262057c1d90a499e933380559cf"
+          },
+          {
+            "from": "tests/object_library_check.py",
+            "to": "tests/historical/object_library_check.py",
+            "blob": "c3aa68c5faf4883301b12528fe3ee736f3c69ff4"
+          },
+          {
+            "from": "tests/prefix_network_check.py",
+            "to": "tests/historical/prefix_network_check.py",
+            "blob": "ae366165cb8de52f13445732c205f7df2ce642e9"
+          }
+        ],
+        "counts": {
+          "added": 40,
+          "removed": 37,
+          "modified": 48,
+          "identical": 69
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "directory": "r12-93efd8ba2f1e",
+      "root_tree": "93efd8ba2f1e0b91d7fc564cf2b89e68a2473a6e",
+      "observed_object_mtime": "2026-10-22T16:40:19.352348+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 157,
+      "referenced_blob_bytes": 541008,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 31,
+        "removed": 415,
+        "modified": 72,
+        "identical": 54
+      },
+      "changes_from_previous_display_entry": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "samples/tanks/client.verysh",
+          "samples/tanks/server.verysh"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "modified": 2,
+          "identical": 155
+        }
+      }
+    },
+    {
+      "id": "R13",
+      "directory": "r13-d7d6ff711af4",
+      "root_tree": "d7d6ff711af43ac2dbcb57cfd83643b290df49fd",
+      "observed_object_mtime": "2026-10-22T19:09:51.668939+08:00",
+      "declared_studio_version": null,
+      "declared_versions": {},
+      "file_count": 161,
+      "referenced_blob_bytes": 578216,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VeryShG：脚本解释器与轻量 x86 编译器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 32,
+        "removed": 412,
+        "modified": 62,
+        "identical": 67
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/EXTENSIONS.md",
+          "runtime_extensions.h",
+          "samples/extensions.verysh",
+          "samples/modules/counter.verysh"
+        ],
+        "removed": [],
+        "modified": [
+          "Makefile.win",
+          "README.md",
+          "compiler.cpp",
+          "docs.cpp",
+          "docs/LIBRARIES.md",
+          "docs/NETWORKING.md",
+          "docs/OBJECTS.md",
+          "docs/PREFIX.md",
+          "language_docs.h",
+          "native.cpp",
+          "native.h",
+          "objects.cpp",
+          "prefix.cpp",
+          "repl.cpp",
+          "samples/libraries/counters.verysh",
+          "samples/modules/actors.verysh",
+          "samples/modules/numbers.verysh",
+          "samples/objects.verysh",
+          "samples/prefix.verysh",
+          "samples/tanks/README.md",
+          "samples/tanks/client.verysh",
+          "samples/tanks/network.verysh",
+          "samples/tanks/render.verysh",
+          "samples/tanks/rules.verysh",
+          "samples/tanks/server.verysh",
+          "tests/check.py",
+          "tests/repl_check.py",
+          "tests/tanks_check.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 4,
+          "removed": 0,
+          "modified": 28,
+          "identical": 129
+        }
+      }
+    },
+    {
+      "id": "R14",
+      "directory": "r14-a54b54e8d877",
+      "root_tree": "a54b54e8d877f8d50e8d87f647bbed4d995c2697",
+      "observed_object_mtime": "2026-10-23T00:02:06.501761+08:00",
+      "declared_studio_version": "0.2.0",
+      "declared_versions": {
+        "editor/package.json": "0.2.0",
+        "editor/src-tauri/tauri.conf.json": "0.2.0",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 236,
+      "referenced_blob_bytes": 2419649,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 47,
+        "removed": 352,
+        "modified": 86,
+        "identical": 103
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "CMakeLists.txt",
+          "abi.h",
+          "compiler_service.cpp",
+          "docs/NEXT_STAGE.md",
+          "docs/RELEASE.md",
+          "editor/index.html",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/public/verysh_syntax.wasm",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/build.rs",
+          "editor/src-tauri/capabilities/default.json",
+          "editor/src-tauri/gen/schemas/acl-manifests.json",
+          "editor/src-tauri/gen/schemas/capabilities.json",
+          "editor/src-tauri/gen/schemas/desktop-schema.json",
+          "editor/src-tauri/gen/schemas/windows-schema.json",
+          "editor/src-tauri/icons/icon.ico",
+          "editor/src-tauri/icons/icon.png",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/src/main.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/backend.ts",
+          "editor/src/blocks.ts",
+          "editor/src/main.ts",
+          "editor/src/model.ts",
+          "editor/src/style.css",
+          "editor/tsconfig.json",
+          "editor/vite.config.ts",
+          "generated/python_math.bindings.json",
+          "generated/python_math.verysh",
+          "generated/sample_cpp/CMakeLists.txt",
+          "generated/sample_cpp/binding.cpp",
+          "generated/sample_cpp/bindings.json",
+          "generated/sample_cpp/module.verysh",
+          "interop/python.lock.json",
+          "interop/python_worker.py",
+          "interop/requirements.lock",
+          "ir.h",
+          "lib/cabi_support.h",
+          "lib/graphics/main.cpp",
+          "machine.h",
+          "module_link.h",
+          "modules/gl.verysh",
+          "modules/glut.verysh",
+          "modules/openai.verysh",
+          "modules/python.verysh",
+          "process_rpc.h",
+          "runtime_bridge.h",
+          "samples/closures.verysh",
+          "samples/cpp/bindings.json",
+          "samples/cpp/counter.hpp",
+          "samples/cpp_bindings.verysh",
+          "samples/dynamic_export.verysh",
+          "samples/freeglut.verysh",
+          "samples/openai_chat.verysh",
+          "samples/python/math.bindings.json",
+          "samples/python_bindings.verysh",
+          "syntax/Cargo.lock",
+          "syntax/Cargo.toml",
+          "syntax/nodes.json",
+          "syntax/operators.json",
+          "syntax/src/lib.rs",
+          "syntax_frontend.h",
+          "tests/dynamic_objects_check.py",
+          "tests/editor_check.ts",
+          "tests/next_stage_check.py",
+          "tests/python_bridge_check.py",
+          "third_party/freeglut.lock.json",
+          "third_party/json.hpp",
+          "tools/bind_cpp.py",
+          "tools/bind_python.py",
+          "tools/package_python.py",
+          "value_graph.h",
+          "verysh.manifest"
+        ],
+        "removed": [],
+        "modified": [
+          ".gitignore",
+          "Makefile.win",
+          "README.md",
+          "THIRD_PARTY.md",
+          "build.ps1",
+          "compiler.cpp",
+          "docs.cpp",
+          "docs/EASYX.md",
+          "docs/EXTENSIONS.md",
+          "docs/NETWORKING.md",
+          "docs/PLUGINS.md",
+          "docs/PREFIX.md",
+          "docs/VALIDATION.md",
+          "io_abi.h",
+          "language_docs.h",
+          "lib/dailysystem/dll.h",
+          "lib/dailysystem/documentation.verysh",
+          "lib/dailysystem/main.cpp",
+          "lib/io/dll.h",
+          "lib/math/dll.h",
+          "lib/null/dll.h",
+          "lib/teasyx/bindings.inc",
+          "lib/teasyx/main.cpp",
+          "lib/threads/documentation.verysh",
+          "lib/websocket2/main.cpp",
+          "main.cpp",
+          "module.cpp",
+          "native.cpp",
+          "native.h",
+          "objects.cpp",
+          "objects.h",
+          "package.cpp",
+          "package.h",
+          "prefix.cpp",
+          "repl.cpp",
+          "repl_editor.h",
+          "runtime_extensions.h",
+          "samples/demo.verysh",
+          "tests/check.py",
+          "tests/historical/cases/chinese.verysh",
+          "tests/repl_check.py",
+          "tools/fetch_easyx.py",
+          "verysh.h"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 75,
+          "removed": 0,
+          "modified": 43,
+          "identical": 118
+        }
+      }
+    },
+    {
+      "id": "R15",
+      "directory": "r15-7c6f51c9e7e6",
+      "root_tree": "7c6f51c9e7e6c37b61a64152fe108fb789c5e32f",
+      "observed_object_mtime": "2026-10-23T00:44:06.075952+08:00",
+      "declared_studio_version": "0.3.0",
+      "declared_versions": {
+        "editor/package.json": "0.3.0",
+        "editor/src-tauri/tauri.conf.json": "0.3.0",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 263,
+      "referenced_blob_bytes": 2635164,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 47,
+        "removed": 325,
+        "modified": 95,
+        "identical": 121
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/STUDIO.md",
+          "editor/public/blockly/media/1x1.gif",
+          "editor/public/blockly/media/click.mp3",
+          "editor/public/blockly/media/delete-icon.svg",
+          "editor/public/blockly/media/delete.mp3",
+          "editor/public/blockly/media/disconnect.mp3",
+          "editor/public/blockly/media/dropdown-arrow.svg",
+          "editor/public/blockly/media/foldout-icon.svg",
+          "editor/public/blockly/media/handclosed.cur",
+          "editor/public/blockly/media/handdelete.cur",
+          "editor/public/blockly/media/handopen.cur",
+          "editor/public/blockly/media/pilcrow.png",
+          "editor/public/blockly/media/quote0.png",
+          "editor/public/blockly/media/quote1.png",
+          "editor/public/blockly/media/resize-handle.svg",
+          "editor/public/blockly/media/sprites.png",
+          "editor/public/blockly/media/sprites.svg",
+          "editor/public/favicon.png",
+          "editor/scripts/catalog.mjs",
+          "editor/src/dock.ts",
+          "editor/src/generated/catalog.json",
+          "editor/src/language.ts",
+          "editor/src/projects.ts",
+          "editor/src/ui.ts",
+          "tests/studio_language_check.ts",
+          "tools/package_studio.py",
+          "tools/release_studio.ps1"
+        ],
+        "removed": [],
+        "modified": [
+          "README.md",
+          "docs/RELEASE.md",
+          "editor/index.html",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/icons/icon.ico",
+          "editor/src-tauri/icons/icon.png",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 27,
+          "removed": 0,
+          "modified": 14,
+          "identical": 222
+        }
+      }
+    },
+    {
+      "id": "R16",
+      "directory": "r16-945095a25bdb",
+      "root_tree": "945095a25bdb0f6181b29f897b6bd467997d0503",
+      "observed_object_mtime": "2026-10-23T01:12:55.545590+08:00",
+      "declared_studio_version": "0.4.0",
+      "declared_versions": {
+        "editor/package.json": "0.4.0",
+        "editor/src-tauri/tauri.conf.json": "0.4.0",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 268,
+      "referenced_blob_bytes": 2670412,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 49,
+        "removed": 322,
+        "modified": 97,
+        "identical": 122
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/public/licenses/Codicons-CC-BY-4.0.txt",
+          "editor/public/licenses/Codicons-NOTICE.txt",
+          "editor/src-tauri/src/folders.rs",
+          "editor/src/compact.ts",
+          "tests/compact_blocks_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "README.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/scripts/catalog.mjs",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/src/main.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css",
+          "editor/src/ui.ts",
+          "tools/package_studio.py",
+          "tools/release_studio.ps1"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 5,
+          "removed": 0,
+          "modified": 17,
+          "identical": 246
+        }
+      }
+    },
+    {
+      "id": "R17",
+      "directory": "r17-28d9fc8bf5a1",
+      "root_tree": "28d9fc8bf5a14483b8322abd5419788984cbc85c",
+      "observed_object_mtime": "2026-10-23T01:25:14.284109+08:00",
+      "declared_studio_version": "0.4.1",
+      "declared_versions": {
+        "editor/package.json": "0.4.1",
+        "editor/src-tauri/tauri.conf.json": "0.4.1",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 270,
+      "referenced_blob_bytes": 2677902,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 49,
+        "removed": 320,
+        "modified": 97,
+        "identical": 124
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/src/session.ts",
+          "tests/studio_session_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/main.ts",
+          "editor/src/ui.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 2,
+          "removed": 0,
+          "modified": 10,
+          "identical": 258
+        }
+      }
+    },
+    {
+      "id": "R18",
+      "directory": "r18-ea93bac1d44f",
+      "root_tree": "ea93bac1d44fbdcff44603e0f7d95144c658e9c7",
+      "observed_object_mtime": "2026-10-23T11:47:41.338812+08:00",
+      "declared_studio_version": "0.7.0",
+      "declared_versions": {
+        "editor/package.json": "0.7.0",
+        "editor/src-tauri/tauri.conf.json": "0.7.0",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 341,
+      "referenced_blob_bytes": 2968404,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 52,
+        "removed": 252,
+        "modified": 124,
+        "identical": 165
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          ".github/workflows/portable.yml",
+          "cmake/Posix.cmake",
+          "docs/AUTOPKU.md",
+          "docs/CROSS_PLATFORM.md",
+          "docs/PYTHON_LIBRARY.md",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/server/src/main.rs",
+          "editor/src/library.ts",
+          "editor/src/program.ts",
+          "interop/autopku/package.json",
+          "interop/autopku/pku3b-LICENSE",
+          "interop/autopku/upstream/CHANGELOG.md",
+          "interop/autopku/upstream/LICENSE",
+          "interop/autopku/upstream/README.md",
+          "interop/autopku/upstream/skill.md",
+          "interop/autopku/upstream/sub-skills/runtime/_detect.md",
+          "interop/autopku/upstream/sub-skills/runtime/claude-team.md",
+          "interop/autopku/upstream/sub-skills/runtime/codex-subagent.md",
+          "interop/autopku/upstream/sub-skills/runtime/create-agent.md",
+          "interop/autopku/upstream/sub-skills/runtime/kimi-team.md",
+          "interop/autopku/upstream/sub-skills/tasks/do-homework.md",
+          "interop/autopku/upstream/sub-skills/tasks/make-slides.md",
+          "interop/autopku/upstream/sub-skills/tasks/sync-notices.md",
+          "interop/autopku/upstream/sub-skills/tasks/write-notes.md",
+          "interop/autopku/upstream/sub-skills/tasks/write-paper.md",
+          "interop/autopku/upstream/sub-skills/tools/agent-helpers.md",
+          "interop/autopku/upstream/sub-skills/tools/data-parser.md",
+          "interop/autopku/upstream/sub-skills/tools/image-handler.md",
+          "interop/autopku/upstream/sub-skills/tools/pdf-reader.md",
+          "interop/autopku/upstream/sub-skills/tools/pku3b-setup.md",
+          "interop/autopku/upstream/sub-skills/tools/slide-renderer.md",
+          "interop/autopku_bridge.py",
+          "modules/autopku/assignments.verysh",
+          "modules/autopku/courses.verysh",
+          "modules/autopku/module.verysh",
+          "modules/autopku/notices.verysh",
+          "modules/autopku/workflows.verysh",
+          "modules/python/basic.verysh",
+          "modules/python/collections.verysh",
+          "modules/python/files.verysh",
+          "modules/python/json.verysh",
+          "modules/python/math.verysh",
+          "modules/python/module.verysh",
+          "modules/python/path.verysh",
+          "modules/python/random.verysh",
+          "modules/python/text/module.verysh",
+          "modules/python/text/regex.verysh",
+          "modules/python/time.verysh",
+          "modules/system.verysh",
+          "platform.h",
+          "repl_posix.h",
+          "samples/autopku/main.verysh",
+          "samples/python/basics.verysh",
+          "samples/python/json_files.verysh",
+          "samples/python/openai_chat.verysh",
+          "samples/python/openai_config/.gitignore",
+          "samples/python/openai_config/main.verysh",
+          "samples/python/openai_stream.verysh",
+          "samples/python/openai_text.verysh",
+          "tests/library_services_check.py",
+          "tests/library_tree_check.ts",
+          "tests/packages_python_check.py",
+          "tests/prefix_root_check.ts",
+          "tests/repl_posix_check.py",
+          "tests/shared_runtime_check.py",
+          "tests/studio_portable_smoke.py",
+          "tests/transport_check.py",
+          "tests/verification/shared-runtime-final.json",
+          "tools/build_portable.py",
+          "tools/fetch_pku3b.py"
+        ],
+        "removed": [],
+        "modified": [
+          ".gitignore",
+          "CMakeLists.txt",
+          "README.md",
+          "THIRD_PARTY.md",
+          "build.ps1",
+          "compiler.cpp",
+          "compiler_service.cpp",
+          "docs.cpp",
+          "docs/NEXT_STAGE.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/public/verysh_syntax.wasm",
+          "editor/scripts/catalog.mjs",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/src/folders.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/generated/catalog.json",
+          "editor/src/language.ts",
+          "editor/src/main.ts",
+          "editor/src/projects.ts",
+          "editor/src/style.css",
+          "editor/src/ui.ts",
+          "interop/python_worker.py",
+          "language_docs.h",
+          "lib/cabi_support.h",
+          "lib/graphics/main.cpp",
+          "lib/io/channels.h",
+          "lib/io/console.h",
+          "lib/io/dll.h",
+          "lib/null/dll.h",
+          "lib/null/main.cpp",
+          "lib/support.h",
+          "lib/threads/main.cpp",
+          "lib/websocket2/main.cpp",
+          "main.cpp",
+          "module.cpp",
+          "module_link.h",
+          "modules/openai.verysh",
+          "modules/python.verysh",
+          "native.cpp",
+          "native.h",
+          "objects.cpp",
+          "package.cpp",
+          "package.h",
+          "plugin.h",
+          "prefix.cpp",
+          "process_rpc.h",
+          "repl.cpp",
+          "repl_editor.h",
+          "runtime_bridge.h",
+          "syntax/nodes.json",
+          "syntax/src/lib.rs",
+          "syntax_frontend.h",
+          "tools/package_studio.py",
+          "value_graph.h"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 71,
+          "removed": 0,
+          "modified": 61,
+          "identical": 209
+        }
+      }
+    },
+    {
+      "id": "R19",
+      "directory": "r19-62327e3f365d",
+      "root_tree": "62327e3f365d066a5341ee9f9aec440cca60c7c7",
+      "observed_object_mtime": "2026-10-23T11:58:21.387945+08:00",
+      "declared_studio_version": "0.7.0",
+      "declared_versions": {
+        "editor/package.json": "0.7.0",
+        "editor/src-tauri/tauri.conf.json": "0.7.0",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 343,
+      "referenced_blob_bytes": 2977740,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 52,
+        "removed": 250,
+        "modified": 124,
+        "identical": 167
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "tests/release_retention_check.ps1",
+          "tools/clean_releases.ps1"
+        ],
+        "removed": [],
+        "modified": [
+          "build.ps1",
+          "docs/RELEASE.md",
+          "tools/build_portable.py",
+          "tools/package_studio.py",
+          "tools/release_studio.ps1"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 2,
+          "removed": 0,
+          "modified": 5,
+          "identical": 336
+        }
+      }
+    },
+    {
+      "id": "R20",
+      "directory": "r20-9a6938b5b807",
+      "root_tree": "9a6938b5b807f38e33c9390e9d9950b450e0f360",
+      "observed_object_mtime": "2026-10-23T12:28:40.765807+08:00",
+      "declared_studio_version": "0.7.1",
+      "declared_versions": {
+        "editor/package.json": "0.7.1",
+        "editor/src-tauri/tauri.conf.json": "0.7.1",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 346,
+      "referenced_blob_bytes": 3014147,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 53,
+        "removed": 248,
+        "modified": 126,
+        "identical": 167
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/src-tauri/src/filesystem.rs",
+          "editor/src/explorer.ts",
+          "tests/studio_editing_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/main.ts",
+          "editor/src/program.ts",
+          "editor/src/style.css",
+          "editor/src/ui.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 3,
+          "removed": 0,
+          "modified": 16,
+          "identical": 327
+        }
+      }
+    },
+    {
+      "id": "R21",
+      "directory": "r21-d38edb73dda7",
+      "root_tree": "d38edb73dda7f74096128ca0b3fb11ec6b06593f",
+      "observed_object_mtime": "2026-10-23T12:40:21.204091+08:00",
+      "declared_studio_version": "0.7.1",
+      "declared_versions": {
+        "editor/package.json": "0.7.1",
+        "editor/src-tauri/tauri.conf.json": "0.7.1",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 346,
+      "referenced_blob_bytes": 3014384,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 53,
+        "removed": 248,
+        "modified": 126,
+        "identical": 167
+      },
+      "changes_from_previous_display_entry": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "docs/STUDIO.md",
+          "editor/src/ui.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "modified": 2,
+          "identical": 344
+        }
+      }
+    },
+    {
+      "id": "R22",
+      "directory": "r22-121348ea0c5f",
+      "root_tree": "121348ea0c5f59adf5a365027e974789773c401b",
+      "observed_object_mtime": "2026-10-23T13:32:05.608510+08:00",
+      "declared_studio_version": "0.7.2",
+      "declared_versions": {
+        "editor/package.json": "0.7.2",
+        "editor/src-tauri/tauri.conf.json": "0.7.2",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 349,
+      "referenced_blob_bytes": 3047944,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 54,
+        "removed": 246,
+        "modified": 127,
+        "identical": 168
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/licenses/trash-MIT.txt",
+          "editor/src/context_menu.ts",
+          "tests/studio_connection_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "THIRD_PARTY.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/src/filesystem.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/compact.ts",
+          "editor/src/explorer.ts",
+          "editor/src/main.ts",
+          "editor/src/program.ts",
+          "editor/src/style.css",
+          "tests/compact_blocks_check.ts",
+          "tests/library_tree_check.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 3,
+          "removed": 0,
+          "modified": 21,
+          "identical": 325
+        }
+      }
+    },
+    {
+      "id": "R23",
+      "directory": "r23-46a32d44cca4",
+      "root_tree": "46a32d44cca4268df1a81b1e39d5638ef54fbe34",
+      "observed_object_mtime": "2026-10-23T14:20:29.262546+08:00",
+      "declared_studio_version": "0.7.3",
+      "declared_versions": {
+        "editor/package.json": "0.7.3",
+        "editor/src-tauri/tauri.conf.json": "0.7.3",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 358,
+      "referenced_blob_bytes": 3091650,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 55,
+        "removed": 238,
+        "modified": 124,
+        "identical": 179
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/public/brand.svg",
+          "editor/src-tauri/icons/icon.svg",
+          "editor/src/block_help.ts",
+          "editor/src/generated/icons.json",
+          "editor/src/icons.ts",
+          "editor/src/recent.ts",
+          "editor/src/refactor.ts",
+          "tests/explorer_transfer_check.ts",
+          "tests/studio_transfer_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/index.html",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/public/licenses/Codicons-NOTICE.txt",
+          "editor/scripts/catalog.mjs",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/icons/icon.ico",
+          "editor/src-tauri/icons/icon.png",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/src/filesystem.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/dock.ts",
+          "editor/src/explorer.ts",
+          "editor/src/generated/catalog.json",
+          "editor/src/main.ts",
+          "editor/src/program.ts",
+          "editor/src/style.css",
+          "editor/src/ui.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 9,
+          "removed": 0,
+          "modified": 25,
+          "identical": 324
+        }
+      }
+    },
+    {
+      "id": "R24",
+      "directory": "r24-627e6f19dd43",
+      "root_tree": "627e6f19dd43a2b7eff7f87db9c3e5177a204918",
+      "observed_object_mtime": "2026-10-23T14:49:55.559096+08:00",
+      "declared_studio_version": "0.7.4",
+      "declared_versions": {
+        "editor/package.json": "0.7.4",
+        "editor/src-tauri/tauri.conf.json": "0.7.4",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 338,
+      "referenced_blob_bytes": 3081893,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 49,
+        "removed": 252,
+        "modified": 123,
+        "identical": 166
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/src/syntax_tree.ts",
+          "tests/tree_editor_check.ts"
+        ],
+        "removed": [
+          "editor/public/blockly/media/1x1.gif",
+          "editor/public/blockly/media/click.mp3",
+          "editor/public/blockly/media/delete-icon.svg",
+          "editor/public/blockly/media/delete.mp3",
+          "editor/public/blockly/media/disconnect.mp3",
+          "editor/public/blockly/media/dropdown-arrow.svg",
+          "editor/public/blockly/media/foldout-icon.svg",
+          "editor/public/blockly/media/handclosed.cur",
+          "editor/public/blockly/media/handdelete.cur",
+          "editor/public/blockly/media/handopen.cur",
+          "editor/public/blockly/media/pilcrow.png",
+          "editor/public/blockly/media/quote0.png",
+          "editor/public/blockly/media/quote1.png",
+          "editor/public/blockly/media/resize-handle.svg",
+          "editor/public/blockly/media/sprites.png",
+          "editor/public/blockly/media/sprites.svg",
+          "editor/src/block_help.ts",
+          "editor/src/compact.ts",
+          "editor/src/program.ts",
+          "tests/compact_blocks_check.ts",
+          "tests/studio_connection_check.ts",
+          "tests/studio_editing_check.ts"
+        ],
+        "modified": [
+          "README.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/scripts/catalog.mjs",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/context_menu.ts",
+          "editor/src/library.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css",
+          "tests/library_tree_check.ts",
+          "tests/prefix_root_check.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 2,
+          "removed": 22,
+          "modified": 20,
+          "identical": 316
+        }
+      }
+    },
+    {
+      "id": "R25",
+      "directory": "r25-79792344ad24",
+      "root_tree": "79792344ad243b937a4035afa225d871fe40c02b",
+      "observed_object_mtime": "2026-10-23T15:20:16.746432+08:00",
+      "declared_studio_version": "0.7.5",
+      "declared_versions": {
+        "editor/package.json": "0.7.5",
+        "editor/src-tauri/tauri.conf.json": "0.7.5",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 341,
+      "referenced_blob_bytes": 3115692,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 49,
+        "removed": 249,
+        "modified": 125,
+        "identical": 167
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/src/help_view.ts",
+          "samples/autopku/configure.verysh",
+          "tests/library_help_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/AUTOPKU.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/generated/catalog.json",
+          "editor/src/language.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css",
+          "modules/autopku/assignments.verysh",
+          "modules/autopku/courses.verysh",
+          "modules/autopku/module.verysh",
+          "modules/autopku/notices.verysh",
+          "modules/autopku/workflows.verysh",
+          "modules/python/json.verysh",
+          "samples/autopku/main.verysh",
+          "tools/package_studio.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 3,
+          "removed": 0,
+          "modified": 25,
+          "identical": 313
+        }
+      }
+    },
+    {
+      "id": "R26",
+      "directory": "r26-e1ecbf7d3342",
+      "root_tree": "e1ecbf7d3342f40d47da04780ea9c9f7759f12ee",
+      "observed_object_mtime": "2026-10-23T16:08:12.633825+08:00",
+      "declared_studio_version": "0.7.6",
+      "declared_versions": {
+        "editor/package.json": "0.7.6",
+        "editor/src-tauri/tauri.conf.json": "0.7.6",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 380,
+      "referenced_blob_bytes": 4805561,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 52,
+        "removed": 213,
+        "modified": 109,
+        "identical": 219
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/reference/README.md",
+          "docs/reference/core.md",
+          "docs/reference/generated/generated-python_math.md",
+          "docs/reference/generated/sample_cpp-module.md",
+          "docs/reference/modules/autopku/assignments.md",
+          "docs/reference/modules/autopku/courses.md",
+          "docs/reference/modules/autopku/module.md",
+          "docs/reference/modules/autopku/notices.md",
+          "docs/reference/modules/autopku/workflows.md",
+          "docs/reference/modules/gl.md",
+          "docs/reference/modules/glut.md",
+          "docs/reference/modules/openai.md",
+          "docs/reference/modules/python.md",
+          "docs/reference/modules/python/basic.md",
+          "docs/reference/modules/python/collections.md",
+          "docs/reference/modules/python/files.md",
+          "docs/reference/modules/python/json.md",
+          "docs/reference/modules/python/math.md",
+          "docs/reference/modules/python/module.md",
+          "docs/reference/modules/python/path.md",
+          "docs/reference/modules/python/random.md",
+          "docs/reference/modules/python/text/module.md",
+          "docs/reference/modules/python/text/regex.md",
+          "docs/reference/modules/python/time.md",
+          "docs/reference/modules/system.md",
+          "docs/reference/native/dailysystem.md",
+          "docs/reference/native/io.md",
+          "docs/reference/native/math.md",
+          "docs/reference/native/null.md",
+          "docs/reference/native/opengl3d.md",
+          "docs/reference/native/teasyx.md",
+          "docs/reference/native/threads.md",
+          "docs/reference/native/websocket2.md",
+          "docs/reference/runtime.md",
+          "editor/src/block_shape.ts",
+          "runtime.documentation.verysh",
+          "syntax/documentation.verysh",
+          "tests/documentation_check.ts",
+          "tools/export_docs.py"
+        ],
+        "removed": [],
+        "modified": [
+          "CMakeLists.txt",
+          "README.md",
+          "build.ps1",
+          "cmake/Posix.cmake",
+          "docs.cpp",
+          "docs.h",
+          "docs/LIBRARIES.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/scripts/catalog.mjs",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/generated/catalog.json",
+          "editor/src/help_view.ts",
+          "editor/src/language.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css",
+          "editor/src/syntax_tree.ts",
+          "generated/python_math.verysh",
+          "generated/sample_cpp/module.verysh",
+          "language_docs.h",
+          "lib/dailysystem/documentation.verysh",
+          "lib/io/documentation.verysh",
+          "lib/math/documentation.verysh",
+          "lib/null/documentation.verysh",
+          "lib/opengl3d/documentation.verysh",
+          "lib/teasyx/documentation.verysh",
+          "lib/threads/documentation.verysh",
+          "lib/websocket2/documentation.verysh",
+          "main.cpp",
+          "modules/autopku/assignments.verysh",
+          "modules/autopku/courses.verysh",
+          "modules/autopku/module.verysh",
+          "modules/autopku/notices.verysh",
+          "modules/autopku/workflows.verysh",
+          "modules/gl.verysh",
+          "modules/glut.verysh",
+          "modules/openai.verysh",
+          "modules/python.verysh",
+          "modules/python/basic.verysh",
+          "modules/python/collections.verysh",
+          "modules/python/files.verysh",
+          "modules/python/json.verysh",
+          "modules/python/math.verysh",
+          "modules/python/module.verysh",
+          "modules/python/path.verysh",
+          "modules/python/random.verysh",
+          "modules/python/text/module.verysh",
+          "modules/python/text/regex.verysh",
+          "modules/python/time.verysh",
+          "modules/system.verysh",
+          "native.cpp",
+          "prefix.cpp",
+          "tools/library_docs.py",
+          "tools/release_studio.ps1"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 39,
+          "removed": 0,
+          "modified": 63,
+          "identical": 278
+        }
+      }
+    },
+    {
+      "id": "R27",
+      "directory": "r27-7e028c392068",
+      "root_tree": "7e028c392068643206839611f8f7fe20dc373898",
+      "observed_object_mtime": "2026-10-23T17:33:39.424573+08:00",
+      "declared_studio_version": "0.7.7",
+      "declared_versions": {
+        "editor/package.json": "0.7.7",
+        "editor/src-tauri/tauri.conf.json": "0.7.7",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 383,
+      "referenced_blob_bytes": 4847558,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 53,
+        "removed": 211,
+        "modified": 110,
+        "identical": 220
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/src/canvas_drag.ts",
+          "editor/src/keyboard_scope.ts",
+          "tests/studio_interaction_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/block_shape.ts",
+          "editor/src/blocks.ts",
+          "editor/src/dock.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css",
+          "editor/src/syntax_tree.ts",
+          "tests/tree_editor_check.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 3,
+          "removed": 0,
+          "modified": 18,
+          "identical": 362
+        }
+      }
+    },
+    {
+      "id": "R28",
+      "directory": "r28-8c12b5650d47",
+      "root_tree": "8c12b5650d4713fbc1952e317440d12cb76fd81c",
+      "observed_object_mtime": "2026-10-23T18:03:16.870595+08:00",
+      "declared_studio_version": "0.7.8",
+      "declared_versions": {
+        "editor/package.json": "0.7.8",
+        "editor/src-tauri/tauri.conf.json": "0.7.8",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 401,
+      "referenced_blob_bytes": 4868939,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 51,
+        "removed": 191,
+        "modified": 107,
+        "identical": 243
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/licenses/Blockly-Apache-2.0.txt",
+          "editor/public/blockly/media/1x1.gif",
+          "editor/public/blockly/media/click.mp3",
+          "editor/public/blockly/media/delete-icon.svg",
+          "editor/public/blockly/media/delete.mp3",
+          "editor/public/blockly/media/disconnect.mp3",
+          "editor/public/blockly/media/dropdown-arrow.svg",
+          "editor/public/blockly/media/foldout-icon.svg",
+          "editor/public/blockly/media/handclosed.cur",
+          "editor/public/blockly/media/handdelete.cur",
+          "editor/public/blockly/media/handopen.cur",
+          "editor/public/blockly/media/pilcrow.png",
+          "editor/public/blockly/media/quote0.png",
+          "editor/public/blockly/media/quote1.png",
+          "editor/public/blockly/media/resize-handle.svg",
+          "editor/public/blockly/media/sprites.png",
+          "editor/public/blockly/media/sprites.svg",
+          "editor/public/licenses/Blockly-Apache-2.0.txt",
+          "editor/src/blockly_tree.ts",
+          "tests/blockly_browser_check.ts"
+        ],
+        "removed": [
+          "editor/src/block_shape.ts",
+          "editor/src/canvas_drag.ts"
+        ],
+        "modified": [
+          "THIRD_PARTY.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/scripts/catalog.mjs",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/keyboard_scope.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css",
+          "tests/documentation_check.ts",
+          "tests/studio_interaction_check.ts",
+          "tests/tree_editor_check.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 20,
+          "removed": 2,
+          "modified": 20,
+          "identical": 361
+        }
+      }
+    },
+    {
+      "id": "R29",
+      "directory": "r29-3a039df0e72e",
+      "root_tree": "3a039df0e72e74c0dc8c66f8af95c010894e8fe8",
+      "observed_object_mtime": "2026-10-23T18:42:17.697593+08:00",
+      "declared_studio_version": "0.7.9",
+      "declared_versions": {
+        "editor/package.json": "0.7.9",
+        "editor/src-tauri/tauri.conf.json": "0.7.9",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 402,
+      "referenced_blob_bytes": 4879437,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 51,
+        "removed": 190,
+        "modified": 107,
+        "identical": 244
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "tests/blockly_compact_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blockly_tree.ts",
+          "editor/src/blocks.ts",
+          "editor/src/main.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 1,
+          "removed": 0,
+          "modified": 14,
+          "identical": 387
+        }
+      }
+    },
+    {
+      "id": "R30",
+      "directory": "r30-63e079e14c8a",
+      "root_tree": "63e079e14c8ab619bb680f7fcd9a6c9e9b0d67b7",
+      "observed_object_mtime": "2026-10-23T18:51:56.637230+08:00",
+      "declared_studio_version": "0.7.10",
+      "declared_versions": {
+        "editor/package.json": "0.7.10",
+        "editor/src-tauri/tauri.conf.json": "0.7.10",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 403,
+      "referenced_blob_bytes": 4885040,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 51,
+        "removed": 189,
+        "modified": 105,
+        "identical": 247
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "tests/string_palette_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/language.ts",
+          "editor/src/library.ts",
+          "syntax/nodes.json"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 1,
+          "removed": 0,
+          "modified": 15,
+          "identical": 387
+        }
+      }
+    },
+    {
+      "id": "R31",
+      "directory": "r31-14f168074b2e",
+      "root_tree": "14f168074b2eb105c28615ebcfc4bdd86df3ba56",
+      "observed_object_mtime": "2026-10-23T19:33:07.801174+08:00",
+      "declared_studio_version": "0.7.11",
+      "declared_versions": {
+        "editor/package.json": "0.7.11",
+        "editor/src-tauri/tauri.conf.json": "0.7.11",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 407,
+      "referenced_blob_bytes": 4920736,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 51,
+        "removed": 185,
+        "modified": 102,
+        "identical": 254
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/src/symbol_edits.ts",
+          "editor/src/symbol_field.ts",
+          "tests/symbol_choices_check.ts",
+          "tests/symbol_field_browser_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/scripts/catalog.mjs",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blockly_tree.ts",
+          "editor/src/blocks.ts",
+          "editor/src/generated/icons.json",
+          "editor/src/icons.ts",
+          "editor/src/language.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 4,
+          "removed": 0,
+          "modified": 19,
+          "identical": 384
+        }
+      }
+    },
+    {
+      "id": "R32",
+      "directory": "r32-ebdc307d5694",
+      "root_tree": "ebdc307d569411eefc27a74c5d068cc91214b5a2",
+      "observed_object_mtime": "2026-10-23T20:39:37.856850+08:00",
+      "declared_studio_version": "0.7.11",
+      "declared_versions": {
+        "editor/package.json": "0.7.11",
+        "editor/src-tauri/tauri.conf.json": "0.7.11",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 411,
+      "referenced_blob_bytes": 4932584,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 51,
+        "removed": 181,
+        "modified": 89,
+        "identical": 271
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "interop/autopku/runtime.json",
+          "samples/autopku/login.verysh",
+          "tests/autopku_managed_check.py",
+          "tools/package_autopku.py"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/AUTOPKU.md",
+          "docs/reference/modules/autopku/assignments.md",
+          "docs/reference/modules/autopku/courses.md",
+          "docs/reference/modules/autopku/module.md",
+          "docs/reference/modules/autopku/notices.md",
+          "editor/src/projects.ts",
+          "interop/autopku/package.json",
+          "interop/autopku_bridge.py",
+          "modules/autopku/assignments.verysh",
+          "modules/autopku/courses.verysh",
+          "modules/autopku/module.verysh",
+          "modules/autopku/notices.verysh",
+          "samples/autopku/configure.verysh",
+          "samples/autopku/main.verysh",
+          "tests/library_services_check.py",
+          "tools/fetch_pku3b.py",
+          "tools/package_studio.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 4,
+          "removed": 0,
+          "modified": 17,
+          "identical": 390
+        }
+      }
+    },
+    {
+      "id": "R33",
+      "directory": "r33-7ed2260682e4",
+      "root_tree": "7ed2260682e4fbb033b69bfb8f5dc64f5362d98b",
+      "observed_object_mtime": "2026-10-23T20:41:35.604782+08:00",
+      "declared_studio_version": "0.7.11",
+      "declared_versions": {
+        "editor/package.json": "0.7.11",
+        "editor/src-tauri/tauri.conf.json": "0.7.11",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 412,
+      "referenced_blob_bytes": 4934060,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 51,
+        "removed": 180,
+        "modified": 88,
+        "identical": 273
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "tools/stage_autopku.py"
+        ],
+        "removed": [],
+        "modified": [
+          "tools/package_autopku.py",
+          "tools/release_studio.ps1"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 1,
+          "removed": 0,
+          "modified": 2,
+          "identical": 409
+        }
+      }
+    },
+    {
+      "id": "R34",
+      "directory": "r34-fdc7a1a6c11e",
+      "root_tree": "fdc7a1a6c11e3116e138a5edd8e88f440310c8d0",
+      "observed_object_mtime": "2026-10-23T20:52:02.625302+08:00",
+      "declared_studio_version": "0.7.12",
+      "declared_versions": {
+        "editor/package.json": "0.7.12",
+        "editor/src-tauri/tauri.conf.json": "0.7.12",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 412,
+      "referenced_blob_bytes": 4936047,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 51,
+        "removed": 180,
+        "modified": 85,
+        "identical": 276
+      },
+      "changes_from_previous_display_entry": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "docs/reference/modules/autopku/module.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/generated/catalog.json",
+          "modules/autopku/module.verysh",
+          "tools/stage_autopku.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "modified": 15,
+          "identical": 397
+        }
+      }
+    },
+    {
+      "id": "R35",
+      "directory": "r35-db0fa0cd6f07",
+      "root_tree": "db0fa0cd6f076686b47567d6e93bec32d67768fc",
+      "observed_object_mtime": "2026-10-23T23:19:08.990494+08:00",
+      "declared_studio_version": "0.7.13",
+      "declared_versions": {
+        "editor/package.json": "0.7.13",
+        "editor/src-tauri/tauri.conf.json": "0.7.13",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 419,
+      "referenced_blob_bytes": 4978949,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 51,
+        "removed": 173,
+        "modified": 86,
+        "identical": 282
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "editor/src/format_checks.ts",
+          "lib/io/format.h",
+          "samples/io_format.verysh",
+          "tests/io_format_blocks_check.ts",
+          "tests/io_format_cases.json",
+          "tests/io_format_check.py",
+          "tests/io_format_editor_check.ts"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "docs/reference/native/io.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/scripts/catalog.mjs",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/generated/catalog.json",
+          "editor/src/language.ts",
+          "lib/io/documentation.verysh",
+          "lib/io/main.cpp"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 7,
+          "removed": 0,
+          "modified": 17,
+          "identical": 395
+        }
+      }
+    },
+    {
+      "id": "R36",
+      "directory": "r36-91800e94eb94",
+      "root_tree": "91800e94eb94d75374c75cff8345ed6a148774cd",
+      "observed_object_mtime": "2026-10-24T00:08:24.816157+08:00",
+      "declared_studio_version": "0.7.14",
+      "declared_versions": {
+        "editor/package.json": "0.7.14",
+        "editor/src-tauri/tauri.conf.json": "0.7.14",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 427,
+      "referenced_blob_bytes": 5023014,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 52,
+        "removed": 166,
+        "modified": 86,
+        "identical": 289
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "debug_runtime.h",
+          "docs/DEBUGGER.md",
+          "editor/src-tauri/src/debugger.rs",
+          "editor/src/debugger.ts",
+          "editor/src/raw.d.ts",
+          "samples/debugger/main.verysh",
+          "tests/debugger_backend_check.py",
+          "tests/debugger_check.py"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/main.ts",
+          "editor/src/style.css",
+          "editor/src/ui.ts",
+          "main.cpp",
+          "native.cpp",
+          "native.h",
+          "prefix.cpp",
+          "runtime_extensions.h",
+          "verysh.h"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 8,
+          "removed": 0,
+          "modified": 21,
+          "identical": 398
+        }
+      }
+    },
+    {
+      "id": "R37",
+      "directory": "r37-a249c3728793",
+      "root_tree": "a249c37287935d3d9d55d2102988763e87148dea",
+      "observed_object_mtime": "2026-10-24T00:29:15.934379+08:00",
+      "declared_studio_version": "0.7.15",
+      "declared_versions": {
+        "editor/package.json": "0.7.15",
+        "editor/src-tauri/tauri.conf.json": "0.7.15",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 430,
+      "referenced_blob_bytes": 5038651,
+      "source_layout": "flat C++ sources",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 52,
+        "removed": 163,
+        "modified": 86,
+        "identical": 292
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/OPTIMIZATION_PLAN.md",
+          "editor/src-tauri/src/association.rs",
+          "editor/src-tauri/src/open_file.rs"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/src/main.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/main.ts",
+          "editor/src/ui.ts"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 3,
+          "removed": 0,
+          "modified": 14,
+          "identical": 413
+        }
+      }
+    },
+    {
+      "id": "R38",
+      "directory": "r38-97d6111fa9b4",
+      "root_tree": "97d6111fa9b488c33418291b87bcc0132bd44aa0",
+      "observed_object_mtime": "2026-10-24T15:02:54.048465+08:00",
+      "declared_studio_version": "0.7.16",
+      "declared_versions": {
+        "editor/package.json": "0.7.16",
+        "editor/src-tauri/tauri.conf.json": "0.7.16",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 424,
+      "referenced_blob_bytes": 5026417,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 1,
+        "removed": 118,
+        "modified": 43,
+        "identical": 380
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "cmake/Libraries.cmake",
+          "docs/ANALYSIS_AND_RENAME.md",
+          "docs/PERFORMANCE.md",
+          "docs/RECOVERY.md",
+          "editor/legacy/VeryShG.dev",
+          "editor/src/analysis_cache.ts",
+          "editor/src/semantics.ts",
+          "include/abi.h",
+          "include/io_abi.h",
+          "include/platform.h",
+          "include/plugin.h",
+          "resources/runtime.rc",
+          "resources/verysh.manifest",
+          "samples/analysis/main.verysh",
+          "samples/analysis/math.verysh",
+          "src/compiler.cpp",
+          "src/compiler_service.cpp",
+          "src/debug_runtime.h",
+          "src/docs.cpp",
+          "src/docs.h",
+          "src/ir.h",
+          "src/lex.h",
+          "src/machine.h",
+          "src/main.cpp",
+          "src/module.cpp",
+          "src/module_link.h",
+          "src/native.cpp",
+          "src/native.h",
+          "src/objects.cpp",
+          "src/objects.h",
+          "src/package.cpp",
+          "src/package.h",
+          "src/prefix.cpp",
+          "src/process_rpc.h",
+          "src/repl.cpp",
+          "src/repl_editor.h",
+          "src/repl_posix.h",
+          "src/runtime_bridge.h",
+          "src/runtime_extensions.h",
+          "src/syntax_frontend.h",
+          "src/value_graph.h",
+          "src/verysh.h",
+          "syntax/runtime.documentation.verysh",
+          "tests/benchmark.py",
+          "tests/shared_analysis_check.ts"
+        ],
+        "removed": [
+          "PERFORMANCE.md",
+          "RECOVERY.md",
+          "VeryShG.dev",
+          "abi.h",
+          "compiler.cpp",
+          "compiler_service.cpp",
+          "debug_runtime.h",
+          "docs.cpp",
+          "docs.h",
+          "docs/reference/modules/python.md",
+          "generated/sample_cpp/CMakeLists.txt",
+          "interop/requirements.lock",
+          "io_abi.h",
+          "ir.h",
+          "language_docs.h",
+          "lex.h",
+          "lib/dailysystem/Makefile.win",
+          "lib/io/Makefile.win",
+          "lib/math/Makefile.win",
+          "lib/null/Makefile.win",
+          "lib/opengl3d/Makefile.win",
+          "lib/teasyx/Makefile.win",
+          "lib/threads/Makefile.win",
+          "lib/websocket2/Makefile.win",
+          "machine.h",
+          "main.cpp",
+          "module.cpp",
+          "module_link.h",
+          "modules/python.verysh",
+          "native.cpp",
+          "native.h",
+          "objects.cpp",
+          "objects.h",
+          "package.cpp",
+          "package.h",
+          "platform.h",
+          "plugin.h",
+          "prefix.cpp",
+          "process_rpc.h",
+          "repl.cpp",
+          "repl_editor.h",
+          "repl_posix.h",
+          "runtime.documentation.verysh",
+          "runtime.rc",
+          "runtime_bridge.h",
+          "runtime_extensions.h",
+          "samples/openai_chat.verysh",
+          "syntax_frontend.h",
+          "value_graph.h",
+          "verysh.h",
+          "verysh.manifest"
+        ],
+        "modified": [
+          "CMakeLists.txt",
+          "README.md",
+          "build.ps1",
+          "cmake/Posix.cmake",
+          "docs/CROSS_PLATFORM.md",
+          "docs/LIBRARIES.md",
+          "docs/NETWORKING.md",
+          "docs/NEXT_STAGE.md",
+          "docs/OPTIMIZATION_PLAN.md",
+          "docs/PLUGINS.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "docs/reference/README.md",
+          "docs/reference/runtime.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/scripts/catalog.mjs",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/blocks.ts",
+          "editor/src/explorer.ts",
+          "editor/src/format_checks.ts",
+          "editor/src/generated/catalog.json",
+          "editor/src/language.ts",
+          "editor/src/main.ts",
+          "editor/src/model.ts",
+          "editor/src/style.css",
+          "editor/src/ui.ts",
+          "generated/sample_cpp/bindings.json",
+          "interop/python_worker.py",
+          "lib/cabi_support.h",
+          "lib/dailysystem/dailysystem.dev",
+          "lib/dailysystem/dll.h",
+          "lib/io/channels.h",
+          "lib/io/console.h",
+          "lib/io/dll.h",
+          "lib/io/format.h",
+          "lib/io/io.dev",
+          "lib/io/main.cpp",
+          "lib/math/dll.h",
+          "lib/math/math.dev",
+          "lib/null/dll.h",
+          "lib/null/null.dev",
+          "lib/support.h",
+          "lib/teasyx/bridge.h",
+          "lib/teasyx/teasyx.dev",
+          "modules/python/basic.verysh",
+          "samples/python_bindings.verysh",
+          "samples/tanks/play.ps1",
+          "tests/check.py",
+          "tests/editor_check.ts",
+          "tests/fixtures/dependent.cpp",
+          "tests/fixtures/lifecycle.cpp",
+          "tests/fixtures/ref_plugin.cpp",
+          "tests/fixtures/script_module_host.cpp",
+          "tests/historical/benchmark.py",
+          "tests/historical/check.py",
+          "tests/historical/io_easyx_check.py",
+          "tests/historical/native_check.py",
+          "tests/historical/object_library_check.py",
+          "tests/historical/prefix_network_check.py",
+          "tests/historical/repl_check.py",
+          "tests/next_stage_check.py",
+          "tests/packages_python_check.py",
+          "tests/python_bridge_check.py",
+          "tests/repl_check.py",
+          "tests/tanks_check.py",
+          "tools/bind_cpp.py",
+          "tools/build_portable.py",
+          "tools/build_tanks.ps1",
+          "tools/export_docs.py",
+          "tools/library_docs.py",
+          "tools/package_studio.py"
+        ],
+        "same_blob_at_new_path": [
+          {
+            "from": "VeryShG.dev",
+            "to": "editor/legacy/VeryShG.dev",
+            "blob": "f8555846ab9aaeabf827b8e2a6a5bce7f3d4b649"
+          },
+          {
+            "from": "abi.h",
+            "to": "include/abi.h",
+            "blob": "fa812c5e2a323c39394300eaef5808161195831f"
+          },
+          {
+            "from": "io_abi.h",
+            "to": "include/io_abi.h",
+            "blob": "e53fce606b1a8a95628afd0e53bfc5c9388b99b6"
+          },
+          {
+            "from": "platform.h",
+            "to": "include/platform.h",
+            "blob": "681e9ee53b960156a5988343ba524064cc2944ad"
+          },
+          {
+            "from": "runtime.rc",
+            "to": "resources/runtime.rc",
+            "blob": "a06ea7c2bdaf1a6c70da464a4df20ed6d61ffc70"
+          },
+          {
+            "from": "verysh.manifest",
+            "to": "resources/verysh.manifest",
+            "blob": "e19057656be108b8dec1b25ed9ba0b4935a51d8d"
+          },
+          {
+            "from": "docs.h",
+            "to": "src/docs.h",
+            "blob": "062d710cc91f57cdef2a3688022d71e7b3ab6463"
+          },
+          {
+            "from": "ir.h",
+            "to": "src/ir.h",
+            "blob": "6ab5101cbd3e9b0a81b69626d9a0b30ee9853051"
+          },
+          {
+            "from": "lex.h",
+            "to": "src/lex.h",
+            "blob": "bba8c1082999bc55895af065258c39aabda92386"
+          },
+          {
+            "from": "machine.h",
+            "to": "src/machine.h",
+            "blob": "2a85893be9a3e8423215244f015fd086c6dbb8df"
+          },
+          {
+            "from": "module_link.h",
+            "to": "src/module_link.h",
+            "blob": "25029e00d69f0f483c09082f70d752992724e86d"
+          },
+          {
+            "from": "package.cpp",
+            "to": "src/package.cpp",
+            "blob": "250aa4c56f48671110a4a4a26b1aba64846fd969"
+          },
+          {
+            "from": "prefix.cpp",
+            "to": "src/prefix.cpp",
+            "blob": "5a22d821be126a3c0beedac7c83127f94c4761c7"
+          },
+          {
+            "from": "repl.cpp",
+            "to": "src/repl.cpp",
+            "blob": "3e04d1e3aa1fec7b6165ba212f7c51f42779e53b"
+          },
+          {
+            "from": "repl_posix.h",
+            "to": "src/repl_posix.h",
+            "blob": "b07394e27ff9b659d879364d1eba35708a710cc9"
+          },
+          {
+            "from": "runtime.documentation.verysh",
+            "to": "syntax/runtime.documentation.verysh",
+            "blob": "7bdeebe888b3ca43776d1e26bb14425a6bfa7191"
+          }
+        ],
+        "counts": {
+          "added": 45,
+          "removed": 51,
+          "modified": 78,
+          "identical": 301
+        }
+      }
+    },
+    {
+      "id": "R39",
+      "directory": "r39-0411582e4b56",
+      "root_tree": "0411582e4b56436c91db6d539890064aa98ab4b2",
+      "observed_object_mtime": "2026-10-24T19:29:39.787496+08:00",
+      "declared_studio_version": "0.7.17",
+      "declared_versions": {
+        "editor/package.json": "0.7.17",
+        "editor/src-tauri/tauri.conf.json": "0.7.17",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 427,
+      "referenced_blob_bytes": 5043042,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 1,
+        "removed": 115,
+        "modified": 42,
+        "identical": 384
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "samples/struct_copy.verysh",
+          "tests/struct_copy_check.py",
+          "tests/struct_copy_perf.py"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/OBJECTS.md",
+          "docs/PERFORMANCE.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "src/main.cpp",
+          "src/objects.cpp",
+          "src/verysh.h"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 3,
+          "removed": 0,
+          "modified": 16,
+          "identical": 408
+        }
+      }
+    },
+    {
+      "id": "R40",
+      "directory": "r40-0d2353614a52",
+      "root_tree": "0d2353614a5214891395683791fd6b008de8a87a",
+      "observed_object_mtime": "2026-10-25T00:04:13.845386+08:00",
+      "declared_studio_version": "0.7.17",
+      "declared_versions": {
+        "editor/package.json": "0.7.17",
+        "editor/src-tauri/tauri.conf.json": "0.7.17",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 431,
+      "referenced_blob_bytes": 5093382,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 1,
+        "removed": 111,
+        "modified": 44,
+        "identical": 386
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "src/numeric_integer_machine.h",
+          "src/numeric_tier.h",
+          "tests/javascript_benchmark.py",
+          "tests/numeric_tier_check.py"
+        ],
+        "removed": [],
+        "modified": [
+          "src/native.cpp"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 4,
+          "removed": 0,
+          "modified": 1,
+          "identical": 426
+        }
+      }
+    },
+    {
+      "id": "R41",
+      "directory": "r41-17a084dee3fa",
+      "root_tree": "17a084dee3fa7bdca4e418812e037d92f6cedf4f",
+      "observed_object_mtime": "2026-10-25T00:29:33.952015+08:00",
+      "declared_studio_version": "0.7.18",
+      "declared_versions": {
+        "editor/package.json": "0.7.18",
+        "editor/src-tauri/tauri.conf.json": "0.7.18",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 434,
+      "referenced_blob_bytes": 5151702,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 1,
+        "removed": 108,
+        "modified": 43,
+        "identical": 390
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/NUMERIC_TIER.md",
+          "docs/benchmarks/javascript-2026-10-25.json",
+          "samples/numeric_tier.verysh"
+        ],
+        "removed": [],
+        "modified": [
+          "docs/OPTIMIZATION_PLAN.md",
+          "docs/PERFORMANCE.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "src/native.cpp",
+          "src/numeric_tier.h",
+          "tests/numeric_tier_check.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 3,
+          "removed": 0,
+          "modified": 16,
+          "identical": 415
+        }
+      }
+    },
+    {
+      "id": "R42",
+      "directory": "r42-15f13749c186",
+      "root_tree": "15f13749c1866f748ff629aaae0935508dce97a1",
+      "observed_object_mtime": "2026-10-25T02:02:46.741399+08:00",
+      "declared_studio_version": "0.7.19",
+      "declared_versions": {
+        "editor/package.json": "0.7.19",
+        "editor/src-tauri/tauri.conf.json": "0.7.19",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 465,
+      "referenced_blob_bytes": 5830909,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 1,
+        "removed": 77,
+        "modified": 47,
+        "identical": 417
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/BENCHMARKS_GAME.md",
+          "docs/ESCAPE_ANALYSIS.md",
+          "docs/benchmarks-game-2026-10-25.json",
+          "docs/benchmarks-game.png",
+          "docs/benchmarks-game.svg",
+          "samples/local_allocations.verysh",
+          "src/escape_analysis.h",
+          "tests/benchgame/fixtures/LICENSE.html",
+          "tests/benchgame/fixtures/binarytrees-output.txt",
+          "tests/benchgame/fixtures/fannkuchredux-output.txt",
+          "tests/benchgame/fixtures/fasta-output.txt",
+          "tests/benchgame/fixtures/knucleotide-input.txt",
+          "tests/benchgame/fixtures/knucleotide-output.txt",
+          "tests/benchgame/fixtures/mandelbrot-output.txt",
+          "tests/benchgame/fixtures/nbody-output.txt",
+          "tests/benchgame/fixtures/pidigits-output.txt",
+          "tests/benchgame/fixtures/regexredux-input.txt",
+          "tests/benchgame/fixtures/regexredux-output.txt",
+          "tests/benchgame/fixtures/revcomp-input.txt",
+          "tests/benchgame/fixtures/revcomp-output.txt",
+          "tests/benchgame/fixtures/sources.json",
+          "tests/benchgame/fixtures/spectralnorm-output.txt",
+          "tests/benchgame/generate.py",
+          "tests/benchgame/kernels.py",
+          "tests/benchgame/plot.py",
+          "tests/benchgame/process_metrics.py",
+          "tests/benchgame/support.cpp",
+          "tests/benchgame/support.h",
+          "tests/benchgame/verify.py",
+          "tests/benchmarks_game.py",
+          "tests/escape_analysis_check.py"
+        ],
+        "removed": [],
+        "modified": [
+          "THIRD_PARTY.md",
+          "docs/OPTIMIZATION_PLAN.md",
+          "docs/PERFORMANCE.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/VALIDATION.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "include/io_abi.h",
+          "src/native.cpp",
+          "src/objects.cpp",
+          "src/objects.h",
+          "src/runtime_extensions.h",
+          "src/verysh.h",
+          "tests/io_format_check.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 31,
+          "removed": 0,
+          "modified": 21,
+          "identical": 413
+        }
+      }
+    },
+    {
+      "id": "R43",
+      "directory": "r43-2f5b68fcc374",
+      "root_tree": "2f5b68fcc374617de79e3a9c81b45948a244182d",
+      "observed_object_mtime": "2026-10-25T16:02:39.798810+08:00",
+      "declared_studio_version": "0.7.19",
+      "declared_versions": {
+        "editor/package.json": "0.7.19",
+        "editor/src-tauri/tauri.conf.json": "0.7.19",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 475,
+      "referenced_blob_bytes": 5928677,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 2,
+        "removed": 68,
+        "modified": 44,
+        "identical": 429
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "5e5bd32038d2e70d1621a965cdb5e5967d3e5fb8f3ac5b4514365b3cbc239799.exp",
+          "cmake/Regex.cmake",
+          "include/gc_trace.h",
+          "include/native_kernel_abi.h",
+          "include/native_kernel_runtime.h",
+          "include/regex_engine.h",
+          "src/native_cpp_build.h",
+          "src/native_cpp_tier.h",
+          "tools/fetch_pcre2.py",
+          "tools/native_codegen.py"
+        ],
+        "removed": [],
+        "modified": [
+          ".gitignore",
+          "CMakeLists.txt",
+          "cmake/Posix.cmake",
+          "include/plugin.h",
+          "lib/io/main.cpp",
+          "lib/math/main.cpp",
+          "src/compiler.cpp",
+          "src/main.cpp",
+          "src/native.cpp",
+          "src/numeric_tier.h",
+          "src/objects.cpp",
+          "src/objects.h",
+          "src/runtime_extensions.h",
+          "src/verysh.h",
+          "tests/benchgame/support.cpp",
+          "tests/benchgame/support.h"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 10,
+          "removed": 0,
+          "modified": 16,
+          "identical": 449
+        }
+      }
+    },
+    {
+      "id": "R44",
+      "directory": "r44-6be7d364fcde",
+      "root_tree": "6be7d364fcde1616be3aaed70189337a5540fe34",
+      "observed_object_mtime": "2026-10-25T22:55:10.741132+08:00",
+      "declared_studio_version": "0.7.20",
+      "declared_versions": {
+        "editor/package.json": "0.7.20",
+        "editor/src-tauri/tauri.conf.json": "0.7.20",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 483,
+      "referenced_blob_bytes": 6527525,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 2,
+        "removed": 60,
+        "modified": 25,
+        "identical": 456
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/NATIVE_TIER.md",
+          "docs/benchmarks/native-2026-10-25.json",
+          "docs/licenses/PCRE2-10.49.md",
+          "samples/native_tier.verysh",
+          "tests/native_cpp_check.py",
+          "tests/native_thread_guard_check.py",
+          "tests/performance_check.py",
+          "tests/regex_check.py"
+        ],
+        "removed": [],
+        "modified": [
+          "THIRD_PARTY.md",
+          "cmake/Posix.cmake",
+          "cmake/Regex.cmake",
+          "docs/OPTIMIZATION_PLAN.md",
+          "docs/PERFORMANCE.md",
+          "docs/RELEASE.md",
+          "docs/STUDIO.md",
+          "docs/reference/runtime.md",
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/generated/catalog.json",
+          "include/io_abi.h",
+          "include/native_kernel_runtime.h",
+          "include/regex_engine.h",
+          "src/native.cpp",
+          "src/native_cpp_build.h",
+          "src/native_cpp_tier.h",
+          "src/objects.cpp",
+          "src/runtime_extensions.h",
+          "syntax/runtime.documentation.verysh",
+          "tests/benchgame/support.cpp",
+          "tests/benchmarks_game.py",
+          "tools/fetch_pcre2.py",
+          "tools/native_codegen.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 8,
+          "removed": 0,
+          "modified": 28,
+          "identical": 447
+        }
+      }
+    },
+    {
+      "id": "R45",
+      "directory": "r45-8b5532e5b7d7",
+      "root_tree": "8b5532e5b7d7f4c34bde84babbdc94216f14d672",
+      "observed_object_mtime": "2026-10-25T23:09:36.050824+08:00",
+      "declared_studio_version": "0.7.20",
+      "declared_versions": {
+        "editor/package.json": "0.7.20",
+        "editor/src-tauri/tauri.conf.json": "0.7.20",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 487,
+      "referenced_blob_bytes": 6804560,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 2,
+        "removed": 56,
+        "modified": 19,
+        "identical": 466
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/NATIVE_PERFORMANCE.md",
+          "docs/benchmarks/native-2026-10-25.png",
+          "docs/benchmarks/native-2026-10-25.svg",
+          "docs/benchmarks/runtime-checks-2026-10-25.json"
+        ],
+        "removed": [],
+        "modified": [
+          "build.ps1",
+          "docs/BENCHMARKS_GAME.md",
+          "docs/NATIVE_TIER.md",
+          "docs/VALIDATION.md",
+          "docs/benchmarks/native-2026-10-25.json",
+          "tests/benchgame/plot.py",
+          "tests/performance_check.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 4,
+          "removed": 0,
+          "modified": 7,
+          "identical": 476
+        }
+      }
+    },
+    {
+      "id": "R46",
+      "directory": "r46-51bcecb4ae7f",
+      "root_tree": "51bcecb4ae7f3b186638b4062681e94d69f436ee",
+      "observed_object_mtime": "2026-10-25T23:22:14.795665+08:00",
+      "declared_studio_version": "0.7.20",
+      "declared_versions": {
+        "editor/package.json": "0.7.20",
+        "editor/src-tauri/tauri.conf.json": "0.7.20",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 537,
+      "referenced_blob_bytes": 22315960,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 2,
+        "removed": 6,
+        "modified": 64,
+        "identical": 471
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "docs/benchmarks/distributions/README.md",
+          "docs/benchmarks/distributions/all-charts.pdf",
+          "docs/benchmarks/distributions/assess_allocations.png",
+          "docs/benchmarks/distributions/assess_allocations.svg",
+          "docs/benchmarks/distributions/assess_body_ms.png",
+          "docs/benchmarks/distributions/assess_body_ms.svg",
+          "docs/benchmarks/distributions/assess_cpu_ms.png",
+          "docs/benchmarks/distributions/assess_cpu_ms.svg",
+          "docs/benchmarks/distributions/assess_peak_job_committed_bytes.png",
+          "docs/benchmarks/distributions/assess_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/assess_processes.png",
+          "docs/benchmarks/distributions/assess_processes.svg",
+          "docs/benchmarks/distributions/assess_wall_ms.png",
+          "docs/benchmarks/distributions/assess_wall_ms.svg",
+          "docs/benchmarks/distributions/cold.png",
+          "docs/benchmarks/distributions/cold.svg",
+          "docs/benchmarks/distributions/index.html",
+          "docs/benchmarks/distributions/metadata.json",
+          "docs/benchmarks/distributions/overview.png",
+          "docs/benchmarks/distributions/overview.svg",
+          "docs/benchmarks/distributions/plotly-LICENSE.txt",
+          "docs/benchmarks/distributions/plotly.min.js",
+          "docs/benchmarks/distributions/samples.csv",
+          "docs/benchmarks/distributions/summary.csv",
+          "docs/benchmarks/distributions/throughput_allocations.png",
+          "docs/benchmarks/distributions/throughput_allocations.svg",
+          "docs/benchmarks/distributions/throughput_body_ms.png",
+          "docs/benchmarks/distributions/throughput_body_ms.svg",
+          "docs/benchmarks/distributions/throughput_cpu_ms.png",
+          "docs/benchmarks/distributions/throughput_cpu_ms.svg",
+          "docs/benchmarks/distributions/throughput_peak_job_committed_bytes.png",
+          "docs/benchmarks/distributions/throughput_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/throughput_processes.png",
+          "docs/benchmarks/distributions/throughput_processes.svg",
+          "docs/benchmarks/distributions/throughput_wall_ms.png",
+          "docs/benchmarks/distributions/throughput_wall_ms.svg",
+          "docs/benchmarks/distributions/verify_allocations.png",
+          "docs/benchmarks/distributions/verify_allocations.svg",
+          "docs/benchmarks/distributions/verify_body_ms.png",
+          "docs/benchmarks/distributions/verify_body_ms.svg",
+          "docs/benchmarks/distributions/verify_cpu_ms.png",
+          "docs/benchmarks/distributions/verify_cpu_ms.svg",
+          "docs/benchmarks/distributions/verify_peak_job_committed_bytes.png",
+          "docs/benchmarks/distributions/verify_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/verify_processes.png",
+          "docs/benchmarks/distributions/verify_processes.svg",
+          "docs/benchmarks/distributions/verify_wall_ms.png",
+          "docs/benchmarks/distributions/verify_wall_ms.svg",
+          "tools/benchmark_distributions.html",
+          "tools/plot_benchmark_distributions.py"
+        ],
+        "removed": [],
+        "modified": [],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 50,
+          "removed": 0,
+          "modified": 0,
+          "identical": 487
+        }
+      }
+    },
+    {
+      "id": "R47",
+      "directory": "r47-ac8c3c6da3d3",
+      "root_tree": "ac8c3c6da3d3612f0f1dbb2c5f011a80f3d6de88",
+      "observed_object_mtime": "2026-10-25T23:31:41.660618+08:00",
+      "declared_studio_version": "0.7.20",
+      "declared_versions": {
+        "editor/package.json": "0.7.20",
+        "editor/src-tauri/tauri.conf.json": "0.7.20",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 537,
+      "referenced_blob_bytes": 22148785,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 2,
+        "removed": 6,
+        "modified": 63,
+        "identical": 472
+      },
+      "changes_from_previous_display_entry": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "docs/NATIVE_PERFORMANCE.md",
+          "docs/benchmarks/distributions/all-charts.pdf",
+          "docs/benchmarks/distributions/assess_allocations.png",
+          "docs/benchmarks/distributions/assess_allocations.svg",
+          "docs/benchmarks/distributions/assess_body_ms.svg",
+          "docs/benchmarks/distributions/assess_cpu_ms.png",
+          "docs/benchmarks/distributions/assess_cpu_ms.svg",
+          "docs/benchmarks/distributions/assess_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/assess_processes.svg",
+          "docs/benchmarks/distributions/assess_wall_ms.svg",
+          "docs/benchmarks/distributions/cold.svg",
+          "docs/benchmarks/distributions/index.html",
+          "docs/benchmarks/distributions/overview.png",
+          "docs/benchmarks/distributions/overview.svg",
+          "docs/benchmarks/distributions/throughput_allocations.png",
+          "docs/benchmarks/distributions/throughput_allocations.svg",
+          "docs/benchmarks/distributions/throughput_body_ms.svg",
+          "docs/benchmarks/distributions/throughput_cpu_ms.png",
+          "docs/benchmarks/distributions/throughput_cpu_ms.svg",
+          "docs/benchmarks/distributions/throughput_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/throughput_processes.svg",
+          "docs/benchmarks/distributions/throughput_wall_ms.svg",
+          "docs/benchmarks/distributions/verify_allocations.png",
+          "docs/benchmarks/distributions/verify_allocations.svg",
+          "docs/benchmarks/distributions/verify_body_ms.svg",
+          "docs/benchmarks/distributions/verify_cpu_ms.png",
+          "docs/benchmarks/distributions/verify_cpu_ms.svg",
+          "docs/benchmarks/distributions/verify_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/verify_processes.svg",
+          "docs/benchmarks/distributions/verify_wall_ms.svg",
+          "tools/benchmark_distributions.html",
+          "tools/plot_benchmark_distributions.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "modified": 32,
+          "identical": 505
+        }
+      }
+    },
+    {
+      "id": "R48",
+      "directory": "r48-2d75bae8deb4",
+      "root_tree": "2d75bae8deb4b4bb834dcecc92de00f637416f6f",
+      "observed_object_mtime": "2026-10-26T03:12:59.724972+08:00",
+      "declared_studio_version": "0.7.20",
+      "declared_versions": {
+        "editor/package.json": "0.7.20",
+        "editor/src-tauri/tauri.conf.json": "0.7.20",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 537,
+      "referenced_blob_bytes": 20994937,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 2,
+        "removed": 6,
+        "modified": 18,
+        "identical": 517
+      },
+      "changes_from_previous_display_entry": {
+        "added": [],
+        "removed": [],
+        "modified": [
+          "docs/benchmarks/distributions/README.md",
+          "docs/benchmarks/distributions/all-charts.pdf",
+          "docs/benchmarks/distributions/assess_allocations.png",
+          "docs/benchmarks/distributions/assess_allocations.svg",
+          "docs/benchmarks/distributions/assess_body_ms.png",
+          "docs/benchmarks/distributions/assess_body_ms.svg",
+          "docs/benchmarks/distributions/assess_cpu_ms.png",
+          "docs/benchmarks/distributions/assess_cpu_ms.svg",
+          "docs/benchmarks/distributions/assess_peak_job_committed_bytes.png",
+          "docs/benchmarks/distributions/assess_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/assess_processes.png",
+          "docs/benchmarks/distributions/assess_processes.svg",
+          "docs/benchmarks/distributions/assess_wall_ms.png",
+          "docs/benchmarks/distributions/assess_wall_ms.svg",
+          "docs/benchmarks/distributions/cold.png",
+          "docs/benchmarks/distributions/cold.svg",
+          "docs/benchmarks/distributions/index.html",
+          "docs/benchmarks/distributions/overview.png",
+          "docs/benchmarks/distributions/overview.svg",
+          "docs/benchmarks/distributions/throughput_allocations.png",
+          "docs/benchmarks/distributions/throughput_allocations.svg",
+          "docs/benchmarks/distributions/throughput_body_ms.png",
+          "docs/benchmarks/distributions/throughput_body_ms.svg",
+          "docs/benchmarks/distributions/throughput_cpu_ms.png",
+          "docs/benchmarks/distributions/throughput_cpu_ms.svg",
+          "docs/benchmarks/distributions/throughput_peak_job_committed_bytes.png",
+          "docs/benchmarks/distributions/throughput_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/throughput_processes.png",
+          "docs/benchmarks/distributions/throughput_processes.svg",
+          "docs/benchmarks/distributions/throughput_wall_ms.png",
+          "docs/benchmarks/distributions/throughput_wall_ms.svg",
+          "docs/benchmarks/distributions/verify_allocations.png",
+          "docs/benchmarks/distributions/verify_allocations.svg",
+          "docs/benchmarks/distributions/verify_body_ms.png",
+          "docs/benchmarks/distributions/verify_body_ms.svg",
+          "docs/benchmarks/distributions/verify_cpu_ms.png",
+          "docs/benchmarks/distributions/verify_cpu_ms.svg",
+          "docs/benchmarks/distributions/verify_peak_job_committed_bytes.png",
+          "docs/benchmarks/distributions/verify_peak_job_committed_bytes.svg",
+          "docs/benchmarks/distributions/verify_processes.png",
+          "docs/benchmarks/distributions/verify_processes.svg",
+          "docs/benchmarks/distributions/verify_wall_ms.png",
+          "docs/benchmarks/distributions/verify_wall_ms.svg",
+          "tools/benchmark_distributions.html",
+          "tools/plot_benchmark_distributions.py"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "modified": 45,
+          "identical": 492
+        }
+      }
+    },
+    {
+      "id": "R49",
+      "directory": "r49-8b5a449d9381",
+      "root_tree": "8b5a449d9381a84a0a461ab44481441746a6a885",
+      "observed_object_mtime": null,
+      "declared_studio_version": "0.7.21",
+      "declared_versions": {
+        "editor/package.json": "0.7.21",
+        "editor/src-tauri/tauri.conf.json": "0.7.21",
+        "syntax/Cargo.toml": "0.1.0"
+      },
+      "file_count": 543,
+      "referenced_blob_bytes": 21183810,
+      "source_layout": "src/",
+      "readme_title": "# VerySh：前缀语言与双模式编辑器",
+      "readme_encoding": "UTF-8",
+      "current_comparison": {
+        "added": 2,
+        "removed": 0,
+        "modified": 1,
+        "identical": 540
+      },
+      "changes_from_previous_display_entry": {
+        "added": [
+          "SOURCE-UPDATE-MANIFEST.json",
+          "STUDIO-RELEASE-UBUNTU.md",
+          "SYNTAX-CONTEXT-FIX.md",
+          "docs/VerySH-OJ-reference.md",
+          "tests/cases/tree_sum_target.verysh",
+          "tests/syntax_context_check.py"
+        ],
+        "removed": [],
+        "modified": [
+          "editor/package-lock.json",
+          "editor/package.json",
+          "editor/public/verysh_syntax.wasm",
+          "editor/server/Cargo.lock",
+          "editor/server/Cargo.toml",
+          "editor/src-tauri/Cargo.lock",
+          "editor/src-tauri/Cargo.toml",
+          "editor/src-tauri/src/engine.rs",
+          "editor/src-tauri/tauri.conf.json",
+          "editor/src/backend.ts",
+          "editor/src/blocks.ts",
+          "editor/src/language.ts",
+          "editor/src/main.ts",
+          "editor/src/model.ts",
+          "editor/src/syntax_tree.ts",
+          "editor/src/ui.ts",
+          "src/prefix.cpp",
+          "syntax/src/lib.rs"
+        ],
+        "same_blob_at_new_path": [],
+        "counts": {
+          "added": 6,
+          "removed": 0,
+          "modified": 18,
+          "identical": 519
+        }
+      }
+    }
+  ]
+}

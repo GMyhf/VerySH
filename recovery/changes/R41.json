@@ -1,0 +1,35 @@
+{
+  "snapshot": "R41",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "docs/NUMERIC_TIER.md",
+    "docs/benchmarks/javascript-2026-10-25.json",
+    "samples/numeric_tier.verysh"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/OPTIMIZATION_PLAN.md",
+    "docs/PERFORMANCE.md",
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "src/native.cpp",
+    "src/numeric_tier.h",
+    "tests/numeric_tier_check.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 3,
+    "removed": 0,
+    "modified": 16,
+    "identical": 415
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "snapshot": "R25",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "editor/src/help_view.ts",
+    "samples/autopku/configure.verysh",
+    "tests/library_help_check.ts"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/AUTOPKU.md",
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/blocks.ts",
+    "editor/src/generated/catalog.json",
+    "editor/src/language.ts",
+    "editor/src/main.ts",
+    "editor/src/style.css",
+    "modules/autopku/assignments.verysh",
+    "modules/autopku/courses.verysh",
+    "modules/autopku/module.verysh",
+    "modules/autopku/notices.verysh",
+    "modules/autopku/workflows.verysh",
+    "modules/python/json.verysh",
+    "samples/autopku/main.verysh",
+    "tools/package_studio.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 3,
+    "removed": 0,
+    "modified": 25,
+    "identical": 313
+  }
+}

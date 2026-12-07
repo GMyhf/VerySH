@@ -1,0 +1,39 @@
+{
+  "snapshot": "R31",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "editor/src/symbol_edits.ts",
+    "editor/src/symbol_field.ts",
+    "tests/symbol_choices_check.ts",
+    "tests/symbol_field_browser_check.ts"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/scripts/catalog.mjs",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/blockly_tree.ts",
+    "editor/src/blocks.ts",
+    "editor/src/generated/icons.json",
+    "editor/src/icons.ts",
+    "editor/src/language.ts",
+    "editor/src/main.ts",
+    "editor/src/style.css"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "modified": 19,
+    "identical": 384
+  }
+}

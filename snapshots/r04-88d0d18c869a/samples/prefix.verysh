@@ -1,0 +1,11 @@
+Prefix
+Do Load ( & "console" )
+Import & "modules/numbers.verysh"
+
+Def String Greeting String Name EndDef
+    Return + & "Hello, " @ Name
+
+=-= Var Int Answer Factorial ( 6 )
+=-= Do EchoLine ( Greeting ( & "VerySh" ) )
+=-= Do EchoLine ( + & "6! = " $ Answer )
+    Do Help ( & "Factorial" )

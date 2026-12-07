@@ -1,0 +1,21 @@
+Prefix
+Do Call Load ( & "io" )
+Struct Point ( Field Int X Field Int Y )
+Def Int Work ( Int N ) (
+    Var Int Total 0
+    For Int I From 0 To N (
+        Var Point P New Point ( I + I 1 )
+        Var List Values List ( I + I 2 )
+        Var Map Attributes Map ( Pair & "bonus" 3 )
+        Assign Total + Total + Member X P + ListGet Values 1 MapGet Attributes & "bonus"
+    )
+    Return Total
+)
+Def Point Build ( Int X ) (
+    Var Point P New Point ( X + X 1 )
+    Return P
+)
+Var Point A Call Build ( 7 )
+Var Point B A
+Assign Member X B 99
+Do Call EchoLine ( Call Format ( & "Work={0}; A.X={1}; B.X={2}" List ( Call Work ( 10000 ) Member X A Member X B ) ) )

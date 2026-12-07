@@ -1,0 +1,34 @@
+{
+  "name": "verysh-studio",
+  "private": true,
+  "version": "0.7.10",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri",
+    "check": "node --experimental-strip-types ../tests/editor_check.ts",
+    "prebuild": "node scripts/catalog.mjs",
+    "predev": "node scripts/catalog.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.0",
+    "@codemirror/commands": "^6.10.0",
+    "@codemirror/language": "^6.12.0",
+    "@codemirror/lint": "^6.9.0",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.38.0",
+    "@lezer/highlight": "^1.2.0",
+    "@tauri-apps/api": "^2.9.0",
+    "@vscode/codicons": "0.0.46-24",
+    "blockly": "^12.5.1",
+    "codemirror": "^6.0.2",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  }
+}

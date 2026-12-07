@@ -1,0 +1,31 @@
+Prefix
+Do Call Load ( & "io" )
+
+# Struct remains a value; List/Map/Class fields remain shared references.
+Class Counter (
+ Public Field Int Value
+ Public Init ( Int Start ) ( Assign Member Value Self Start )
+ Public Def Int Add ( Int Amount ) (
+  Assign Member Value Self + Member Value Self Amount
+  Return Member Value Self
+ )
+)
+
+Def Int Sum ( List Items ) (
+ Var Int Total 0
+ ForEach ( Index Value ) Items ( Assign Total + Total Value )
+ Return Total
+)
+
+Def Int Main () (
+ Var List Items List ( 1 2 3 )
+ Var List Alias Items
+ Do ListPush Alias 4
+ Var Counter C New Counter ( 10 )
+ For Int I From 0 To 10000 ( Do Call Member Add C ( 1 ) )
+ Return + Member Value C Call Sum ( Items )
+)
+
+# 10020, with identical output when VERYSH_NATIVE_CPP=0.
+Do Call EchoLine ( $ Call Main () )
+Do Call EchoLine ( Call RegexReplace ( & "[0-9]+" & "#" & "a12b34" ) )

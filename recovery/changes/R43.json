@@ -1,0 +1,42 @@
+{
+  "snapshot": "R43",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "5e5bd32038d2e70d1621a965cdb5e5967d3e5fb8f3ac5b4514365b3cbc239799.exp",
+    "cmake/Regex.cmake",
+    "include/gc_trace.h",
+    "include/native_kernel_abi.h",
+    "include/native_kernel_runtime.h",
+    "include/regex_engine.h",
+    "src/native_cpp_build.h",
+    "src/native_cpp_tier.h",
+    "tools/fetch_pcre2.py",
+    "tools/native_codegen.py"
+  ],
+  "removed": [],
+  "modified": [
+    ".gitignore",
+    "CMakeLists.txt",
+    "cmake/Posix.cmake",
+    "include/plugin.h",
+    "lib/io/main.cpp",
+    "lib/math/main.cpp",
+    "src/compiler.cpp",
+    "src/main.cpp",
+    "src/native.cpp",
+    "src/numeric_tier.h",
+    "src/objects.cpp",
+    "src/objects.h",
+    "src/runtime_extensions.h",
+    "src/verysh.h",
+    "tests/benchgame/support.cpp",
+    "tests/benchgame/support.h"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 10,
+    "removed": 0,
+    "modified": 16,
+    "identical": 449
+  }
+}

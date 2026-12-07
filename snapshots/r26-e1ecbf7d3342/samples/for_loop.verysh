@@ -1,0 +1,8 @@
+Prefix
+
+Do Call Load ( & "io" )
+Var Int I 0
+For Int I From 0 To 3 Step 1 (
+    Do Call Echo ( & "L" )
+)
+Exit

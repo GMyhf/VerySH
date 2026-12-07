@@ -1,0 +1,28 @@
+{
+  "snapshot": "R17",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "editor/src/session.ts",
+    "tests/studio_session_check.ts"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/main.ts",
+    "editor/src/ui.ts"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 2,
+    "removed": 0,
+    "modified": 10,
+    "identical": 258
+  }
+}

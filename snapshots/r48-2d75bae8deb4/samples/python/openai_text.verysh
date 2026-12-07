@@ -1,0 +1,12 @@
+Prefix
+Do Call Load ( & "io" )
+Import Py & "python"
+# 在本地环境设置 OPENAI_API_KEY、OPENAI_MODEL 后运行。
+Var PythonObject Client Call From From Py OpenAI CreateClient ( Map () )
+Try (
+    Var String Answer Call From From Py OpenAI Respond ( Client & "用两句话解释前缀表达式。" Map () )
+    Do Call EchoLine ( @ Answer )
+) Catch Error E (
+    Do Call EchoLine ( Member Message E )
+)
+Do Call From From Py OpenAI Close ( Client )

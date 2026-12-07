@@ -1,0 +1,26 @@
+{
+  "snapshot": "R09",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "repl_editor.h"
+  ],
+  "removed": [],
+  "modified": [
+    "Makefile.win",
+    "README.md",
+    "native.cpp",
+    "native.h",
+    "prefix.cpp",
+    "repl.cpp",
+    "samples/easyx.verysh",
+    "samples/echo.verysh",
+    "tests/repl_check.py"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 1,
+    "removed": 0,
+    "modified": 9,
+    "identical": 143
+  }
+}

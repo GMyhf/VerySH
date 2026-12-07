@@ -1,0 +1,17 @@
+{
+  "snapshot": "R12",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [],
+  "removed": [],
+  "modified": [
+    "samples/tanks/client.verysh",
+    "samples/tanks/server.verysh"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 0,
+    "removed": 0,
+    "modified": 2,
+    "identical": 155
+  }
+}

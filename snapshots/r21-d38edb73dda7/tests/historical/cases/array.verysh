@@ -1,0 +1,7 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int @ A [ 2 , 3 ]
+Assign A [ 1 , 2 ] 17
+Assign A [ 0 , 1 ] 9
+- Echo ( $ + A [ 1 , 2 ] A [ 0 , 1 ] )
+Exit

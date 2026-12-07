@@ -1,0 +1,16 @@
+Prefix
+# Documentation source embedded into this library at build time.
+Document Library & "Legacy Windows keyboard, mouse, console and system operations."
+Document Beep & "Legacy Beep; plugin signature bii. See Help for argument types."
+Document Delay & "Legacy Delay; plugin signature bi. See Help for argument types."
+Document GetCP & "Legacy GetCP; plugin signature bII. See Help for argument types."
+Document GetCW & "Legacy GetCW; plugin signature l. Window handles use Long on both targets. See Help for argument types."
+Document GetFW & "Legacy GetFW; plugin signature l. Window handles use Long on both targets. See Help for argument types."
+Document GetL & "Legacy GetL; plugin signature l. Window handles use Long on both targets. See Help for argument types."
+Document GetWCP & "Legacy GetWCP; plugin signature blII. Window handles use Long on both targets. See Help for argument types."
+Document Key & "Legacy Key; plugin signature blii. Window handles use Long on both targets. See Help for argument types."
+Document KeyD & "Legacy KeyD; plugin signature bi. See Help for argument types."
+Document Mouse & "Legacy Mouse; plugin signature bliii. Window handles use Long on both targets. See Help for argument types."
+Document SetCP & "Legacy SetCP; plugin signature bii. See Help for argument types."
+Document System & "Legacy System; plugin signature bs. See Help for argument types."
+Document WindowS & "Legacy WindowS; plugin signature bli. Window handles use Long on both targets. See Help for argument types."

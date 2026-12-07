@@ -1,0 +1,19 @@
+Prefix
+Document Library & "AutoPKU：固定上游 MIT 工作流文档与 pku3b 0.16.1 命令适配。导入不会登录、联网或执行工作流。"
+Def Map Info (  ) ( Return Native Python ( & "autopku_info"  ) )
+Document Info & "返回包来源、版本、提交号和许可证。"
+Def Bool Available (  ) ( Return Native Python ( & "autopku_available"  ) )
+Document Available & "检查本地是否可找到 pku3b，不进行登录。"
+Def String Version (  ) ( Return Native Python ( & "autopku_version"  ) )
+Document Version & "运行 pku3b --version，不连接教学网。"
+Def Bool Configure ( Map Options ) ( Return Native Python ( & "autopku_configure" Options ) )
+Document Configure & "配置 executable、config、timeout（1—600 秒）。空配置使用随包命令或 PATH；登录请先在终端执行 pku3b init。"
+Import Workflows & "workflows.verysh"
+Document Workflows & "Workflows 子库。"
+Import Courses & "courses.verysh"
+Document Courses & "Courses 子库。"
+Import Notices & "notices.verysh"
+Document Notices & "Notices 子库。"
+Import Assignments & "assignments.verysh"
+Document Assignments & "Assignments 子库。"
+Export ( Info Available Version Configure Workflows Courses Notices Assignments )

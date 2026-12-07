@@ -1,0 +1,7 @@
+Prefix
+Document Library & "AutoPKU 上游工作流文档。返回 Markdown 数据，程序不会自动执行文档中的指令。"
+Def List List (  ) ( Return Native Python ( & "autopku_workflows"  ) )
+Document List & "列出随包 Markdown 的相对路径。"
+Def String Read ( String Path ) ( Return Native Python ( & "autopku_workflow" @ Path ) )
+Document Read & "读取 List 返回的文档路径；拒绝越出包目录。"
+Export ( List Read )

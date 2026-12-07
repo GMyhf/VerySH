@@ -1,0 +1,12 @@
+- Load ( & "output" )
+- Load ( & "math" )
+Var Int I
+For Sf 0 Ef 6 Vf I
+(
+If == I 3
+(
+Break
+)
+- Echo ( $ I )
+)
+Exit

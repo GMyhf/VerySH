@@ -1,0 +1,48 @@
+# 跨平台运行
+
+VerySh 0.6 提供 Windows 原生后端及跨平台解释执行后端。两者使用同一份 Rust 语法前端；跨平台解释器通过 Node 加载编辑器所用的 WASM，不维护另一套语法。括号仍只表示列表。
+
+## 已验证的环境与范围
+
+| 环境 | 本轮实际验证 |
+| --- | --- |
+| Windows x64 / x86 原生后端 | system 环境变量及已启动 Python 进程同步；新 OpenAI 模板；AutoPKU 包 |
+| Windows x64 跨平台解释器 | 闭包生命周期、函数容器和重定义、循环、结构体复制、公开类方法、异常、Python 子库 |
+| Linux x64（WSL Ubuntu） | 同一组解释执行检查、Python/JSON 示例、AutoPKU 文档与实际 pku3b --version |
+| macOS | 提供构建入口、目录选择实现与 CI 配置；未在本机实际编译或启动 |
+
+跨平台解释器支持核心控制流、函数/显式捕获闭包、List/Map/ForEach、模块及子库、结构体、公开类、异常、Code/ParseCode、system 和 Python 桥接。Python 总库、JSON、OpenAI 和 AutoPKU 使用相同 `.verysh` 文件。
+
+以下能力目前仍需要 Windows 原生后端，解释器会明确报错：EXE/DLL 动态导出与 LoadArtifact、C++ 原生插件、EasyX/OpenGL/freeglut、现有原生线程和网络库。跨平台解释器暂不支持固定尺寸数组、继承/Override、非公开类成员、模块限定形参类型；请使用 List、公开类或 Windows 后端。它不是原生后端的完整替代，不能把 Windows DLL 直接加载到 Linux/macOS。
+
+## 运行现有项目
+
+依赖：64 位 Python 3.10+、Node 18+。仅 OpenAI 需要额外安装固定 SDK：
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install openai==2.47.0
+.venv/bin/python portable/verysh.py samples/python/basics.verysh
+.venv/bin/python portable/verysh.py --repl
+```
+
+Windows 可用 `python portable/verysh.py ...`。`VERYSH_NODE` 可指定 Node，`VERYSH_PYTHON` 可指定 Python 工作进程，`VERYSH_MODULE_DIR` 可指定模块目录。解释器会自行寻找同包 WASM；源码树使用 `editor/public/verysh_syntax.wasm`。
+
+便携 REPL 支持跨行输入、定义持久化和函数重定义；Windows 原生 REPL 原有的历史、上下键、Tab 补全继续保留。跨平台 REPL 暂不提供原生 REPL 的行编辑器功能。
+
+## 构建与发布
+
+```sh
+# 本地网页服务版：额外需要 Rust stable、npm。
+python3 tools/build_portable.py
+# 依赖已备齐且前端已生成时：
+python3 tools/build_portable.py --skip-frontend
+# Tauri 本地桌面版：还需要当前平台的 Tauri 2 系统依赖。
+python3 tools/build_portable.py --desktop
+```
+
+Linux 桌面依赖 WebKitGTK 4.1、GTK3、AppIndicator、librsvg、patchelf，以及 `zenity` 或 `kdialog` 目录选择器。macOS 使用系统 WebKit 和 `osascript` 目录选择器。平台依赖以 [Tauri 官方文档](https://v2.tauri.app/start/prerequisites/) 为准。
+
+构建输出为 `dist/VerySh-平台-架构/` 和相应 `.tar.gz`，不覆盖 Windows 的 `dist/portable/`。服务版运行 `./verysh-studio-server --serve` 后访问 `http://127.0.0.1:32123/`，支持文本/积木、项目保存、运行和 REPL；只绑定本地回环地址。目标机仍需 Python 与 Node。网页静态目录本身仅编辑；编译和执行由本地同源服务承接。
+
+`.github/workflows/portable.yml` 是手动触发的 Linux/macOS 构建配置，本轮没有替你推送或触发云端 CI。CMake 在非 Windows 平台生成便携运行时目录，不尝试链接 Win32 DLL。

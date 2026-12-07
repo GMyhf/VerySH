@@ -1,0 +1,31 @@
+# Compiled binaries and intermediate files
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.ilk
+
+# Local IDE state
+*.layout
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated runtime template and local verification artifacts
+.cache/
+
+# Official SDK downloaded by tools/fetch_easyx.py
+third_party/easyx/
+third_party/freeglut/
+editor/node_modules/
+editor/dist/
+editor/src-tauri/target/
+dist/
+
+# Downloaded platform executables, rebuilt via tools/fetch_pku3b.py
+interop/autopku/bin/
+editor/server/target/

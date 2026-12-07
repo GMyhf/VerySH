@@ -1,0 +1,24 @@
+{
+  "snapshot": "R05",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "objects.cpp",
+    "objects.h"
+  ],
+  "removed": [],
+  "modified": [
+    "compiler.cpp",
+    "main.cpp",
+    "native.cpp",
+    "native.h",
+    "prefix.cpp",
+    "verysh.h"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 2,
+    "removed": 0,
+    "modified": 6,
+    "identical": 122
+  }
+}

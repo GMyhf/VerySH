@@ -1,0 +1,11 @@
+- Load ( & "io" )
+- Load ( & "math" )
+- Echo ( & "VerySh Ö÷½âÊÍÆ÷ÒÑ»Ö¸´¡£$n" )
+Var Int I
+For Sf 0 Ef 3 Step 1 Vf I
+(
+- Echo ( + $ I & " " )
+)
+- Echo ( + & "$nsqrt(9)=" $ sqrt ( 9 ) )
+- Echo ( & "$n" )
+Exit

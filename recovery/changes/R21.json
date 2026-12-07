@@ -1,0 +1,17 @@
+{
+  "snapshot": "R21",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [],
+  "removed": [],
+  "modified": [
+    "docs/STUDIO.md",
+    "editor/src/ui.ts"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 0,
+    "removed": 0,
+    "modified": 2,
+    "identical": 344
+  }
+}

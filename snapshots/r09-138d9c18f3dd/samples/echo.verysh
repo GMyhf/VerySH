@@ -1,0 +1,4 @@
+Var Bool Compile = True
+- Load ( & "io" )
+- Echo ( & "ECHO_OK" )
+Exit

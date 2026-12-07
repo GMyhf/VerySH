@@ -1,0 +1,27 @@
+{
+  "snapshot": "R08",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "repl.cpp",
+    "tests/repl_check.py"
+  ],
+  "removed": [],
+  "modified": [
+    "Makefile.win",
+    "README.md",
+    "VeryShG.dev",
+    "build.ps1",
+    "compiler.cpp",
+    "main.cpp",
+    "native.cpp",
+    "native.h",
+    "verysh.h"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 2,
+    "removed": 0,
+    "modified": 9,
+    "identical": 141
+  }
+}

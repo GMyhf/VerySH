@@ -1,0 +1,76 @@
+Prefix 2
+
+Do Call Load ( & "io" )
+Do Call Load ( & "threads" )
+Do Call Load ( & "websocket2" )
+Import & "rules.verysh"
+Import & "network.verysh"
+Var Int @ P [ 2 , 8 ]
+Var Int @ B [ 32 , 5 ]
+Do Call InitWorld ()
+Var Int Port 19876
+Var Int MaxTicks 0
+If > Call ArgCount () 0 (
+    Assign Port Call IntField ( Call Arg ( 0 ) 0 )
+) ()
+If > Call ArgCount () 1 (
+    Assign MaxTicks Call IntField ( Call Arg ( 1 ) 0 )
+) ()
+Var Int Inbox Call QueueCreate ( 256 )
+Var Int Outbox Call QueueCreate ( 8 )
+Var Int Worker Call ThreadStart ( & "NetworkPump" + $ Inbox + & "|" + $ Outbox + & "|" $ Port )
+Do Call EchoLine ( + & "TANK SERVER port=" $ Port )
+Var Int Tick 0
+Var Int Players 0
+Var Int Start Call TickMs ()
+Var String Message & ""
+Var Int Id 0
+Var Int Mask 0
+Var Int Seq 0
+While || == MaxTicks 0 < Tick MaxTicks (
+    Var Int FrameStart Call TickMs ()
+    While Call QueuePop ( Inbox Message 0 ) (
+        If Call TextEqual ( Call Field ( @ Message 0 ) & "join" ) (
+            Assign Players + Players 1
+            Do Call EchoLine ( + & "PLAYER " Call Field ( @ Message 1 ) )
+        ) (
+            If Call TextEqual ( Call Field ( @ Message 0 ) & "left" ) (
+                Do Call EchoLine ( & "DISCONNECTED" )
+                Assign MaxTicks + Tick 1
+            ) (
+                If && Call TryIntField ( @ Message 0 Id ) && Call TryIntField ( @ Message 2 Mask ) Call TryIntField ( @ Message 3 Seq ) (
+                    If && && >= Id 0 < Id 2 && >= Mask 0 <= Mask 31 (
+                        If > Seq P [ Id , 7 ] (
+                            Assign P [ Id , 6 ] Mask
+                            Assign P [ Id , 7 ] Seq
+                        ) ()
+                    ) ()
+                ) ()
+            )
+        )
+    )
+    If >= Players 2 (
+        Do Call StepWorld ()
+        Assign Tick + Tick 1
+        Do Call QueuePush ( Outbox Call Snapshot ( Tick ) )
+    ) (
+        If > - Call TickMs () Start 30000 (
+            Do Call EchoLine ( & "WAIT TIMEOUT" )
+            Break
+        ) ()
+    )
+    If Call ThreadJoin ( Worker 0 ) (
+        Do Call Require ( Call TextEqual ( Call ThreadError ( Worker ) & "" ) Call ThreadError ( Worker ) )
+        Break
+    ) ()
+    Var Int Delay - 33 - Call TickMs () FrameStart
+    If > Delay 0 (
+        Do Call SleepMs ( Delay )
+    ) ()
+)
+Do Call ThreadStop ( Worker )
+Do Call Require ( Call ThreadJoin ( Worker 5000 ) & "network shutdown timed out" )
+Do Call Require ( Call TextEqual ( Call ThreadError ( Worker ) & "" ) Call ThreadError ( Worker ) )
+Do Call QueueRelease ( Inbox )
+Do Call QueueRelease ( Outbox )
+Do Call EchoLine ( + & "FINAL|" + $ Tick + & "|" + $ P [ 0 , 4 ] + & "|" $ P [ 1 , 4 ] )

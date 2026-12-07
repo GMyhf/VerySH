@@ -1,0 +1,58 @@
+Prefix 2
+
+Def String NetworkPump ( String Config ) (
+    Var Int Inbox Call IntField ( @ Config 0 )
+    Var Int Outbox Call IntField ( @ Config 1 )
+    Var Int Port Call IntField ( @ Config 2 )
+    Var Int Listener Call WsListen ( & "0.0.0.0" Port )
+    Var Int @ Peer [ 2 ]
+    Var Int @ Gone [ 2 ]
+    Var Int Count 0
+    Var String S & ""
+    Var String Pending & ""
+    While ! Call ThreadStopping () (
+        If < Count 2 (
+            Var Int New Call WsAccept ( Listener 1 )
+            If != New 0 (
+                Assign Peer [ Count ] New
+                Do Call WsSend ( New + & "welcome|" $ Count )
+                Do Call QueuePush ( Inbox + & "join|" $ Count )
+                Assign Count + Count 1
+            ) ()
+        ) ()
+        Var Int Id 0
+        While < Id Count (
+            If Call WsAlive ( Peer [ Id ] ) (
+                If Call WsReceive ( Peer [ Id ] S 0 ) (
+                    If && Call TextEqual ( Call Field ( @ S 0 ) & "input" ) < Call TextLength ( @ S ) 64 (
+                        Do Call QueuePush ( Inbox + $ Id + & "|" @ S )
+                    ) ()
+                ) ()
+            ) ()
+            If && ! Call WsAlive ( Peer [ Id ] ) == Gone [ Id ] 0 (
+                Do Call QueuePush ( Inbox + & "left|" $ Id )
+                Assign Gone [ Id ] 1
+            ) ()
+            Assign Id + Id 1
+        )
+        Assign Pending & ""
+        While Call QueuePop ( Outbox S 0 ) ( Assign Pending @ S )
+        If > Call TextLength ( @ Pending ) 0 (
+            Assign Id 0
+            While < Id Count (
+                If Call WsAlive ( Peer [ Id ] ) (
+                    Do Call WsSend ( Peer [ Id ] @ Pending )
+                ) ()
+                Assign Id + Id 1
+            )
+        ) ()
+        Do Call SleepMs ( 2 )
+    )
+    Var Int Id 0
+    While < Id Count (
+        Do Call WsClose ( Peer [ Id ] )
+        Assign Id + Id 1
+    )
+    Do Call WsClose ( Listener )
+    Return & "network stopped"
+)

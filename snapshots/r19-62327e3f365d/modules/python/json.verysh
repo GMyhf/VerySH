@@ -1,0 +1,13 @@
+Prefix
+Document Library & "Python json：UTF-8 JSON 字符串及文件，List/Map/基础值互转。"
+Def Any Loads ( String Text ) ( Return Native Python ( & "invoke_path" & "json" List ( & "loads" ) List ( @ Text ) Map () ) )
+Document Loads & "解析 JSON；对象变 Map，数组变 List，null 变 Null。非法 JSON 抛出 Error。"
+Def String Dumps ( Any Value ) ( Return Native Python ( & "invoke_path" & "json" List ( & "dumps" ) List ( Value ) Map ( Pair & "ensure_ascii" False Pair & "allow_nan" False ) ) )
+Document Dumps & "生成 JSON 字符串，保留 Unicode，拒绝非有限浮点数。"
+Def String DumpsOptions ( Any Value Map Options ) ( Return Native Python ( & "json_dumps" Value Options ) )
+Document DumpsOptions & "传递 indent、sort_keys 等 json.dumps 选项；默认保留 Unicode。"
+Def Any LoadFile ( String Path ) ( Return Native Python ( & "json_load" @ Path ) )
+Document LoadFile & "读取 UTF-8 JSON 文件。"
+Def Bool SaveFile ( String Path Any Value ) ( Return Native Python ( & "json_save" @ Path Value ) )
+Document SaveFile & "写入 UTF-8 JSON 文件，自动关闭文件。"
+Export ( Loads Dumps DumpsOptions LoadFile SaveFile )

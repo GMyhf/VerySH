@@ -1,0 +1,48 @@
+Prefix
+Document Library & "Python 基础：值转换、函数和对象调用、列表、迭代器、异常及显式释放。"
+Import Bridge & "../python.verysh"
+Def PythonObject ImportModule ( String Name ) ( Return Call From Bridge ImportModule ( @ Name ) )
+Document ImportModule & "Python 对象桥接：ImportModule。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def Any GetAttr ( PythonObject Object List Path ) ( Return Call From Bridge GetAttr ( Object Path ) )
+Document GetAttr & "Python 对象桥接：GetAttr。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def Any Invoke ( PythonObject Callable List Args Map Keywords ) ( Return Call From Bridge Invoke ( Callable Args Keywords ) )
+Document Invoke & "Python 对象桥接：Invoke。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def Any InvokeMember ( PythonObject Object List Path List Args Map Keywords ) ( Return Call From Bridge InvokeMember ( Object Path Args Keywords ) )
+Document InvokeMember & "Python 对象桥接：InvokeMember。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def Bool Release ( PythonObject Object ) ( Return Call From Bridge Release ( Object ) )
+Document Release & "Python 对象桥接：Release。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def PythonObject Iterate ( Any Value ) ( Return Call From Bridge Iterate ( Value ) )
+Document Iterate & "Python 对象桥接：Iterate。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def Map Next ( PythonObject Iterator ) ( Return Call From Bridge Next ( Iterator ) )
+Document Next & "Python 对象桥接：Next。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def Any Await ( PythonObject Object ) ( Return Call From Bridge Await ( Object ) )
+Document Await & "Python 对象桥接：Await。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def Bool SetAttr ( PythonObject Object String Name Any Value ) ( Return Call From Bridge SetAttr ( Object @ Name Value ) )
+Document SetAttr & "Python 对象桥接：SetAttr。对象句柄使用后调用 Release；Python 异常转为 Error。"
+Def Long Len ( Any Value ) ( Return Native Python ( & "invoke_path" & "builtins" List ( & "len" ) List ( Value ) Map () ) )
+Document Len & "字符串、List、Map 或 Python 对象长度。"
+Def Long ToInt ( Any Value ) ( Return Native Python ( & "invoke_path" & "builtins" List ( & "int" ) List ( Value ) Map () ) )
+Document ToInt & "按 Python 规则转换整数。"
+Def Double ToDouble ( Any Value ) ( Return Native Python ( & "invoke_path" & "builtins" List ( & "float" ) List ( Value ) Map () ) )
+Document ToDouble & "按 Python 规则转换浮点数。"
+Def String ToString ( Any Value ) ( Return Native Python ( & "invoke_path" & "builtins" List ( & "str" ) List ( Value ) Map () ) )
+Document ToString & "按 Python 规则转换字符串。"
+Def Bool ToBool ( Any Value ) ( Return Native Python ( & "invoke_path" & "builtins" List ( & "bool" ) List ( Value ) Map () ) )
+Document ToBool & "按 Python 规则判断真值。"
+Def List ToList ( Any Value ) ( Return Native Python ( & "invoke_path" & "builtins" List ( & "list" ) List ( Value ) Map () ) )
+Document ToList & "把可迭代对象转换为 List。"
+Def Any Sum ( List Values ) ( Return Native Python ( & "invoke_path" & "builtins" List ( & "sum" ) List ( Values ) Map () ) )
+Document Sum & "求数值列表之和。"
+Def List Sorted ( List Values ) ( Return Native Python ( & "invoke_path" & "builtins" List ( & "sorted" ) List ( Values ) Map () ) )
+Document Sorted & "返回排序后的新列表。"
+Def List Enumerate ( List Values ) ( Return Native Python ( & "enumerate" Values ) )
+Document Enumerate & "返回 [索引, 值] 列表。"
+Def List Range ( Int Start Int Stop Int Step ) ( Return Native Python ( & "range" Start Stop Step ) )
+Document Range & "构造整数序列，不包含 Stop；Step 不可为零。"
+Def String TypeName ( Any Value ) ( Return Native Python ( & "type_name" Value ) )
+Document TypeName & "返回 Python 类型名。"
+Def Any GetItem ( Any Object Any Key ) ( Return Native Python ( & "invoke_path" & "operator" List ( & "getitem" ) List ( Object Key ) Map () ) )
+Document GetItem & "按 Python 索引或键读取对象。"
+Def Bool Contains ( Any Object Any Value ) ( Return Native Python ( & "invoke_path" & "operator" List ( & "contains" ) List ( Object Value ) Map () ) )
+Document Contains & "判断容器是否包含值。"
+Export ( ImportModule GetAttr Invoke InvokeMember Release Iterate Next Await SetAttr Len ToInt ToDouble ToString ToBool ToList Sum Sorted Enumerate Range TypeName GetItem Contains )

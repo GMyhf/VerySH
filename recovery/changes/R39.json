@@ -1,0 +1,35 @@
+{
+  "snapshot": "R39",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "samples/struct_copy.verysh",
+    "tests/struct_copy_check.py",
+    "tests/struct_copy_perf.py"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/OBJECTS.md",
+    "docs/PERFORMANCE.md",
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "src/main.cpp",
+    "src/objects.cpp",
+    "src/verysh.h"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 3,
+    "removed": 0,
+    "modified": 16,
+    "identical": 408
+  }
+}

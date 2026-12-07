@@ -1,0 +1,31 @@
+{
+  "snapshot": "R29",
+  "comparison": "previous display entry, not a proven parent",
+  "added": [
+    "tests/blockly_compact_check.ts"
+  ],
+  "removed": [],
+  "modified": [
+    "docs/RELEASE.md",
+    "docs/STUDIO.md",
+    "docs/VALIDATION.md",
+    "editor/package-lock.json",
+    "editor/package.json",
+    "editor/server/Cargo.lock",
+    "editor/server/Cargo.toml",
+    "editor/src-tauri/Cargo.lock",
+    "editor/src-tauri/Cargo.toml",
+    "editor/src-tauri/src/engine.rs",
+    "editor/src-tauri/tauri.conf.json",
+    "editor/src/blockly_tree.ts",
+    "editor/src/blocks.ts",
+    "editor/src/main.ts"
+  ],
+  "same_blob_at_new_path": [],
+  "counts": {
+    "added": 1,
+    "removed": 0,
+    "modified": 14,
+    "identical": 387
+  }
+}

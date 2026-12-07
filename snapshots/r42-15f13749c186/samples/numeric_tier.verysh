@@ -1,0 +1,9 @@
+Prefix
+Do Call Load ( & "io" )
+Def Int Step ( Int X ) ( Return + % X 17 1 )
+Var Int Sum 0
+Var Int Started Call TickMs ()
+For Int I From 0 To 1000000 (
+    Assign Sum + Sum Call Step ( I )
+)
+Do Call EchoLine ( Call Format ( & "Sum={0}, elapsed={1} ms" List ( Sum - Call TickMs () Started ) ) )

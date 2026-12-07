@@ -1,0 +1,7 @@
+Prefix
+Do Call Load ( & "io" )
+Import PKU & "autopku"
+# 将占位符替换为账号输入变量；本示例会主动联网验证登录。
+Do Call From PKU Login ( & "YOUR_USERNAME" & "YOUR_PASSWORD" & "" )
+Do Call EchoLine ( Call From From PKU Notices List ( False ) )
+Do Call From PKU Logout ()

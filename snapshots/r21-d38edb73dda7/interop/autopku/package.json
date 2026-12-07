@@ -1,0 +1,19 @@
+{
+  "name": "autopku",
+  "version": "0.1.0",
+  "upstream": "https://github.com/WindGraham/AutoPku",
+  "commit": "8ecdff716ddddacd2346394fb96f93e637df8786",
+  "license": "MIT",
+  "kind": "workflow assets and pku3b adapter",
+  "pku3b": {
+    "repository": "https://github.com/sshwy/pku3b",
+    "version": "0.16.1",
+    "commit": "13d9963fdc7019a627adbe6a8b11bac687fe675d",
+    "license": "MIT"
+  },
+  "platforms": [
+    "Windows x64",
+    "Linux x64",
+    "macOS ARM64"
+  ]
+}

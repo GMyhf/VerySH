@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "version": "0.16.1",
+  "assets": {
+    "windows-x64": {
+      "file": "pku3b.exe",
+      "bytes": 8870400,
+      "sha256": "d78a9eb8d42587b2d5daa9676a8792a31933f096f8307f72c7f3b844a649f801"
+    }
+  }
+}

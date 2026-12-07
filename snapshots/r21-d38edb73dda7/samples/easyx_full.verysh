@@ -1,0 +1,18 @@
+Prefix
+
+Do Call Load ( & "teasyx" )
+Do Call initg ( 320 240 )
+Do Call BeginBatchDraw ()
+Do Call setbkcolor ( BLACK )
+Do Call cleardevice ()
+Do Call setfillcolor ( Call RGB ( 255 80 40 ) )
+Do Call solidcircle ( 80 100 40 )
+Do Call setlinecolor ( WHITE )
+Do Call rectangle ( 150 60 280 160 )
+Do Call settextcolor ( WHITE )
+Do Call settextstyle ( 20 0 & "Arial" )
+Do Call outtextxy ( 20 190 & "Official EasyX - VeryShG" )
+Do Call EndBatchDraw ()
+Do Call saveimage ( & "easyx_full.png" 0 )
+Do Call closeg ()
+Exit

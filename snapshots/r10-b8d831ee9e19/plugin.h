@@ -1,0 +1,26 @@
+#ifndef VERYSH_PLUGIN_H
+#define VERYSH_PLUGIN_H
+#include <windows.h>
+#include <string>
+typedef bool (__cdecl *Func)(void* a[], void* result);
+typedef void (__cdecl *Setfunc)(std::string name, std::string signature, Func function);
+typedef void (__cdecl *Initfunc)(Setfunc);
+
+// Optional additive export: old DLLs need only dllinit(Setfunc).
+typedef void (__cdecl *Setdoc)(std::string name, std::string documentation);
+typedef void (__cdecl *Initdoc)(Setdoc);
+typedef void (__cdecl *Setconstant)(std::string name,int value);
+typedef void (__cdecl *Initconstants)(Setconstant);
+struct PluginFunction {
+    const char* name;
+    const char* signature;
+    Func function;
+    const char* documentation;
+};
+inline void RegisterFunctions(Setfunc set,const PluginFunction* entries,size_t count){
+    for(size_t i=0;i<count;++i)set(entries[i].name,entries[i].signature,entries[i].function);
+}
+inline void RegisterDocuments(Setdoc set,const PluginFunction* entries,size_t count){
+    for(size_t i=0;i<count;++i)if(entries[i].documentation&&*entries[i].documentation)set(entries[i].name,entries[i].documentation);
+}
+#endif
