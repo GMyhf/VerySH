@@ -1,0 +1,73 @@
+{
+  "version": "0.8.0-dev",
+  "date": "2026-12-08",
+  "scope": "Windows only; targeted verification",
+  "rust_frontend": {
+    "unit_tests_passed": 14,
+    "original_ast_retained": true
+  },
+  "windows_x64": [
+    "IR",
+    "JIT",
+    "debug/unfused",
+    "module wrapper",
+    "selected concrete type argument",
+    "standalone EXE",
+    "captured typed-container DLL with generic dependency",
+    "REPL successive instances",
+    "9 pre-execution rejection cases"
+  ],
+  "windows_x86": [
+    "IR",
+    "JIT",
+    "module wrapper",
+    "selected concrete type argument",
+    "standalone EXE",
+    "captured typed-container DLL with generic dependency",
+    "REPL successive instances",
+    "9 pre-execution rejection cases"
+  ],
+  "semantics": [
+    "Struct value copies",
+    "shared List/Map/Class fields",
+    "typed-container alias mutation guards",
+    "numeric-kernel Map alias guard",
+    "transactional constraint adoption",
+    "nested and cyclic containers",
+    "String generic functions, constructors and closures",
+    "typed Format/FormatMap"
+  ],
+  "existing_struct_copy_check": [
+    "IR",
+    "JIT",
+    "EXE",
+    "DLL"
+  ],
+  "editor": [
+    "TypeScript and Vite build",
+    "WASM AST roundtrip",
+    "type diagnostics",
+    "partial-text generic completion",
+    "scoped type-parameter rename",
+    "shared analysis cache: zero warm WASM parses",
+    "real Blockly SVG independent type nodes, reconnection, nesting, undo, text/layout roundtrip"
+  ],
+  "native_payload": 9,
+  "c_abi": 2,
+  "limitations": [
+    "explicit type arguments",
+    "file-local templates; concrete wrappers can be exported",
+    "Map keys remain String",
+    "no template redefinition",
+    "no full performance sweep or POSIX build in this change",
+    "published 0.7.21 Release is unchanged"
+  ],
+  "installed_windows_smoke": {
+    "passed": true,
+    "version": "0.8.0",
+    "runtime": "D:\\Work\\Works\\rea\\analysis\\verysh\\recovered\\dist\\portable\\runtime",
+    "syntax": "original Generic/Type AST and lowered compiler tokens",
+    "local_exe_sha256": "ddcf52719e5d19a9b74638ff151064fa2b64235948c0a79fbe2ea82fa62ec2c8",
+    "note": "Headless local IDE backend smoke; did not open a new user window"
+  }
+}

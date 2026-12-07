@@ -1,0 +1,27 @@
+Prefix
+Do Call Load ( & "io" )
+
+Generic ( T ) (
+    Struct Box (
+        Field T Value
+    )
+)
+Generic ( T ) (
+    Def T Identity ( T X ) (
+        Return X
+    )
+)
+
+Var Type Box ( Int ) NumberBox New Type Box ( Int ) ( 42 )
+Var Type Box ( String ) TextBox New Type Box ( String ) ( & "hello" )
+Var Type List ( Int ) Numbers List ( 1 2 3 )
+Var Type Map ( String Int ) Scores Map ( Pair & "Ada" 10 )
+
+Do ListPush Numbers 4
+Do MapSet Scores & "Lin" 20
+Do Call EchoLine ( $ Member Value NumberBox )
+Do Call EchoLine ( Member Value TextBox )
+Do Call EchoLine ( $ Call Type Identity ( Int ) ( 7 ) )
+Do Call EchoLine ( Call Type Identity ( String ) ( & "same" ) )
+Do Call EchoLine ( $ ListGet Numbers 3 )
+Do Call EchoLine ( $ MapGet Scores & "Lin" )

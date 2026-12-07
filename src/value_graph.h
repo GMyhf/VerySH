@@ -10,7 +10,7 @@ struct GraphWriter {
         if(v.object->resource||(v.type>=ArtifactType&&v.type<=NativeType))throw std::runtime_error("Capture contains a non-serializable external resource: "+v.object->definition().name);
         auto known=ids.find(v.object.get());size_t id;if(known!=ids.end())id=known->second;else{
             id=objects.size();ids[v.object.get()]=id;objects.push_back(nullptr);Json node={{"type",v.object->definition().name},{"text",v.object->text},{"origin",v.object->origin},{"names",v.object->names},{"fields",Json::array()}};
-            if(v.type==MapType){for(size_t i=0;i<v.object->fields.size();i+=2)if(v.object->fields[i].type!=0){node["fields"].push_back(value(v.object->fields[i]));node["fields"].push_back(value(v.object->fields[i+1]));}}else for(const auto& field:v.object->fields)node["fields"].push_back(value(field));objects[id]=node;
+            if(ContainerKind(v)==MapType){for(size_t i=0;i<v.object->fields.size();i+=2)if(v.object->fields[i].type!=0){node["fields"].push_back(value(v.object->fields[i]));node["fields"].push_back(value(v.object->fields[i+1]));}}else for(const auto& field:v.object->fields)node["fields"].push_back(value(field));objects[id]=node;
         }return Json{{"ref",id},{"type",state.program.object_types.at(v.type-6).name},{"dynamic",v.dynamic}};
     }
 };

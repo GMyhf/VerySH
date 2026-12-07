@@ -1,3 +1,4 @@
+mod generics;
 use serde::Serialize;
 use std::ffi::{CStr,CString};
 use std::os::raw::c_char;
@@ -29,7 +30,7 @@ impl Failure {
     fn token(self,t:&Token)->Self { self.at(&Node{id:hash(&format!("symbol:{}",t.raw)),kind:"symbol".into(),text:t.raw.clone(),start:t.start,end:t.end,children:vec![]}) }
 }
 #[derive(Clone,Copy,PartialEq)]
-enum Context { Normal, Options, Pairs, Captures }
+enum Context { Normal, Options, Pairs, Captures, Types }
 fn tree(ts:&[Token],cursor:&mut usize,close:Option<&str>,source:&str,depth:usize)->Result<Vec<Node>,Failure>{
     if depth>256{return Err("Syntax nesting exceeds 256".into());}let mut out=Vec::new();while *cursor<ts.len(){let t=&ts[*cursor];*cursor+=1;if !t.quoted&&!t.trivia&&Some(t.text.as_str())==close{return Ok(out);}if !t.quoted&&!t.trivia&&(t.text==")"||t.text=="]"){return Err(Failure::from("Unexpected closing delimiter").token(t));}
         let mut children=Vec::new();let mut end=t.end;let kind=if t.trivia{"comment"}else if t.quoted{"string"}else if t.text=="("||t.text=="["{let closing=if t.text=="("{")"}else{"]"};children=tree(ts,cursor,Some(closing),source,depth+1).map_err(|e|e.token(t))?;end=ts[*cursor-1].end;if t.text=="("{"list"}else{"indices"}}else if t.text.parse::<f64>().is_ok(){"number"}else{"symbol"};
@@ -45,16 +46,18 @@ fn grouped_context(nodes:Vec<Node>,source:&str,depth:usize,context:Context)->Res
     }
     fn operand_inner(it:&mut std::iter::Peekable<std::vec::IntoIter<Node>>,source:&str,depth:usize,context:Context)->Result<Node,Failure>{if depth>256{return Err("Prefix nesting exceeds 256".into());}let mut n=take(it)?;
         if n.kind=="list"||n.kind=="indices" {n.children=grouped(n.children,source,depth+1)?;return Ok(n);}if n.kind!="symbol"{return Ok(n);}
-        let head=n.text.clone();let mut children=Vec::new();
+        let head=n.text.clone();if context==Context::Types&&!matches!(head.as_str(),"Type"|"From"){return Ok(n);}let mut children=Vec::new();
         macro_rules! raw {()=>{children.push(take(it)?);}}
         macro_rules! arg {()=>{{let v=operand(it,source,depth+1,Context::Normal)?;if v.kind=="list"{return Err("A bare list cannot be used as a value; use List ( ... )".into());}children.push(v);}}}
         macro_rules! list {()=>{{let mut l=take(it)?;if l.kind!="list"{return Err(format!("Expected list after {}",head).into());}l.children=grouped(l.children,source,depth+1)?;children.push(l);}}}
         macro_rules! contextual_list {($ctx:expr)=>{{let mut l=take(it)?;if l.kind!="list"{return Err(format!("Expected list after {}",head).into());}l.children=grouped_context(l.children,source,depth+1,$ctx)?;children.push(l);}}}
         macro_rules! names {()=>{{let mut l=take(it)?;if l.kind!="list"{return Err(format!("Expected parameter/capture list after {}",head).into());}l.kind="parameters".into();children.push(l);}}}
-        macro_rules! ty {()=>{{if it.peek().map(|x|x.text.as_str())==Some("From"){arg!();}else{raw!();}}}}
+        macro_rules! ty {()=>{{if it.peek().map(|x|x.text.as_str()).map(|x|matches!(x,"From"|"Type")).unwrap_or(false){arg!();}else{raw!();}}}}
+        macro_rules! params {()=>{{let mut l=take(it)?;if l.kind!="list"{return Err("Expected typed parameter list".into());}l.kind="parameters".into();l.children=grouped_context(l.children,source,depth+1,Context::Types)?;children.push(l);}}}
         match head.as_str(){
-            "Def"=>{ty!();if it.peek().map(|x|x.kind.as_str())!=Some("list"){raw!();}names!();list!();},
-            "Init"=>{names!();list!();},"Lambda"=>{ty!();names!();names!();list!();},
+            "Generic"=>{names!();list!();},"Type"=>{raw!();contextual_list!(Context::Types);},
+            "Def"=>{ty!();if it.peek().map(|x|x.kind.as_str())!=Some("list"){raw!();}params!();list!();},
+            "Init"=>{params!();list!();},"Lambda"=>{ty!();params!();names!();list!();},
             "Class"|"Struct"=>{raw!();if it.peek().map(|x|x.text.as_str())==Some("Extends"){raw!();ty!();}list!();},
             "Public"|"Private"|"Protected"|"Override"=>{arg!();},"Field"=>{ty!();raw!();},
             "Var"=>{ty!();if it.peek().map(|x|x.text.as_str())==Some("@"){raw!();raw!();arg!();}else{raw!();arg!();}},
@@ -63,9 +66,9 @@ fn grouped_context(nodes:Vec<Node>,source:&str,depth:usize,context:Context)->Res
             "If"=>{arg!();list!();list!();},"While"=>{arg!();list!();},"Scope"|"Code"=>{list!();},
             "Import"=>{raw!();arg!();},"Export"=>{names!();},"Library"=>{arg!();},"Document"=>{raw!();arg!();},
             "Assign"=>{arg!();arg!();},"Do"|"Return"|"Throw"=>{arg!();},
-            "Call"=>{if it.peek().map(|x|x.text.as_str())==Some("Value"){raw!();arg!();}else if it.peek().map(|x|x.text.as_str()).map(|x|matches!(x,"From"|"Member")).unwrap_or(false){arg!();}else{raw!();}list!();},
+            "Call"=>{if it.peek().map(|x|x.text.as_str())==Some("Value"){raw!();arg!();}else if it.peek().map(|x|x.text.as_str()).map(|x|matches!(x,"From"|"Member"|"Type")).unwrap_or(false){arg!();}else{raw!();}list!();},
             "From"=>{if it.peek().map(|x|x.text.as_str())==Some("From"){arg!();}else{raw!();}raw!();},"Member"=>{raw!();arg!();},
-            "New"=>{ty!();list!();},"IsA"=>{ty!();arg!();},"Function"=>{if it.peek().map(|x|x.text.as_str())==Some("From"){arg!();}else{raw!();}},
+            "New"=>{ty!();list!();},"IsA"=>{ty!();arg!();},"Function"=>{if it.peek().map(|x|x.text.as_str()).map(|x|matches!(x,"From"|"Type")).unwrap_or(false){arg!();}else{raw!();}},
             "Native"=>{raw!();list!();},"Compile"=>{if it.peek().map(|x|x.text.as_str()).map(|x|matches!(x,"True"|"False")).unwrap_or(false){raw!();}else{raw!();arg!();contextual_list!(Context::Options);}},
             "Output" if context==Context::Options=>{arg!();},
             "Target"|"Entry" if context==Context::Options=>{raw!();},
@@ -105,7 +108,13 @@ pub fn parse(source:&str)->String {
         Ok(mut nodes)=>{
             fn ids(nodes:&mut [Node],seen:&mut std::collections::HashMap<String,usize>){for node in nodes{let count=seen.entry(node.id.clone()).or_default();if *count>0{node.id=format!("{}-{}",node.id,*count);}*count+=1;ids(&mut node.children,seen);}}
             ids(&mut nodes,&mut std::collections::HashMap::new());
-            serde_json::json!({"ok":true,"source":source,"nodes":nodes,"tokens":ts,"diagnostics":[]}).to_string()
+            let mut result=serde_json::json!({"ok":true,"source":source,"nodes":nodes,"tokens":ts,"diagnostics":[]});
+            if ts.iter().any(|t|!t.quoted&&!t.trivia&&matches!(t.text.as_str(),"Generic"|"Type")){
+                match generics::lower(&ts,source,&nodes){
+                    Ok(lower)=>{result["lowered_tokens"]=serde_json::to_value(lower.tokens).unwrap();result["generic_definitions"]=serde_json::to_value(lower.definitions).unwrap();},
+                    Err(error)=>{let failure:serde_json::Value=serde_json::from_str(&failed(source,error,None)).unwrap();result["generic_error"]=failure["error"].clone();result["generic_diagnostics"]=failure["diagnostics"].clone();}
+                }
+            }result.to_string()
         },
         Err(error)=>failed(source,error,Some(&ts))
     }

@@ -103,3 +103,7 @@ REPL 自动补充 Prefix 和 io，无需手动加载。未闭合的列表继续�
 ## 函数值与动态代码
 
 本轮新增 Func/Lambda、Code/ParseCode、Compile、Artifact、LoadArtifact 和动态 Module。它们全部保留前缀及括号列表规则，可直接用于 REPL；详细语法、显式快照与示例见 [NEXT_STAGE.md](NEXT_STAGE.md)。源码和 String 统一使用 UTF-8，Long 支持 64 位整数。
+
+## 静态泛型（0.8.0）
+
+Generic ( T ) ( Struct Box ( Field T Value ) ) 声明泛型；Type Box ( Int ) 实例化。带类型容器写 Type List ( Int )、Type Map ( String Int )；函数调用写 Call Type Identity ( Int ) ( 3 )。类型表达式也是独立子树，括号继续表示列表。完整示例、约束和首版限制见 [GENERICS.md](GENERICS.md)。

@@ -20,7 +20,7 @@ export interface TreeHost {
 export type AstBlock=Blockly.BlockSvg & {vsh?:NodeData};
 export type AstWorkspace=Blockly.WorkspaceSvg & {treeHost?:TreeHost};
 const sequence=(node:TreeNode,context:Slot)=>node.kind==='Prefix'||listNode(node)&&context.role==='body';
-const roleColour:Record<string,string>={type:'#8661b1',name:'#3c82aa',selector:'#a77e36',string:'#a87d3e',keyword:'#a15b99',args:'#378e80',params:'#378e80',names:'#378e80',body:'#378e80',options:'#378e80',indices:'#378e80'};
+const roleColour:Record<string,string>={type:'#8661b1',types:'#8661b1',typeparams:'#8661b1',name:'#3c82aa',selector:'#a77e36',string:'#a87d3e',keyword:'#a15b99',args:'#378e80',params:'#378e80',names:'#378e80',body:'#378e80',options:'#378e80',indices:'#378e80'};
 const columns=(value:string)=>[...value].reduce((n,c)=>n+(c.codePointAt(0)!>255?2:1),0);
 class NoteLabel extends Blockly.FieldLabel {
  constructor(value:string){super(value,'verysh-slot-note');this.setTooltip(value);}

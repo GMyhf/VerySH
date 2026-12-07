@@ -26,9 +26,9 @@ inline std::string display(const N_Value& v,std::set<const N_Object*>& path,int 
     if(!path.insert(&o).second)return "<cycle>";
     struct Pop{std::set<const N_Object*>& p;const N_Object* o;~Pop(){p.erase(o);}}pop{path,&o};
     if(depth>=16)return "<depth-limit>";
-    const bool list=v.type==native::ListType,map=v.type==native::MapType;
+    const bool list=ContainerKind(v)==native::ListType,map=ContainerKind(v)==native::MapType;
     const auto& def=o.definition();std::string out=list?"List (":map?"Map (":def.name+" (";
-    for(size_t i=0;i<o.fields.size();++i){if(i>=128){append(out," ...");break;}
+    for(size_t i=0;i<o.fields.size();++i){if(map&&o.fields[i].type==0)continue;if(i>=128){append(out," ...");break;}
         // Private object fields remain private even when formatted.
         if(!list&&!map&&(i>=def.fields.size()||def.fields[i].access!=0))continue;
         append(out," ");if(map&&i%2==0)append(out,"Pair ");
@@ -66,7 +66,7 @@ inline std::string run(const N_Value& pattern,const N_Value& values,bool named){
     const std::string function=named?"FormatMap":"Format";
     try{
         if(pattern.type!=N_STRING)throw std::runtime_error("Template 必须是 String（使用 & 开启字符串）");
-        if(values.type!=(named?native::MapType:native::ListType)||!values.object)throw std::runtime_error(named?"Values 必须是 Map":"Values 必须是 List");
+        if(ContainerKind(values)!=(named?native::MapType:native::ListType)||!values.object)throw std::runtime_error(named?"Values 必须是 Map":"Values 必须是 List");
         const auto& fields=values.object->fields;const auto& input=pattern.s;std::string result;size_t automatic=0,placeholder=0;bool autoMode=false,indexMode=false;
         for(size_t i=0;i<input.size();){char c=input[i++];if(c!='{'&&c!='}'){append(result,std::string(1,c));continue;}
             if(i<input.size()&&input[i]==c){append(result,std::string(1,c));++i;continue;}

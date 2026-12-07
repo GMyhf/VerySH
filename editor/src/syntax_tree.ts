@@ -1,7 +1,7 @@
 import type {Shape,SyntaxResult} from './model';
 import {documentShape,render} from './model';
 import type {Dependency} from './library';
-export type Role='any'|'expression'|'statement'|'type'|'name'|'string'|'keyword'|'selector'|'args'|'body'|'params'|'names'|'options'|'option'|'indices';
+export type Role='any'|'expression'|'statement'|'type'|'name'|'string'|'keyword'|'selector'|'args'|'body'|'params'|'names'|'options'|'option'|'indices'|'types'|'typeparams';
 export interface Slot {role:Role;label:string;binding?:'variable'|'function'|'module'|'type'|'member';words?:string[]}
 export interface TreeNode extends Shape {uid:string;children:TreeNode[];help?:string;dependency?:Dependency;draft?:string;originRole?:Role}
 export interface TreeState {root:TreeNode;loose:{node:TreeNode;x:number;y:number;width?:number}[];trash?:TreeNode[];x:number;y:number;compact:boolean}
@@ -12,15 +12,17 @@ export const listNode=(n:Shape)=>['list','parameters','indices','Prefix'].includ
 export const leafNode=(n:Shape)=>!n.children.length&&!listNode(n);
 export function makeTree(shape:Shape):TreeNode{return {...clone(shape),uid:'tree-'+(++serial),children:shape.children.map(makeTree)};}
 export const hole=()=>makeTree({id:'missing',kind:'empty',segments:[''],children:[],start:0,end:0});
-const statementKinds=new Set('Var Assign Def Class Struct Import Export Document Library Do Return Throw If For While ForEach Try Scope Field Public Private Protected Override Init'.split(' '));
+const statementKinds=new Set('Generic Var Assign Def Class Struct Import Export Document Library Do Return Throw If For While ForEach Try Scope Field Public Private Protected Override Init'.split(' '));
 export function statement(n:Shape){return statementKinds.has(n.kind)||['Nop','Break','Gap','Exit'].includes(text(n))||n.kind==='Compile'&&n.children.length===1;}
-const special=new Set('Prefix Def Init Lambda Class Struct Var Field For Try ForEach If While Scope Code Import Export Library Document Assign Do Return Throw Call From Member New IsA Function Native Compile List Map ParseCode Int Long Bool Char Double String Any Error'.split(' '));
-export function expression(n:Shape){return !statement(n)&&!listNode(n)&&n.kind!=='string'&&!['Output','Target','Entry','Capture','empty','invalid'].includes(n.kind)&&!(n.kind==='symbol'&&special.has(text(n)));}
+const special=new Set('Prefix Generic Type Def Init Lambda Class Struct Var Field For Try ForEach If While Scope Code Import Export Library Document Assign Do Return Throw Call From Member New IsA Function Native Compile List Map ParseCode Int Long Bool Char Double String Any Error'.split(' '));
+export function expression(n:Shape){return n.kind!=='Type'&&!statement(n)&&!listNode(n)&&n.kind!=='string'&&!['Output','Target','Entry','Capture','empty','invalid'].includes(n.kind)&&!(n.kind==='symbol'&&special.has(text(n)));}
 export function slot(parent:TreeNode,index:number,context:Role='any'):Slot{
  const e=(label='表达式'):Slot=>({role:'expression' as const,label}),name=(label:string,binding?:Slot['binding']):Slot=>({role:'name' as const,label,binding}),type:Slot={role:'type' as const,label:'类型'},body:Slot={role:'body' as const,label:'正文'},args:Slot={role:'args' as const,label:'实参列表'},params:Slot={role:'params' as const,label:'形参列表'},names:Slot={role:'names' as const,label:'名称列表'},word=(label:string,words:string[]):Slot=>({role:'keyword' as const,label,words});
  if(parent.kind==='Prefix'||context==='body')return {role:'statement' as const,label:'语句 '+(index+1)};
- if(listNode(parent)){if(context==='params')return index%2?name('形参名称','variable'):type;if(context==='names')return name('名称');if(context==='options')return {role:'option' as const,label:'选项 '+(index+1)};return e('第 '+(index+1)+' 项');}
+ if(listNode(parent)){if(context==='typeparams')return name('名称','type');if(context==='types')return type;if(context==='names'&&parent.originRole==='type')return name('类型参数','type');if(context==='params')return index%2?name('形参名称','variable'):type;if(context==='names')return name('名称');if(context==='options')return {role:'option' as const,label:'选项 '+(index+1)};return e('第 '+(index+1)+' 项');}
  switch(parent.kind){
+  case 'Generic':return index===0?{role:'typeparams',label:'类型参数',binding:'type'}:body;
+  case 'Type':return index===0?name(context==='selector'?'函数名称':'类型名称',context==='selector'?'function':'type'): {role:'types',label:'类型实参'};
   case 'Var':return index===0?type:parent.children[1]&&text(parent.children[1])==='@'?[type,word('数组声明',['@']),name('变量名称','variable'),{role:'indices' as const,label:'维度列表'}][index]??e():index===1?name('变量名称','variable'):e('初值');
   case 'Def':return index===0?type:index===parent.children.length-1?body:parent.children[index].kind==='parameters'||parent.children[index].kind==='list'?params:name('函数名称','function');
   case 'Lambda':return [type,params,{role:'names' as const,label:'捕获列表'},body][index]??e();
@@ -56,7 +58,7 @@ export function slot(parent:TreeNode,index:number,context:Role='any'):Slot{
   default:return e('操作数 '+(index+1));
  }
 }
-export function accepts(s:Slot,n:TreeNode){if(n.kind==='empty'||n.kind==='invalid')return false;switch(s.role){case 'expression':return expression(n);case 'statement':return statement(n)||expression(n);case 'type':return n.kind==='symbol'||n.kind==='From';case 'name':return n.kind==='symbol'&&/^[\p{L}_][\p{L}\p{N}_]*$/u.test(text(n));case 'selector':return ['symbol','From','Member'].includes(n.kind);case 'string':return n.kind==='string';case 'keyword':return n.kind==='symbol'&&(!s.words||s.words.includes(text(n)));case 'args':case 'body':case 'params':case 'names':case 'options':return ['list','parameters'].includes(n.kind);case 'indices':return n.kind==='indices';case 'option':return ['Output','Target','Entry','Capture'].includes(n.kind);default:return true;}}
+export function accepts(s:Slot,n:TreeNode){if(n.kind==='empty'||n.kind==='invalid')return false;switch(s.role){case 'expression':return expression(n);case 'statement':return statement(n)||expression(n);case 'type':return ['symbol','From','Type'].includes(n.kind);case 'name':return n.kind==='symbol'&&/^[\p{L}_][\p{L}\p{N}_]*$/u.test(text(n));case 'selector':return ['symbol','From','Member','Type'].includes(n.kind);case 'string':return n.kind==='string';case 'keyword':return n.kind==='symbol'&&(!s.words||s.words.includes(text(n)));case 'args':case 'body':case 'params':case 'names':case 'options':case 'types':case 'typeparams':return ['list','parameters'].includes(n.kind);case 'indices':return n.kind==='indices';case 'option':return ['Output','Target','Entry','Capture'].includes(n.kind);default:return true;}}
 export function asSlot(s:Slot,node:TreeNode){if(!accepts(s,node))throw Error(s.label+'不能接入此节点');if(s.role==='statement'&&!statement(node)){const wrapper=makeTree({id:'do',kind:'Do',segments:['Do ',''],children:[],start:0,end:0});wrapper.children=[node];return wrapper;}return node;}
 export function readNode(source:string,s:Slot,parse:(source:string)=>SyntaxResult):TreeNode{
  let wrapper='Prefix\n',extract=(nodes:Shape[])=>nodes[1];
@@ -67,6 +69,8 @@ export function readNode(source:string,s:Slot,parse:(source:string)=>SyntaxResul
  else if(s.role==='selector'){wrapper+='Do Call '+source+' ()';extract=ns=>ns[1]?.children[0]?.children[0];}
  else if(s.role==='args'){wrapper+='Do Call __F '+source;extract=ns=>ns[1]?.children[0]?.children.at(-1)!;}
  else if(s.role==='params'){wrapper+='Def Int __F '+source+' ()';extract=ns=>ns[1]?.children[2];}
+ else if(s.role==='types'){wrapper+='Var Type List '+source+' __Name List ()';extract=ns=>ns[1]?.children[0]?.children[1];}
+ else if(s.role==='typeparams'){wrapper+='Generic '+source+' ( Struct __Type () )';extract=ns=>ns[1]?.children[0];}
  else if(s.role==='names'){wrapper+='Export '+source;extract=ns=>ns[1]?.children[0];}
  else if(s.role==='body'){wrapper+='Scope '+source;extract=ns=>ns[1]?.children[0];}
  else if(s.role==='options'){wrapper+='Do Compile DLL __Unit '+source;extract=ns=>ns[1]?.children[0]?.children[2];}

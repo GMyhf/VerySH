@@ -3,6 +3,7 @@ import * as Chinese from 'blockly/msg/zh-hans';
 import type {SyntaxResult} from './model';
 import {documentShape,render,byteToChar} from './model';
 import {symbolChoices,builtinTypes,visible,declarations,issues,type Parser} from './language';
+import {genericApplication} from './symbol_edits';
 import type {SymbolChoice,SymbolKind,SourceFix} from './symbol_edits';
 import {libraryCategories,dependencyPlan,type PaletteEntry} from './library';
 import {modal} from './ui';
@@ -180,7 +181,7 @@ export class Blocks implements TreeHost {
   let at=locate(this.state,this.identity(block));if(!at)return;
   let kind:SymbolKind='variable',declaration=false,selector:string|undefined;
   const parent=at.parent,context=at.context,parentAt=parent?locate(this.state,parent.uid):undefined;
-  if(context.role==='type'||context.binding==='type'){kind='type';declaration=context.role==='name';}
+  if(context.role==='type'||context.binding==='type'){kind='type';declaration=context.role==='name'&&parent?.kind!=='Type';}
   else if(context.binding==='module'||parent?.kind==='From'&&parentAt?.context.binding==='module'){kind='module';selector=parent?.kind==='From'&&at.index===1?text(parent.children[0]):undefined;}
   else if(context.role==='selector'||context.binding==='function'||parent?.kind==='Member'&&parentAt?.context.role==='selector'){kind='function';declaration=parent?.kind==='Def';}
   else declaration=context.role==='name';
@@ -189,7 +190,7 @@ export class Blocks implements TreeHost {
   return {at,kind,declaration,selector};
  }
  choices(block:AstBlock){const info=this.choiceLocation(block);if(!info)return [];const {file,files}=this.symbolContext(),source=this.source();return symbolChoices(source,file,byteToChar(source,info.at.node.start),files,this.parser,info.kind,{selector:info.selector,declaration:info.declaration,entries:this.templates});}
- selectChoice(block:AstBlock,choice:SymbolChoice){const info=this.choiceLocation(block);if(!info)return;this.change(()=>{const at=info.at,next=readNode(choice.value,at.context,this.parser);next.help=choice.help;next.dependency=info.declaration?undefined:choice.dependency;if(at.parent){at.parent.children[at.index]=next;if(at.parent.kind==='Call'){at.parent.help=choice.help;const args=at.parent.children.at(-1)!;while(listNode(args)&&args.children.length<(choice.arity??0))insertChild(args,args.children.length,hole(),'args');}}else{const item=this.state.loose.find(n=>n.node.uid===at.node.uid);if(item)item.node=next;}this.front=next.uid;});}
+ selectChoice(block:AstBlock,choice:SymbolChoice){const info=this.choiceLocation(block);if(!info)return;this.change(()=>{const at=info.at,value=!info.declaration&&at.parent?.kind!=='Type'?genericApplication(choice.value,choice.genericParameters):choice.value,next=readNode(value,at.context,this.parser);next.help=choice.help;next.dependency=info.declaration?undefined:choice.dependency;if(at.parent){at.parent.children[at.index]=next;if(at.parent.kind==='Call'){at.parent.help=choice.help;const args=at.parent.children.at(-1)!;while(listNode(args)&&args.children.length<(choice.arity??0))insertChild(args,args.children.length,hole(),'args');}}else{const item=this.state.loose.find(n=>n.node.uid===at.node.uid);if(item)item.node=next;}this.front=next.uid;});}
  choiceHelp(choice:SymbolChoice){this.onHelp(choice.label+' 帮助',choice.help||choice.detail);}
  private applyFix(fix:SourceFix){if(fix.file&&fix.file!==this.symbolContext().file||this.source()!==fix.expected){this.onNotice('内容已变化，请重新打开修复菜单。');return;}this.change(()=>{this.state.root=readDocument(this.parser(fix.source)).root;});}
  validateLeaf(block:AstBlock,value:string){try{const context=block.vsh!.context,node=readNode(value,context.role==='any'?{role:block.vsh!.node.kind==='string'?'string':'expression',label:context.label}:context,this.parser);if(!leafNode(node)||node.kind!==block.vsh!.node.kind){setTimeout(()=>this.replace(block,node),0);return null;}return text(node);}catch{return null;}}

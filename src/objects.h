@@ -27,6 +27,13 @@ struct N_Object {
     const native::ObjectType& definition()const{return types->at(dynamic_type-6);}
 };
 N_Value ObjectConvert(const N_Value& value,int type);
+inline int ContainerKind(const native::ObjectType& type){
+    if(type.base==native::ListType||type.base==native::MapType)return type.base;
+    return type.name=="List"?native::ListType:type.name=="Map"?native::MapType:0;
+}
+inline int ContainerKind(const N_Value& value){return value.object?ContainerKind(value.object->definition()):0;}
+void CheckContainerWrite(N_Object& object,const N_Value& value);
+std::string GenericTypeName(const std::vector<native::ObjectType>& types,int type,int depth=0);
 std::string ObjectText(const N_Value& value);
 bool ObjectIsA(const N_Object& object,int type);
 bool ObjectEqual(const N_Value& a,const N_Value& b);

@@ -275,7 +275,7 @@ static int begin_expr(State& s,int id,int expected){
     if(e.kind==UserCall&&e.children.size()!=s.program.user_functions.at(e.aux).types.size())throw std::runtime_error("Function argument count: "+e.text);
     if(expected<0&&e.kind!=Name&&e.kind!=Array&&e.kind!=StringRef&&e.kind!=Member)throw std::runtime_error("Variable expected");
     if(expected==0&&(e.kind==String||e.kind==StringRef||e.kind==ToString))throw std::runtime_error("Numeric expression expected");
-    if(e.kind==NewObject){const ObjectType& type=s.program.object_types.at(e.aux-6);size_t count=type.is_class?(type.constructor<0?0:s.program.user_functions.at(type.constructor).types.size()):type.fields.size();if(e.children.size()!=count&&(type.is_class||!e.children.empty()))throw std::runtime_error("New argument count: "+type.name);}
+    if(e.kind==NewObject&&s.program.object_types.at(e.aux-6).base!=ListType){const ObjectType& type=s.program.object_types.at(e.aux-6);size_t count=type.is_class?(type.constructor<0?0:s.program.user_functions.at(type.constructor).types.size()):type.fields.size();if(e.children.size()!=count&&(type.is_class||!e.children.empty()))throw std::runtime_error("New argument count: "+type.name);}
     Frame f(expected,s.values.size());f.debug_id=id;
     if(e.kind==Call){
         FunctionCache& cache=s.functions_cache.at(id);
@@ -296,6 +296,7 @@ static int child_expected(State& s,int id,int child){
     if(e.kind==ToString)expected=AnyValue;
     if(e.kind==Cast)expected=e.aux==AnyValue?AnyValue:e.aux==N_STRING?N_STRING:0;
     if(e.kind==Binary&&s.frame().expected==N_STRING)expected=N_STRING;
+    if(e.kind==Binary&&(e.aux==13||e.aux==14))expected=AnyValue;
     if(e.kind==Binary&&e.aux==1&&s.frame().expected==AnyValue)expected=AnyValue;
     if(e.kind==Call){
         if(e.text=="Load")expected=child==0?N_STRING:0;
@@ -428,7 +429,7 @@ static int object_child_expected(State& s,int id,int child){const Expr& e=s.expr
     if(e.kind==Collection){if(e.aux==MakeMap)return child%2==0?(int)N_STRING:(int)AnyValue;if(e.aux==MakeError)return N_STRING;if(e.aux>=MapGet&&e.aux<=MapSize&&child==1)return N_STRING;return AnyValue;}
     if(e.kind==Member||e.kind==IsNullValue||e.kind==IsAValue)return 127;
     if(e.kind==MethodCall){if(child==0)return 127;if(s.values.at(s.frame().base).value.type==NativeType)return AnyValue;int function=method_id(s,e,s.values.at(s.frame().base));s.frame().script_function=function;return s.program.user_functions.at(function).types.at(child-1);}
-    if(e.kind==NewObject){const ObjectType& type=s.program.object_types.at(e.aux-6);if(!type.is_class){if(e.children.size()!=type.fields.size())throw std::runtime_error("Struct constructor needs all fields, or no arguments");return type.fields.at(child).type;}if(type.constructor<0)throw std::runtime_error("Class has no Init parameters");const UserFunction& f=s.program.user_functions.at(type.constructor);if(e.children.size()!=f.types.size())throw std::runtime_error("Init argument count");return f.types.at(child);}return 127;
+    if(e.kind==NewObject){const ObjectType& type=s.program.object_types.at(e.aux-6);if(type.base==ListType)return AnyValue;if(type.base==MapType)throw std::runtime_error("Initialize a typed Map with Map ( Pair ... )");if(!type.is_class){if(e.children.size()!=type.fields.size())throw std::runtime_error("Struct constructor needs all fields, or no arguments");return type.fields.at(child).type;}if(type.constructor<0)throw std::runtime_error("Class has no Init parameters");const UserFunction& f=s.program.user_functions.at(type.constructor);if(e.children.size()!=f.types.size())throw std::runtime_error("Init argument count");return f.types.at(child);}return 127;
 }
 static void construct_base(State& s,int type,const N_Value& receiver){int base=s.program.object_types.at(type-6).base;if(!base)return;construct_base(s,base,receiver);int init=s.program.object_types.at(base-6).constructor;if(init>=0)call_generated(s,init,std::vector<N_Value>(),receiver);}
 static int collection_operation(State&,int,int);
@@ -447,11 +448,11 @@ static int object_operation(State& s,int id,int){const Expr& e=s.expr(id);size_t
     if((e.kind==Member||e.kind==MethodCall)&&s.values.at(base).value.type==NativeType){result=external_member(s,e,base);s.finish(ResultValue(std::move(result)));return 1;}
     if(e.kind==NullValue){s.finish(ResultValue(N_Value(0)));return 1;}
     if(e.kind==SelfValue||e.kind==BaseValue){if(s.users.empty()||!s.users.back().receiver.object)throw std::runtime_error("Self requires a method");result=s.users.back().receiver;ResultValue value(result);if(e.kind==BaseValue){int parent=s.program.object_types.at(s.users.back().owner-6).base;if(!parent)throw std::runtime_error("Base requires inheritance");value.value.type=parent;value.base_view=true;}s.finish(value);return 1;}
-    if(e.kind==Member){const ResultValue receiver=s.values.at(base);if(!receiver.value.object)throw std::runtime_error("Member access on Null or primitive");const ObjectType& type=s.program.object_types.at(receiver.value.type-6);auto& cache=s.member_cache.at(id);if(cache.type!=receiver.value.type){size_t index=0;while(index<type.fields.size()&&type.fields[index].name!=e.text)++index;if(index==type.fields.size())throw std::runtime_error("Unknown field: "+e.text);cache={receiver.value.type,index};}const ObjectField& field=type.fields[cache.index];access_member(s,field.access,field.owner);N_Value& slot=receiver.value.object->fields.at(cache.index);int expected=s.frame().expected;if(expected<0&&expected!=-100&&slot.type!=-expected)throw std::runtime_error("Reference parameter type mismatch");if(expected==N_STRING&&slot.type!=N_STRING)throw std::runtime_error("String member expected");ResultValue value(slot,expected<0?&slot:NULL);value.pin=receiver.value.object;s.finish(value);return 1;}
+    if(e.kind==Member){const ResultValue receiver=s.values.at(base);if(!receiver.value.object)throw std::runtime_error("Member access on Null or primitive");if(ContainerKind(receiver.value))throw std::runtime_error("Container fields are private; use List/Map operations");const ObjectType& type=s.program.object_types.at(receiver.value.type-6);auto& cache=s.member_cache.at(id);if(cache.type!=receiver.value.type){size_t index=0;while(index<type.fields.size()&&type.fields[index].name!=e.text)++index;if(index==type.fields.size())throw std::runtime_error("Unknown field: "+e.text);cache={receiver.value.type,index};}const ObjectField& field=type.fields[cache.index];access_member(s,field.access,field.owner);N_Value& slot=receiver.value.object->fields.at(cache.index);int expected=s.frame().expected;if(expected<0&&expected!=-100&&slot.type!=-expected)throw std::runtime_error("Reference parameter type mismatch");if(expected==N_STRING&&slot.type!=N_STRING)throw std::runtime_error("String member expected");ResultValue value(slot,expected<0?&slot:NULL);value.pin=receiver.value.object;s.finish(value);return 1;}
     if(e.kind==IsNullValue||e.kind==IsAValue){const N_Value& value=s.values.at(base).value;if((value.type>0&&value.type<6)||value.type==N_LONG)throw std::runtime_error("Object expression required");result=N_Value::boolean(e.kind==IsNullValue?!value.object:value.object&&ObjectIsA(*value.object,e.aux));s.finish(ResultValue(std::move(result)));return 1;}
     if(e.kind==MethodCall){int function=method_id(s,e,s.values.at(base));N_Value receiver=s.values.at(base).value;std::vector<N_Value> args;for(size_t i=1;i<e.children.size();++i)args.push_back(std::move(s.values.at(base+i).value));result=call_generated(s,function,std::move(args),receiver);s.finish(ResultValue(std::move(result)));return 1;}
     if(e.kind==NewObject){const ObjectType& type=s.program.object_types.at(e.aux-6);result=s.make_object(e.aux,id);std::vector<N_Value> args;for(size_t i=0;i<e.children.size();++i)args.push_back(std::move(s.values.at(base+i).value));
-        if(!type.is_class){if(!args.empty()&&args.size()!=type.fields.size())throw std::runtime_error("Struct constructor argument count");for(size_t i=0;i<args.size();++i)result.object->fields[i]=ConvertOwned(std::move(args[i]),type.fields[i].type);}
+        if(type.base==ListType){if(args.size()>1000000)throw std::runtime_error("List exceeds one million items");for(const auto& arg:args){CheckContainerWrite(*result.object,arg);result.object->fields.push_back(ConvertOwned(arg,arg.type));}}else if(type.base==MapType){if(!args.empty())throw std::runtime_error("Initialize a typed Map with Map ( Pair ... )");}else if(!type.is_class){if(!args.empty()&&args.size()!=type.fields.size())throw std::runtime_error("Struct constructor argument count");for(size_t i=0;i<args.size();++i)result.object->fields[i]=ConvertOwned(std::move(args[i]),type.fields[i].type);}
         else{construct_base(s,e.aux,result);if(type.constructor>=0)call_generated(s,type.constructor,std::move(args),result);else if(!args.empty())throw std::runtime_error("Class has no Init parameters");}s.finish(ResultValue(std::move(result)));return 1;}
     throw std::runtime_error("Unknown object operation");
 }
@@ -566,21 +567,21 @@ static N_Value fused_eval(State& s,int id,const InlineEnv* env){
             if(values.size()>1000000)throw std::runtime_error("Container exceeds its item limit");N_Value result=s.make_object(ListType,id);result.object->fields.reserve(values.size());for(const auto& value:values)result.object->fields.push_back(copy_value(value));s.heap.charge(result.object->fields.capacity()*sizeof(N_Value));return result;
         }
         if(e.aux>=ListGet&&e.aux<=ListSize){
-            N_Value receiver=fused_eval(s,e.children.at(0),env);N_Value argument,input;if(e.children.size()>1)argument=fused_eval(s,e.children.at(1),env);if(e.children.size()>2)input=fused_eval(s,e.children.at(2),env);if(receiver.type!=ListType||!receiver.object)throw std::runtime_error("List operation requires a non-null List");auto& fields=receiver.object->fields;
+            N_Value receiver=fused_eval(s,e.children.at(0),env);N_Value argument,input;if(e.children.size()>1)argument=fused_eval(s,e.children.at(1),env);if(e.children.size()>2)input=fused_eval(s,e.children.at(2),env);if(ContainerKind(receiver)!=ListType||!receiver.object)throw std::runtime_error("List operation requires a non-null List");auto& fields=receiver.object->fields;
             if(e.aux==ListSize)return N_Value::integer((int)fields.size());
             if(e.aux==ListPop){if(fields.empty())throw std::runtime_error("ListPop on an empty List");N_Value result=copy_value(fields.back());fields.pop_back();return result;}
-            if(e.aux==ListPush){if(fields.size()>=1000000)throw std::runtime_error("List exceeds one million items");auto old=fields.capacity();fields.push_back(copy_value(argument));s.heap.charge((fields.capacity()-old)*sizeof(N_Value));return N_Value::integer((int)fields.size());}
+            if(e.aux==ListPush){if(fields.size()>=1000000)throw std::runtime_error("List exceeds one million items");auto old=fields.capacity();CheckContainerWrite(*receiver.object,argument);fields.push_back(copy_value(argument));s.heap.charge((fields.capacity()-old)*sizeof(N_Value));return N_Value::integer((int)fields.size());}
             double position=argument.number();if(!(position>=0&&position<fields.size())||position!=(size_t)position)throw std::runtime_error("List index out of range or not an integer");size_t index=(size_t)position;
-            if(e.aux==ListGet)return copy_value(fields[index]);fields[index]=copy_value(input);return N_Value::boolean(true);
+            if(e.aux==ListGet)return copy_value(fields[index]);CheckContainerWrite(*receiver.object,input);fields[index]=copy_value(input);return N_Value::boolean(true);
         }
         if(e.aux==MakeMap){if(e.children.size()>2000000)throw std::runtime_error("Container exceeds its item limit");std::vector<N_Value> values;values.reserve(e.children.size());for(int child:e.children){values.push_back(fused_eval(s,child,env));if(values.size()%2&&values.back().type!=N_STRING)throw std::runtime_error("Map key must be String");}N_Value result=s.make_object(MapType,id);for(size_t i=0;i<values.size();i+=2){auto& fields=result.object->fields;size_t at=map_position(*result.object,values[i].s);if(at==fields.size()){fields.push_back(values[i]);fields.push_back(copy_value(values[i+1]));map_inserted(*result.object,at);}else fields[at+1]=copy_value(values[i+1]);}s.heap.charge(result.object->fields.capacity()*sizeof(N_Value)+result.object->map_size*64);return result;}
         N_Value receiver=fused_eval(s,e.children.at(0),env),key,input;
         if(e.children.size()>1)key=fused_eval(s,e.children.at(1),env);if(e.children.size()>2)input=fused_eval(s,e.children.at(2),env);
-        if(!receiver.object||receiver.type!=MapType)throw std::runtime_error("Map operation requires a non-null Map");auto& object=*receiver.object;auto& fields=object.fields;
+        if(!receiver.object||ContainerKind(receiver)!=MapType)throw std::runtime_error("Map operation requires a non-null Map");auto& object=*receiver.object;auto& fields=object.fields;
         if(e.aux==MapSize){map_refresh(object);return N_Value::integer((int)object.map_size);}
         if(key.type!=N_STRING)throw std::runtime_error("Map key must be String");
         size_t at=map_position(object,key.s);bool found=at<fields.size();
-        if(e.aux==MapSet){size_t old=fields.capacity();if(!found){if(fields.size()>=2000000)throw std::runtime_error("Map exceeds one million entries");fields.push_back(key);fields.push_back(copy_value(input));map_inserted(object,at);s.heap.charge((fields.capacity()-old)*sizeof(N_Value)+64+key.s.size()*2);}else fields[at+1]=copy_value(input);return N_Value::boolean(true);}
+        if(e.aux==MapSet){CheckContainerWrite(object,input);size_t old=fields.capacity();if(!found){if(fields.size()>=2000000)throw std::runtime_error("Map exceeds one million entries");fields.push_back(key);fields.push_back(copy_value(input));map_inserted(object,at);s.heap.charge((fields.capacity()-old)*sizeof(N_Value)+64+key.s.size()*2);}else fields[at+1]=copy_value(input);return N_Value::boolean(true);}
         if(e.aux==MapHas)return N_Value::boolean(found);
         if(e.aux==MapGet){if(!found)throw std::runtime_error("Missing Map key: "+key.s);return copy_value(fields[at+1]);}
         if(e.aux==MapRemove){if(found){object.map_index->erase(key.s);fields[at]=N_Value(0);fields[at+1]=N_Value(0);--object.map_size;if(++object.map_deleted>=4096&&(object.map_deleted>=object.map_size*8||object.map_size==0))map_compact(object);}return N_Value::boolean(found);}
@@ -719,8 +720,8 @@ static Json module_output(State& s,const N_Value& v,int depth=0){
     if(depth>64)throw std::runtime_error("ABI value exceeds nesting limit");
     if(v.external)return Json{{"$resource",v.type},{"value",plain_json(s,v)}};
     if(v.object&&(v.type>=16||v.type==NativeType||v.type==PythonType)){s.external_objects.push_back(copy_value(v));return Json{{"$native",s.external_objects.size()-1},{"type",v.object->definition().name}};}
-    if(v.object&&v.type==ListType){Json out=Json::array();for(const auto& item:v.object->fields)out.push_back(module_output(s,item,depth+1));return out;}
-    if(v.object&&v.type==MapType){Json out=Json::object();for(size_t i=0;i<v.object->fields.size();i+=2)if(v.object->fields[i].type!=0)out[v.object->fields[i].s]=module_output(s,v.object->fields[i+1],depth+1);return out;}
+    if(v.object&&ContainerKind(v)==ListType){Json out=Json::array();for(const auto& item:v.object->fields)out.push_back(module_output(s,item,depth+1));return out;}
+    if(v.object&&ContainerKind(v)==MapType){Json out=Json::object();for(size_t i=0;i<v.object->fields.size();i+=2)if(v.object->fields[i].type!=0)out[v.object->fields[i].s]=module_output(s,v.object->fields[i+1],depth+1);return out;}
     return plain_json(s,v);
 }
 std::string CallModuleJson(Module* module,const std::string& name,const std::string& input){
@@ -802,7 +803,7 @@ public:
     bool done()const{return p==bytes.size();}
 };
 std::vector<unsigned char> Encode(const Program& p){
-    Writer w;w.u32(8);w.u32(p.target_bits);w.text(p.source);w.text(p.origin);w.u32(p.entry);w.data(p.code);
+    Writer w;w.u32(9);w.u32(p.target_bits);w.text(p.source);w.text(p.origin);w.u32(p.entry);w.data(p.code);
     w.u32((unsigned int)p.expressions.size());for(const Expr& e:p.expressions){w.u32(e.kind);w.u32(e.aux);w.text(e.text);w.text(e.space);w.ints(e.children);}
     w.u32((unsigned int)p.statements.size());for(const Statement& s:p.statements){w.u32(s.kind);w.u32(s.line);w.u32(s.type);w.text(s.name);w.ints(s.expressions);w.ints(s.children);w.ints(s.fields);w.u32((unsigned)s.bindings.size());for(const auto& name:s.bindings)w.text(name);}
     w.ints(p.roots);w.u32((unsigned int)p.libraries.size());for(const PackedLibrary& l:p.libraries){w.text(l.name);w.data(l.bytes);}
@@ -818,7 +819,7 @@ std::vector<unsigned char> Encode(const Program& p){
 }
 static void check_ids(const std::vector<int>& ids,size_t count){for(int id:ids)if(id<0||(size_t)id>=count)throw std::runtime_error("Invalid payload reference");}
 Program Decode(const std::vector<unsigned char>& data){
-    Reader r(data);unsigned int version=r.u32();if(version!=8)throw std::runtime_error("Unsupported native payload version");Program p;p.target_bits=(int)r.u32();p.prefix=true;p.source=r.text();p.origin=r.text();p.entry=r.u32();p.code=r.data();
+    Reader r(data);unsigned int version=r.u32();if(version!=9)throw std::runtime_error("Unsupported native payload version");Program p;p.target_bits=(int)r.u32();p.prefix=true;p.source=r.text();p.origin=r.text();p.entry=r.u32();p.code=r.data();
     size_t n=r.count(16);p.expressions.reserve(n);
     for(size_t i=0;i<n;++i){Expr e;e.kind=r.u32();e.aux=r.u32();e.text=r.text();e.space=r.text();e.children=r.ints();if(e.kind<Number||e.kind>ForeignCall)throw std::runtime_error("Invalid expression kind");p.expressions.push_back(std::move(e));}
     n=r.count(28);p.statements.reserve(n);

@@ -455,5 +455,30 @@
     "label": "调用三级子库",
     "source": "Call From From From Py Text Regex FindAll ( & \"[0-9]+\" & \"A12\" )",
     "category": "模块 / 编译"
+  },
+  {
+    "label": "泛型结构体",
+    "source": "Generic ( T ) ( Struct Box ( Field T Value ) )",
+    "category": "函数 / 对象 / 泛型"
+  },
+  {
+    "label": "泛型函数",
+    "source": "Generic ( T ) ( Def T Identity ( T X ) ( Return X ) )",
+    "category": "函数 / 对象 / 泛型"
+  },
+  {
+    "label": "类型应用",
+    "source": "Type List ( Int )",
+    "category": "数据 / 类型"
+  },
+  {
+    "label": "带类型的列表",
+    "source": "Var Type List ( Int ) Values List ( 1 2 3 )",
+    "category": "数据 / 泛型容器"
+  },
+  {
+    "label": "带类型的映射",
+    "source": "Var Type Map ( String Int ) Values Map ( Pair & \"key\" 1 )",
+    "category": "数据 / 泛型容器"
   }
 ]

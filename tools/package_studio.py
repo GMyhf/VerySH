@@ -26,6 +26,6 @@ from package_autopku import package_autopku
 package=package_autopku()
 for target in [package,*sorted((ROOT/'dist').glob('VerySh-linux-*.tar.gz')),*sorted((ROOT/'dist').glob('VerySh-darwin-*.tar.gz'))]:
     archives.append({'file':target.name,'bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest()})
-manifest={'version':version,'abi':2,'payload':8,'architectures':['x64','x86'],'artifacts':archives}
+manifest={'version':version,'abi':2,'payload':9,'architectures':['x64','x86'],'artifacts':archives}
 (ROOT/'dist/release-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print(json.dumps(manifest,ensure_ascii=False,indent=2))

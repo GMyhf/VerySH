@@ -7,14 +7,14 @@ static Json plain_json(State& s,const N_Value& v,int depth=0){
     if(v.type==NativeType)return Json{{"$native",std::stoll(v.object->text)}};
     if(v.type==PythonType)return Json{{"$object",std::stoll(v.object->text)}};
     if(v.type==FuncType){for(size_t i=0;i<s.callbacks.size();++i)if(s.callbacks[i].object==v.object)return Json{{"$function",i}};s.callbacks.push_back(v);return Json{{"$function",s.callbacks.size()-1}};}
-    if(v.type==ListType){Json a=Json::array();for(const auto& x:v.object->fields)a.push_back(plain_json(s,x,depth+1));return a;}
-    if(v.type==MapType){Json a=Json::object();for(size_t i=0;i<v.object->fields.size();i+=2)if(v.object->fields[i].type!=0)a[v.object->fields[i].s]=plain_json(s,v.object->fields[i+1],depth+1);return a;}
+    if(ContainerKind(v)==ListType){Json a=Json::array();for(const auto& x:v.object->fields)a.push_back(plain_json(s,x,depth+1));return a;}
+    if(ContainerKind(v)==MapType){Json a=Json::object();for(size_t i=0;i<v.object->fields.size();i+=2)if(v.object->fields[i].type!=0)a[v.object->fields[i].s]=plain_json(s,v.object->fields[i+1],depth+1);return a;}
     throw std::runtime_error("This value cannot be passed through a JSON library binding");
 }
 static Json python_json(State& s,const N_Value& v,int depth=0){
     if(depth>64)throw std::runtime_error("Python value exceeds nesting limit");
-    if(v.type==ListType&&v.object){Json out=Json::array();for(const auto& item:v.object->fields)out.push_back(python_json(s,item,depth+1));return out;}
-    if(v.type==MapType&&v.object){Json out=Json::object();bool tagged=false;for(size_t i=0;i<v.object->fields.size();i+=2){if(v.object->fields[i].type==0)continue;const auto& key=v.object->fields[i].s;tagged=tagged||key=="$object"||key=="$function"||key=="$vsh_map";out[key]=python_json(s,v.object->fields[i+1],depth+1);}if(tagged){Json pairs=Json::array();for(auto it=out.begin();it!=out.end();++it)pairs.push_back(Json::array({it.key(),it.value()}));return Json{{"$vsh_map",pairs}};}return out;}
+    if(ContainerKind(v)==ListType&&v.object){Json out=Json::array();for(const auto& item:v.object->fields)out.push_back(python_json(s,item,depth+1));return out;}
+    if(ContainerKind(v)==MapType&&v.object){Json out=Json::object();bool tagged=false;for(size_t i=0;i<v.object->fields.size();i+=2){if(v.object->fields[i].type==0)continue;const auto& key=v.object->fields[i].s;tagged=tagged||key=="$object"||key=="$function"||key=="$vsh_map";out[key]=python_json(s,v.object->fields[i+1],depth+1);}if(tagged){Json pairs=Json::array();for(auto it=out.begin();it!=out.end();++it)pairs.push_back(Json::array({it.key(),it.value()}));return Json{{"$vsh_map",pairs}};}return out;}
     return plain_json(s,v,depth);
 }
 static N_Value json_value(State& s,const Json& j){

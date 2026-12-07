@@ -5,7 +5,7 @@ export const editorText=(source:string)=>source.replace(/\r\n?/g,'\n');
 export class TextBuffers extends Map<string,string>{override set(file:string,source:string){return super.set(file,editorText(source));}}
 export interface SyntaxNode {id:string;kind:string;text:string;start:number;end:number;children:SyntaxNode[]}
 export interface SyntaxDiagnostic {message:string;line:number;column:number;start:number;end:number;node_id:string;kind:string}
-export interface SyntaxResult {diagnostics?:SyntaxDiagnostic[];ok:boolean;source:string;nodes?:SyntaxNode[];error?:string;tokens?:{text:string;start:number;end:number;line:number;quoted:boolean;trivia:boolean}[]}
+export interface SyntaxResult {generic_error?:string;generic_diagnostics?:SyntaxDiagnostic[];diagnostics?:SyntaxDiagnostic[];ok:boolean;source:string;nodes?:SyntaxNode[];error?:string;tokens?:{text:string;start:number;end:number;line:number;quoted:boolean;trivia:boolean}[]}
 export interface Shape {id:string;kind:string;segments:string[];children:Shape[];start:number;end:number;literalEncoded?:boolean}
 const decoder=new TextDecoder(); const encoder=new TextEncoder();
 export function shape(node:SyntaxNode,bytes:Uint8Array):Shape {

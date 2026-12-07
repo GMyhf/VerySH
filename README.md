@@ -14,6 +14,10 @@ Var Func AddOffset Lambda Int ( Int X ) ( Offset ) (
 Do Call EchoLine ( $ Call Value AddOffset ( 5 ) )
 ```
 
+## 0.8.0 开发版：静态泛型
+
+新增 Generic 类型参数声明和 Type 前缀应用，支持带类型 List/Map、泛型 Struct/Class 及显式实例化函数；文本与积木共用 AST，保留 Struct 值复制和容器共享引用。完整示例见 [samples/generics.verysh](samples/generics.verysh)，使用范围与首版限制见 [泛型说明](docs/GENERICS.md)。当前 GitHub 已发布的 0.7.21 安装包不包含本节新语法；请使用 0.8.0 本地构建。
+
 ## 当前发布与开源许可
 
 当前版本为 **0.7.21**：[GitHub Release 与全部下载](https://github.com/Very12345/VerySH/releases/latest)。

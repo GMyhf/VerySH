@@ -1,7 +1,7 @@
 [package]
 license = "MIT"
 name = "verysh-studio-server"
-version = "0.7.21"
+version = "0.8.0"
 edition = "2021"
 
 [dependencies]

@@ -7,6 +7,7 @@
 #include <iomanip>
 #include <filesystem>
 #include "syntax_frontend.h"
+#include "generic_checks.h"
 
 namespace native {
 bool IsPrefix(const N_Read& source){
@@ -19,10 +20,12 @@ namespace {
 struct Token {std::string text,file;int line;bool quoted;size_t start,end;std::shared_ptr<std::string> source;};
 bool identifier(const std::string& name){if(name.empty())return false;unsigned char c=name[0];if(c<128&&!std::isalpha(c)&&c!='_')return false;for(unsigned char v:name)if(v<128&&!std::isalnum(v)&&v!='_')return false;return true;}
 
-std::vector<Token> lex(const std::string& path,const N_Read& source){
+std::vector<Token> lex(const std::string& path,const N_Read& source,std::vector<std::string>* generic_definitions=nullptr){
     std::string text;for(size_t i=0;i<source.Size();++i)text+=source.Line(i)+"\n";auto result=SyntaxTree(text);if(!result.value("ok",false))throw std::runtime_error(path+":"+result.value("error","Invalid syntax"));
+    if(result.contains("generic_error"))throw std::runtime_error(path+":"+result["generic_error"].get<std::string>());
+    if(generic_definitions&&result.contains("generic_definitions"))*generic_definitions=result["generic_definitions"].get<std::vector<std::string>>();
     const size_t header=ReadHeader(source).line;std::vector<Token> tokens;auto original=std::make_shared<std::string>(text);
-    for(const auto& raw:result["tokens"]){if(raw["trivia"].get<bool>()||raw["line"].get<size_t>()==header+1)continue;Token t;t.text=raw["text"].get<std::string>();t.line=raw["line"].get<int>();t.file=path;t.source=original;t.start=raw["start"].get<size_t>();t.end=raw["end"].get<size_t>();t.quoted=raw["quoted"].get<bool>();tokens.push_back(t);}return tokens;
+    for(const auto& raw:result.contains("lowered_tokens")?result["lowered_tokens"]:result["tokens"]){if(raw["trivia"].get<bool>()||raw["line"].get<size_t>()==header+1)continue;Token t;t.text=raw["text"].get<std::string>();t.line=raw["line"].get<int>();t.file=path;t.source=original;t.start=raw["start"].get<size_t>();t.end=raw["end"].get<size_t>();t.quoted=raw["quoted"].get<bool>();tokens.push_back(t);}return tokens;
 }
 // 语义分析错误也携带与 Rust 节点相同的字节范围和稳定标识。
 std::string located(const std::string& path,const std::vector<Token>& tokens,size_t at,const std::string& message){
@@ -36,7 +39,7 @@ std::string located(const std::string& path,const std::vector<Token>& tokens,siz
     return path+":"+std::to_string(t.line)+":"+std::to_string(column)+": "+detail+" [node "+t.text+" "+id.str()+" bytes="+std::to_string(t.start)+".."+std::to_string(t.end)+"]";
 }
 struct Context {
-    SourceModule meta;std::set<std::string> functions,globals,types,exports;
+    SourceModule meta;std::set<std::string> functions,globals,types,exports;std::vector<Token> words;
 };
 std::string key(const std::string& path){std::string s=AbsolutePath(path);
 #ifdef _WIN32
@@ -49,7 +52,7 @@ class PrefixParser {
     std::vector<Token> debug_tokens;
     struct DebugOrigin {std::vector<Token>& stack;DebugOrigin(std::vector<Token>& s,const Token& t):stack(s){stack.push_back(t);}~DebugOrigin(){stack.pop_back();}};
     DebugSpan debug_span(const Token& t){p.debug_sources.emplace(t.file,*t.source);return {t.file,t.start,pos?tokens[pos-1].end:t.end,t.line};}
-    int depth,function_depth,loop_depth,owner;bool in_constructor;
+    int depth,function_depth,loop_depth,owner,generic_depth;bool in_constructor;
     std::vector<std::set<std::string> > locals;
     struct Depth {int& n;Depth(int& v):n(v){if(++n>256)throw std::runtime_error("Prefix nesting exceeds 256");}~Depth(){--n;}};
     std::string peek()const{return pos<tokens.size()?tokens[pos].text:std::string();}
@@ -71,7 +74,7 @@ class PrefixParser {
     std::vector<int> indices(){require("[");std::vector<int> ids;for(;;){ids.push_back(expression());std::string s=take().text;if(s=="]")return ids;if(s!=",")throw std::runtime_error("Expected comma in indices");}}
     int reference(){if(peek()=="Member")return expression();DebugOrigin debug_origin(debug_tokens,tokens.at(pos));bool marked=peek()=="@";if(marked)take();std::string n=take().text;n=n=="From"?foreign(0):value_name(n);Expr e(marked?StringRef:Name,local(n)?1:0,n);if(peek()=="["){e.children=indices();if(!marked)e.kind=Array;}return expr(e);}
     int definition(const Token&,int,bool,bool);
-    std::string token_source(size_t a,size_t b){if(a>=b)return "";return tokens[a].source->substr(tokens[a].start,tokens[b-1].end-tokens[a].start);}
+    std::string token_source(size_t a,size_t b){std::string out;for(size_t i=a;i<b;++i){if(!out.empty())out+=" ";const auto& t=tokens[i];out+=t.quoted?t.source->substr(t.start,t.end-t.start):t.text;}return out;}
     void record(const std::string& name,const std::string& text);
 
     std::vector<int> join_arguments(std::vector<int> ids){auto a=arguments();ids.insert(ids.end(),a.begin(),a.end());return ids;}
@@ -97,11 +100,11 @@ class PrefixParser {
         if(w=="ParseCode"){e.kind=ParseCodeValue;e.children.push_back(expression());e.children.push_back(expression());return expr(e);}
         if(w=="LoadArtifact"){e.kind=LoadArtifactValue;e.children.push_back(expression());return expr(e);}
         if(w=="Lambda"){
-            size_t lambda_start=pos-1;UserFunction f;f.name=qualify("__lambda_pending"+std::to_string(pos));f.type=read_type();require("(");std::set<std::string> bound;
+            size_t lambda_start=pos-1;bool generic_lambda=generic_depth>0;UserFunction f;f.name=qualify("__lambda_pending"+std::to_string(pos));f.type=read_type();require("(");std::set<std::string> bound;
             while(peek()!=")"){int t=read_type();std::string n=take().text;if(!identifier(n)||!bound.insert(n).second)throw std::runtime_error("Invalid lambda parameter");f.names.push_back(n);f.types.push_back(t);}take();require("(");
             e.kind=LambdaValue;e.text=f.name;while(peek()!=")"){std::string n=take().text;if(!identifier(n)||bound.count(n))throw std::runtime_error("Invalid lambda capture");bound.insert(n);f.captures.push_back(n);e.children.push_back(expr(n=="Self"&&owner?Expr(SelfValue,owner):Expr(Name,local(n)?1:0,value_name(n))));}take();
             size_t id=p.user_functions.size();p.user_functions.push_back(f);int saved_loop=loop_depth,saved_owner=owner;bool saved_ctor=in_constructor;owner=0;loop_depth=0;in_constructor=false;++function_depth;locals.push_back(bound);
-            int root=body();locals.pop_back();--function_depth;loop_depth=saved_loop;owner=saved_owner;in_constructor=saved_ctor;p.user_functions[id].body=root;p.user_functions[id].owner=saved_owner;std::string raw=token_source(lambda_start,pos);unsigned long long hash=14695981039346656037ull;for(unsigned char c:raw){hash^=c;hash*=1099511628211ull;}p.user_functions[id].name=qualify("__lambda_"+std::to_string(hash));p.user_functions[id].source=raw;e.text=p.user_functions[id].name;return expr(e);
+            int root=body();locals.pop_back();--function_depth;loop_depth=saved_loop;owner=saved_owner;in_constructor=saved_ctor;p.user_functions[id].body=root;p.user_functions[id].owner=saved_owner;std::string raw=token_source(lambda_start,pos);unsigned long long hash=14695981039346656037ull;for(unsigned char c:raw){hash^=c;hash*=1099511628211ull;}p.user_functions[id].name=qualify(std::string(generic_lambda?"__vshg_lambda_":"__lambda_")+std::to_string(hash));p.user_functions[id].source=raw;e.text=p.user_functions[id].name;return expr(e);
         }
         if(w=="List"||w=="Map"){
             e.kind=Collection;e.aux=w=="List"?MakeList:MakeMap;
@@ -142,8 +145,8 @@ class PrefixParser {
         return expr(e);
     }
 public:
-    PrefixParser(Loader& l,Program& program,Context& c,const N_Read& source):loader(l),p(program),module(c),tokens(lex(c.meta.path,source)),pos(0),depth(0),function_depth(0),loop_depth(0),owner(0),in_constructor(false){}
-    std::vector<int> parse(){std::vector<int> roots;try{require("Prefix");while(pos<tokens.size())roots.push_back(statement());}catch(const std::exception& e){throw std::runtime_error(located(module.meta.path,tokens,pos?pos-1:0,e.what()));}return roots;}
+    PrefixParser(Loader& l,Program& program,Context& c,const N_Read& source):loader(l),p(program),module(c),tokens(c.words),pos(0),depth(0),function_depth(0),loop_depth(0),owner(0),generic_depth(0),in_constructor(false){}
+    std::vector<int> parse(){std::vector<int> roots;try{require("Prefix");while(pos<tokens.size()){int root=statement();if(p.statements.at(root).name!="__generic_definition")roots.push_back(root);}}catch(const std::exception& e){throw std::runtime_error(located(module.meta.path,tokens,pos?pos-1:0,e.what()));}return roots;}
 };
 struct Loader {
     Program p;std::map<std::string,std::vector<std::pair<std::string,std::string>>> declarations;std::map<std::string,Context> contexts;std::set<std::string> active,loaded;bool repl;
@@ -163,7 +166,7 @@ struct Loader {
     void scan(const std::string& file,const N_Read* existing=NULL,bool root=false){
         std::string full=key(file);if(contexts.count(full))return;if(contexts.size()>=256)throw std::runtime_error("Too many imported modules");Context& c=contexts[full];c.meta.path=full;c.meta.prefix=root?"":full+"::";
         N_Read source;if(!existing){std::ifstream in(full.c_str());if(!in)throw std::runtime_error("Cannot Import: "+full);source.CreateRead(in);existing=&source;}
-        auto words=lex(full,*existing);size_t pos=0;int depth=0,scope=0,function=0,blocks=0;std::vector<std::string> imports;
+        std::vector<std::string> generic_definitions;auto words=lex(full,*existing,&generic_definitions);c.words=words;for(size_t i=0;i<generic_definitions.size();++i)declarations[full].push_back({"generic:"+std::to_string(i),generic_definitions[i]});size_t pos=0;int depth=0,scope=0,function=0,blocks=0;std::vector<std::string> imports;
         struct Depth {int& n;Depth(int& v):n(v){if(++n>256)throw std::runtime_error("Declaration nesting exceeds 256");}~Depth(){--n;}};
         auto peek=[&](){return pos<words.size()?words[pos].text:std::string();};
         auto take=[&](){if(pos>=words.size())throw std::runtime_error(full+": Unexpected end of declarations");return words[pos++];};
@@ -199,7 +202,7 @@ struct Loader {
             if(w=="("){++blocks;while(peek()!=")")stmt();take();--blocks;return;}
             if(w=="Class"||w=="Struct"){
                 std::string n=take().text;if(!identifier(n)||types.count(n)||n=="List"||n=="Map"||n=="Error"||n=="Func"||n=="Code"||n=="Artifact"||n=="Module"||n=="PythonObject"||n=="NativeObject"||!c.types.insert(n).second)throw std::runtime_error("Invalid or duplicate type: "+n);
-                ObjectType t;t.name=c.meta.prefix+n;t.is_class=w=="Class";p.object_types.push_back(t);if(peek()=="Extends"){take();type();}expect("(");
+                if(p.object_types.size()+6==AnyValue)throw std::runtime_error("Type limit reached before reserved Any type");ObjectType t;t.name=c.meta.prefix+n;t.is_class=w=="Class";p.object_types.push_back(t);if(peek()=="Extends"){take();type();}expect("(");
                 while(peek()!=")"){std::string member=take().text;if(member=="Public"||member=="Private"||member=="Protected")member=take().text;if(member=="Override")member=take().text;
                     if(member=="Field"){type();take();}else if(member=="Def"||member=="Init")signature(member=="Init",true);else if(member=="Document"){take();expect("&");take();}else throw std::runtime_error("Invalid class member: "+member);}
                 take();return;
@@ -249,7 +252,7 @@ int PrefixParser::statement(){Depth guard(depth);Token t=take();const std::strin
             else if(item.text=="Def"||item.text=="Init"){if(!type.is_class)throw std::runtime_error("Struct has no methods");if(item.text=="Init"&&(overridden||(explicit_access&&access)))throw std::runtime_error("Init is public");definition(item,access,overridden,item.text=="Init");}
             else if(item.text=="Document"){ScriptDocument d;d.topic=type.name+"."+take().text;require("&");Token text=take();if(!text.quoted)throw std::runtime_error("Document requires text");d.text=text.text;p.documents.push_back(d);}
             else throw std::runtime_error("Expected Field, Def, Init or Document");
-        }take();owner=saved;record("type:"+type.name,token_source(statement_start,pos));
+        }take();owner=saved;record("type:"+type.name,token_source(statement_start,pos));if(type.name.find("__vshg_")!=std::string::npos)s.name="__generic_definition";
     }
     else if(w=="Def")return definition(t,0,false,false);
     else if(w=="Var"){
@@ -282,7 +285,7 @@ int PrefixParser::definition(const Token& t,int access,bool overridden,bool ctor
     f.name=owner?p.object_types.at(owner-6).name+"."+name:qualify(name);size_t id=p.user_functions.size();for(size_t i=0;i<p.user_functions.size();++i)if(p.user_functions[i].name==f.name){if(owner||!loader.repl||!module.meta.prefix.empty())throw std::runtime_error("Duplicate Def: "+name);id=i;break;}
     require("(");std::set<std::string> names;while(peek()!=")"){std::string n;int type=N_DOUBLE;if(peek()=="From"){type=read_type();n=take().text;}else{n=take().text;int typed=type_id(n);if(typed){type=typed;n=take().text;}}if(!identifier(n)||(owner&&(n=="Self"||n=="Base"))||!names.insert(n).second)throw std::runtime_error("Invalid parameter");f.names.push_back(n);f.types.push_back(type);}take();
     if(id==p.user_functions.size())p.user_functions.push_back(f);else p.user_functions[id]=f;if(owner){ObjectType& type=p.object_types.at(owner-6);if(ctor){if(type.constructor>=0)throw std::runtime_error("Duplicate Init");type.constructor=(int)id;}else type.methods[name]=(int)id;}
-    int saved_loop=loop_depth;bool saved_ctor=in_constructor;loop_depth=0;in_constructor=ctor;++function_depth;locals.push_back(names);int root=body();locals.pop_back();--function_depth;loop_depth=saved_loop;in_constructor=saved_ctor;p.user_functions[id].body=root;p.user_functions[id].source=token_source(start,pos);if(!owner)record("fn:"+name,p.user_functions[id].source);return stmt(Statement(Empty,t.line),t);
+    int saved_loop=loop_depth;bool saved_ctor=in_constructor;loop_depth=0;in_constructor=ctor;++function_depth;bool generic=f.name.find("__vshg_")!=std::string::npos;if(generic)++generic_depth;locals.push_back(names);int root=body();locals.pop_back();if(generic)--generic_depth;--function_depth;loop_depth=saved_loop;in_constructor=saved_ctor;p.user_functions[id].body=root;p.user_functions[id].source=token_source(start,pos);if(!owner)record("fn:"+name,p.user_functions[id].source);Statement empty(Empty,t.line);if(!owner&&f.name.find("__vshg_")!=std::string::npos)empty.name="__generic_definition";return stmt(empty,t);
 }
 }
 Program ParsePrefix(const std::string& path,const N_Read& source,bool repl){
@@ -292,9 +295,13 @@ Program ParsePrefix(const std::string& path,const N_Read& source,bool repl){
     if(!loader.p.module_name.empty())for(const auto& name:root.exports){bool found=false;for(auto& f:loader.p.user_functions)if(!f.owner&&f.name==name){found=true;f.exported=true;}if(!found)throw std::runtime_error("DLL Export requires a global function: "+name);}
     for(const auto& file:loader.declarations){std::string source;for(const auto& d:file.second)source+=d.second+"\n";loader.p.definition_sources[file.first]=source;}loader.p.definitions=loader.p.definition_sources[key(path)];
     Program& p=loader.p;
+    for(auto& type:p.object_types){size_t at=type.name.rfind("::");std::string name=at==std::string::npos?type.name:type.name.substr(at+2);
+        if(name.rfind("__vshg_List_",0)==0){if(type.fields.size()!=1||type.fields[0].name!="__element")throw std::runtime_error("Invalid typed List descriptor");type.is_class=true;type.base=ListType;}
+        if(name.rfind("__vshg_Map_",0)==0){if(type.fields.size()!=2||type.fields[0].type!=N_STRING)throw std::runtime_error("Invalid typed Map descriptor");type.is_class=true;type.base=MapType;}}
     std::vector<int> visited(p.object_types.size());std::function<void(int)> resolve=[&](int id){int& flag=visited.at(id-6);if(flag==2)return;if(flag==1)throw std::runtime_error("Cyclic class inheritance");flag=1;ObjectType& type=p.object_types.at(id-6);if(type.base){resolve(type.base);const ObjectType& base=p.object_types.at(type.base-6);std::vector<ObjectField> fields=base.fields;for(const auto& f:type.fields){for(const auto& b:fields)if(b.name==f.name)throw std::runtime_error("Inherited field cannot be redeclared");fields.push_back(f);}type.fields.swap(fields);auto methods=base.methods;for(const auto& m:type.methods){auto old=methods.find(m.first);const UserFunction& f=p.user_functions.at(m.second);if(old!=methods.end()){const UserFunction& b=p.user_functions.at(old->second);if(!f.override_method||b.access==2||f.types!=b.types||f.type!=b.type||f.access>b.access)throw std::runtime_error("Invalid Override: "+f.name);}else if(f.override_method)throw std::runtime_error("Override has no base method: "+f.name);methods[m.first]=m.second;}type.methods.swap(methods);if(base.constructor>=0&&!p.user_functions.at(base.constructor).types.empty())throw std::runtime_error("This version requires parameterless base constructors");}else for(const auto& m:type.methods)if(p.user_functions.at(m.second).override_method)throw std::runtime_error("Override requires a base method");flag=2;};
     for(size_t i=0;i<p.object_types.size();++i)resolve((int)i+6);
     std::fill(visited.begin(),visited.end(),0);std::function<void(int)> structure=[&](int id){if(p.object_types.at(id-6).is_class)return;int& flag=visited.at(id-6);if(flag==2)return;if(flag==1)throw std::runtime_error("Recursive value struct");flag=1;for(const auto& f:p.object_types.at(id-6).fields)if(f.type>=6&&f.type!=AnyValue&&f.type!=N_LONG)structure(f.type);flag=2;};for(size_t i=0;i<p.object_types.size();++i)structure((int)i+6);
+    GenericChecks(p).run();
     for(auto& doc:p.documents)if(doc.topic=="Library")doc.topic=p.module_name.empty()?"script":p.module_name;
     return std::move(loader.p);
 }

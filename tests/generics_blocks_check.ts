@@ -1,0 +1,31 @@
+import * as Blockly from '../editor/node_modules/blockly/core';
+import {Blocks} from '../editor/src/blocks';
+import {initSyntax,parse} from '../editor/src/model';
+import {palette} from '../editor/src/language';
+import {text,walk} from '../editor/src/syntax_tree';
+import {readBlock,type AstBlock} from '../editor/src/blockly_tree';
+const check=(value:unknown,message:string)=>{if(!value)throw Error(message);};
+const settle=async()=>{await new Promise(r=>setTimeout(r,80));await Blockly.renderManagement.finishQueuedRenders();};
+try{
+ await initSyntax();
+ const source=['Prefix','Generic ( T ) ( Struct Box ( Field T Value ) )','Generic ( T ) ( Def T Identity ( T X ) ( Return X ) )','Var Type Box ( Int ) B New Type Box ( Int ) ( 3 )','Var Type List ( Int ) L List ( 1 2 )','Do Call Type Identity ( Int ) ( 7 )',''].join('\n');
+ const file='main.verysh',files=new Map([[file,source]]),entries=palette(parse,files,file),blocks=new Blocks(document.querySelector('#tree')!,entries,parse);const notices:string[]=[];blocks.onNotice=message=>notices.push(message);blocks.symbolContext=()=>({file,files});let mirror='';blocks.onChange=s=>{mirror=s;files.set(file,s);};
+ blocks.load(parse(source),undefined,file);await settle();check(blocks.complete(),'initial generic tree is complete');
+ const all=()=>blocks.workspace.getAllBlocks(false) as AstBlock[];
+ const find=(kind:string,value?:string)=>all().find(b=>b.vsh?.node.kind===kind&&(!value||text(readBlock(b))===value))!;
+ check(all().filter(b=>b.vsh?.node.kind==='Generic').length===2,'Generic declarations are real blocks');
+ const variable=find('Var','Var Type List ( Int ) L List ( 1 2 )'),type=variable.getInputTargetBlock('P0') as AstBlock;
+ check(type.vsh?.node.kind==='Type','variable owns a separate Type subtree');
+ const rootConnection=variable.getInput('P0')!.connection!,list=find('List','List ( 1 2 )'),args=list.getInputTargetBlock('P0') as AstBlock;
+ type.unplug();await settle();check(!blocks.complete(),'detached type makes the declaration incomplete');
+ const checker=blocks.workspace.connectionChecker;check(checker.canConnect(type.outputConnection!,rootConnection,false),'type can reconnect to type slot');
+ const wrong=args.getInput('P0')?.connection;check(wrong&&!checker.canConnect(type.outputConnection!,wrong,false),'type cannot connect to a value argument');
+ rootConnection.connect(type.outputConnection!);await settle();check(blocks.complete(),'native type reconnection succeeds');
+ const parameterList=type.getInputTargetBlock('P1') as AstBlock,parameter=parameterList.getInputTargetBlock('P0') as AstBlock;
+ check(parameter.vsh?.node.kind==='symbol'&&text(readBlock(parameter))==='Int','type argument is an independent editable leaf');
+ const choices=blocks.choices(type.getInputTargetBlock('P0') as AstBlock);check(choices.some(c=>c.value==='List')&&choices.some(c=>c.value==='Map'),'constructor dropdown retains builtin choices');
+ check(parameter instanceof Blockly.BlockSvg,'shared Blockly instance');let found=false;walk(blocks.root(),node=>{if(node.uid===parameter.id)found=true;});check(found,'selected parameter is still in the active tree');Blockly.common.setSelected(parameter);check(Blockly.common.getSelected()===parameter,'parameter focused before insertion');blocks.insert(entries.find(e=>e.label==='类型应用')!);await settle();check(blocks.source().includes('Type List ( Type List ( Int ) )'),'nested Type insertion preserves tree structure: '+blocks.source()+' notices='+notices.join(' | ')+' role='+parameter.vsh?.context.role+' selected='+((Blockly.common.getSelected() as AstBlock)?.vsh?.node.kind));
+ blocks.undo();await settle();check(blocks.complete(),'undo restores generic subtree');
+ const saved=blocks.source();blocks.load(parse(saved),blocks.layout(),file,true);await settle();check(blocks.source()===saved,'text and layout roundtrip exact');
+ document.querySelector('#result')!.textContent=JSON.stringify({passed:true,types:all().filter(b=>b.vsh?.node.kind==='Type').length,independentArguments:true,nativeConnections:true,nesting:true,roundtrip:true,mirrorUpdated:!!mirror});
+}catch(error){document.querySelector('#result')!.textContent=JSON.stringify({passed:false,error:String(error),stack:(error as Error).stack});}

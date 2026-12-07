@@ -2305,3 +2305,51 @@ Do Call Load ( & "io" )
 ## 这是成对注释 ##
 Do Call EchoLine ( & "注释不执行" )
 ```
+
+## Generic
+
+用途：声明编译期类型参数与一个泛型 Struct、Class 或 Def。类型参数 1–16 个，均必填、无默认值；正文必须是恰好一条定义。声明没有运行时返回值，使用 Type 实例化。模板本阶段限本文件，重复 Generic 声明拒绝。完整示例：
+```verysh
+Prefix
+Do Call Load ( & "io" )
+
+Generic ( T ) (
+    Struct Box (
+        Field T Value
+    )
+)
+Generic ( T ) (
+    Def T Identity ( T X ) (
+        Return X
+    )
+)
+
+Var Type Box ( Int ) NumberBox New Type Box ( Int ) ( 42 )
+Var Type Box ( String ) TextBox New Type Box ( String ) ( & "hello" )
+Var Type List ( Int ) Numbers List ( 1 2 3 )
+Var Type Map ( String Int ) Scores Map ( Pair & "Ada" 10 )
+
+Do ListPush Numbers 4
+Do MapSet Scores & "Lin" 20
+Do Call EchoLine ( $ Member Value NumberBox )
+Do Call EchoLine ( Member Value TextBox )
+Do Call EchoLine ( $ Call Type Identity ( Int ) ( 7 ) )
+Do Call EchoLine ( Call Type Identity ( String ) ( & "same" ) )
+Do Call EchoLine ( $ ListGet Numbers 3 )
+Do Call EchoLine ( $ MapGet Scores & "Lin" )
+```
+输出 42、hello、7、same、4、20，各占一行。复制规则与普通 Struct/Class/容器相同。详细边界见 GENERICS.md。
+
+## Type
+
+用途：应用类型参数，形成具体容器、用户类型或函数实例。语法 Type 构造器 ( 类型实参 ... )；名称与列表均必填，无默认实参。嵌套仍是前缀树，不是角括号。List 需要一个元素类型，Map 需要 String 与值类型。静态已知错误执行前报错，Any/别名边界运行时检查。完整示例：
+```verysh
+Prefix
+Do Call Load ( & "io" )
+Var Type List ( Int ) Values List ( 1 2 )
+Do ListPush Values 3
+Var Type Map ( String Int ) Names Map ( Pair & "Ada" 10 )
+Do Call EchoLine ( $ ListGet Values 2 )
+Do Call EchoLine ( $ MapGet Names & "Ada" )
+```
+输出 3 和 10，各占一行。List/Map 保持引用共享，Any 别名不能绕过元素约束。Map 暂只支持 String 键。

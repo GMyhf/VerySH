@@ -42,9 +42,12 @@ static thread_local const std::vector<native::ObjectType>* object_types_current=
 const std::vector<native::ObjectType>* SetObjectTypes(const std::vector<native::ObjectType>* types){auto old=object_types_current;object_types_current=types;return old;}
 bool ObjectIsA(const N_Object& o,int type){int actual=o.dynamic_type;while(actual>=6){if(actual==type)return true;actual=o.types->at(actual-6).base;}return false;}
 bool IsStructValue(const N_Value& value){return value.type>=6&&value.type!=N_LONG&&value.object&&!value.object->definition().is_class;}
+#include "generic_containers.h"
 N_Value ObjectConvert(const N_Value& value,int type){
-    if(type<6||(value.type>0&&value.type<6))throw std::runtime_error("Object and primitive types cannot be implicitly converted");
+    if(type<6||(value.type>0&&value.type<6)||value.type==N_LONG)throw std::runtime_error("Object and primitive types cannot be implicitly converted");
     if(!value.object){auto types=object_types_current;if(!types||!types->at(type-6).is_class)throw std::runtime_error("Null requires a class type");N_Value result(type);return result;}
+    const auto* target_types=object_types_current?object_types_current:value.object->types;
+    if(ContainerKind(target_types->at(type-6)))return ConvertContainer(value,type);
     if(!ObjectIsA(*value.object,type))throw std::runtime_error("Incompatible object type");
     N_Value result=value;result.type=type;
     if(!value.object->definition().is_class){
@@ -58,9 +61,9 @@ static std::string render_value(const N_Value& value,std::set<const N_Object*>& 
     if(value.type<6||value.type==N_LONG){if(value.type==N_STRING){std::string out="& \"";for(char c:value.s){if(c=='$'||c=='"')out+='$';if(c=='\n')out+="$n";else out+=c;}return out+"\"";}return value.type==0?"Null":value.text();}
     if(!value.object)return "Null";
     const N_Object& object=*value.object;std::string name=object.definition().name;size_t at=name.rfind("::");if(at!=std::string::npos)name=name.substr(at+2);
-    if(value.type!=native::ListType&&value.type!=native::MapType)return name+"#"+std::to_string(object.identity);
-    if(depth>=4||!seen.insert(&object).second)return "<cycle-or-depth>";std::string out=name+" (";size_t total=0;for(size_t i=0;i<object.fields.size();++i)if(value.type!=native::MapType||object.fields[i].type!=0)++total;size_t limit=std::min(total,(size_t)24),shown=0;
-    for(size_t i=0;i<object.fields.size()&&shown<limit;++i){if(value.type==native::MapType&&object.fields[i].type==0)continue;if(value.type==native::MapType&&i%2==0)out+=" Pair";out+=" "+render_value(object.fields[i],seen,depth+1);++shown;}if(limit<total)out+=" ...";seen.erase(&object);return out+" )";
+    int collection=ContainerKind(value);if(!collection)return name+"#"+std::to_string(object.identity);
+    if(depth>=4||!seen.insert(&object).second)return "<cycle-or-depth>";std::string out=name+" (";size_t total=0;for(size_t i=0;i<object.fields.size();++i)if(collection!=native::MapType||object.fields[i].type!=0)++total;size_t limit=std::min(total,(size_t)24),shown=0;
+    for(size_t i=0;i<object.fields.size()&&shown<limit;++i){if(collection==native::MapType&&object.fields[i].type==0)continue;if(collection==native::MapType&&i%2==0)out+=" Pair";out+=" "+render_value(object.fields[i],seen,depth+1);++shown;}if(limit<total)out+=" ...";seen.erase(&object);return out+" )";
 }
 std::string ObjectText(const N_Value& value){std::set<const N_Object*> seen;return render_value(value,seen,0);}
 bool ObjectEqual(const N_Value& a,const N_Value& b){
@@ -94,7 +97,7 @@ N_Value ObjectHeap::make(int type,int depth,bool local){
     if(local){if(!local_pool)local_pool=std::make_shared<ObjectPool>();object=std::allocate_shared<N_Object>(LocalAllocator<N_Object>(local_pool));++allocation_stats.pooled;}
     else{object=std::shared_ptr<N_Object>(new N_Object);object->registered=true;object->gc_owner=this;objects.push_back(object);++allocation_debt;allocation_bytes+=sizeof(N_Object);++allocation_stats.heap;}
     object->types=&types;object->dynamic_type=type;object->identity=next++;
-    const native::ObjectType& definition=types.at(type-6);object->fields.reserve(definition.fields.size());if(!local)allocation_bytes+=object->fields.capacity()*sizeof(N_Value);for(const auto& field:definition.fields){
+    const native::ObjectType& definition=types.at(type-6);object->fields.reserve((definition.base==native::ListType||definition.base==native::MapType)?0:definition.fields.size());if(!local)allocation_bytes+=object->fields.capacity()*sizeof(N_Value);if(definition.base!=native::ListType&&definition.base!=native::MapType)for(const auto& field:definition.fields){
         N_Value value(field.type);if(field.type>=6&&field.type!=N_LONG&&field.type!=127&&!types.at(field.type-6).is_class)value=make(field.type,depth+1,local);object->fields.push_back(value);}
     N_Value result(type);result.object=object;return result;
 }

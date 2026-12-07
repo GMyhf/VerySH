@@ -311,6 +311,11 @@ N_Poccess::N_Poccess(){
 }
 
 N_Value ApplyBinary(int operation,const N_Value& left,const N_Value& right){
+        if(left.type==N_STRING||right.type==N_STRING){
+            if(left.type!=N_STRING||right.type!=N_STRING||(operation!=13&&operation!=14))throw std::runtime_error("String comparison requires two Strings and == or !=");
+            return N_Value::boolean(operation==13?left.s==right.s:left.s!=right.s);
+        }
+
 
         if((left.type>=6&&left.type!=N_LONG)||(right.type>=6&&right.type!=N_LONG)||left.type==0||right.type==0){if(operation!=13&&operation!=14)throw std::runtime_error("Only == and != are supported for objects");bool equal=ObjectEqual(left,right);return N_Value::boolean(operation==13?equal:!equal);}
 
