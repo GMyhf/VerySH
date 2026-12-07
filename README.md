@@ -14,6 +14,17 @@ Var Func AddOffset Lambda Int ( Int X ) ( Offset ) (
 Do Call EchoLine ( $ Call Value AddOffset ( 5 ) )
 ```
 
+## 当前发布与开源许可
+
+当前版本为 **0.7.21**：[GitHub Release 与全部下载](https://github.com/Very12345/VerySH/releases/latest)。
+
+- [Windows 安装版](https://github.com/Very12345/VerySH/releases/download/v0.7.21/VerySH-Studio-0.7.21-Windows-x64-setup.exe)
+- [Windows 免安装版（含 Python）](https://github.com/Very12345/VerySH/releases/download/v0.7.21/VerySH-Studio-0.7.21-Windows-x64-portable.zip)
+- Ubuntu 安装包、便携包与静态网页版见 Release 页面。
+- [版本说明与验证边界](docs/releases/0.7.21.md)；[机器可读清单](docs/releases/current.json)。
+
+项目原创贡献采用 [MIT License](LICENSE)；原始设计、维护者及 Codex/AI 的协作分工见 [AUTHORS.md](AUTHORS.md)。第三方组件保留原许可证，详见 [THIRD_PARTY.md](THIRD_PARTY.md)。旧安装包不保留；恢复出的旧源码保存在独立归档分支。
+
 ## 项目结构
 
 - `src/`：C++ 编译器、统一 IR、运行时、REPL 与动态模块实现。
@@ -25,7 +36,7 @@ Do Call EchoLine ( $ Call Value AddOffset ( 5 ) )
 - `resources/`、`docs/`：运行时资源、项目文档。
 - `.cache/`、`dist/`：可重建的中间产物与发布产物。
 
-## Studio 0.5
+## Studio 0.7.21
 
 编辑器提供明暗主题、可拖动停靠面板、多文件标签、项目模板，以及 VerySh 专属补全和实时诊断。语法、库函数和常量节点自动生成。类型、名称、参数和列表均可独立编辑、拖动与替换；🍃 行只压缩叶子排列，完整子树与文本双向同步。项目通过原生目录对话框创建或打开。使用方法见 [Studio 文档](docs/STUDIO.md)。只重建编辑器和便携包可运行 `tools/release_studio.ps1`，复用已有运行时。
 

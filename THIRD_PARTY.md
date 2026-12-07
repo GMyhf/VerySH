@@ -1,5 +1,7 @@
 # 第三方组件
 
+根目录 MIT License 仅适用于本项目有权许可的原创贡献。下列第三方组件、SDK、字体、图标与数据保留各自版权和许可；原始创作及 AI 协作记录见 AUTHORS.md。
+
 ## EasyX 26.9.25
 
 本工程的 teasyx 插件链接官方 EasyX 的 TDM-GCC 4.9.2 x86 MBCS 静态库。

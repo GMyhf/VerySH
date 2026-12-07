@@ -1,0 +1,109 @@
+{
+  "version": "0.7.21",
+  "tag": "v0.7.21",
+  "published": "2026-12-08",
+  "original_package_published": "2026-10-26",
+  "repository": "https://github.com/Very12345/VerySH",
+  "release_url": "https://github.com/Very12345/VerySH/releases/tag/v0.7.21",
+  "license": "MIT",
+  "license_scope": "Project-owned original contributions; third-party components retain their own licenses.",
+  "artifacts_rebuilt_for_github_release": false,
+  "platforms": [
+    {
+      "id": "windows",
+      "name": "Windows 桌面版",
+      "arch": "Windows 10/11 · x64",
+      "summary": "0.7.21 全新桌面程序，含 x64/x86 命令行与语法库。需要 WebView2 Runtime。C++ 核心复用此前 Windows 0.7.20 构建，语法和 IDE 已更新。",
+      "validation": "Ubuntu 交叉构建、PE 架构与依赖、WASM/语法定向检查通过；本次新 exe 尚未在真实 Windows 启动。"
+    },
+    {
+      "id": "linux",
+      "name": "Ubuntu 桌面版",
+      "arch": "Ubuntu 24.04 · x86_64",
+      "summary": "同一套 C++ IR 运行时；含桌面 IDE、本机浏览器模式及原生库。系统依赖见包内 README。",
+      "validation": "原生 GUI 启动、真实 WASM、线程/C++/freeglut 示例、本机服务运行通过。"
+    },
+    {
+      "id": "web",
+      "name": "网页编辑版",
+      "arch": "现代桌面浏览器",
+      "summary": "文本与积木双向编辑、补全、诊断和项目导入导出。在线静态版用于编辑；本机编译与执行使用桌面版本机服务。",
+      "validation": "真实 WASM 上下文词、积木模板、文本往返、Unicode 错误位置已通过。"
+    },
+    {
+      "id": "macos",
+      "name": "macOS",
+      "arch": "Apple Silicon / Intel",
+      "summary": "当前可使用网页编辑版。原生安装包待 macOS 环境构建与验证。",
+      "validation": "本轮 Ubuntu 环境未构建原生 macOS 安装包。"
+    }
+  ],
+  "files": [
+    {
+      "filename": "VerySH-Studio-0.7.21-Windows-x64-portable.zip",
+      "platform": "windows",
+      "label": "免安装 ZIP",
+      "mime": "application/zip",
+      "size": 32673756,
+      "sha256": "0c7aa2d2bd8541440b67c7eec12835e941a3fc53004994265580cf627f5f1beb",
+      "url": "https://github.com/Very12345/VerySH/releases/download/v0.7.21/VerySH-Studio-0.7.21-Windows-x64-portable.zip"
+    },
+    {
+      "filename": "VerySH-Studio-0.7.21-Windows-x64-setup.exe",
+      "platform": "windows",
+      "label": "安装版 EXE",
+      "mime": "application/vnd.microsoft.portable-executable",
+      "size": 21931592,
+      "sha256": "822e653513bf322e5cc964064dfe57e8623295dc879cfb231f01d671dfe222ea",
+      "url": "https://github.com/Very12345/VerySH/releases/download/v0.7.21/VerySH-Studio-0.7.21-Windows-x64-setup.exe"
+    },
+    {
+      "filename": "VerySH-Studio-0.7.21-Ubuntu24.04-x64-portable.tar.gz",
+      "platform": "linux",
+      "label": "免安装 tar.gz",
+      "mime": "application/gzip",
+      "size": 12962284,
+      "sha256": "2d6f08e13bbcba195af0c5bb15a77a4380d6060c13075db8e5853b12169df8df",
+      "url": "https://github.com/Very12345/VerySH/releases/download/v0.7.21/VerySH-Studio-0.7.21-Ubuntu24.04-x64-portable.tar.gz"
+    },
+    {
+      "filename": "verysh-studio_0.7.21_amd64.deb",
+      "platform": "linux",
+      "label": "安装版 DEB",
+      "mime": "application/vnd.debian.binary-package",
+      "size": 9308548,
+      "sha256": "8cad9feae5e3d51d4ea75aff14102a6aa3bb70a869d93ea0d86a29b4bc092005",
+      "url": "https://github.com/Very12345/VerySH/releases/download/v0.7.21/verysh-studio_0.7.21_amd64.deb"
+    },
+    {
+      "filename": "VerySH-Studio-0.7.21-Web.zip",
+      "platform": "web",
+      "label": "静态网站 ZIP",
+      "mime": "application/zip",
+      "size": 826130,
+      "sha256": "4320d822a96515ffbdfb0e874617560627d3ea7198e9ae04cb92f9af1134425a",
+      "url": "https://github.com/Very12345/VerySH/releases/download/v0.7.21/VerySH-Studio-0.7.21-Web.zip"
+    }
+  ],
+  "notes": "首次 GitHub Release，沿用并校验 2026-10-26 的现有 0.7.21 发布包；不把旧 0.7.7 包改名冒充新版。Windows 0.7.21 IDE/语法组件搭配既有 0.7.20 C++ 核心。本次未重新编译，也未补称真实 Windows GUI 已验证。",
+  "attachments": [
+    {
+      "filename": "LICENSE",
+      "size": 1115,
+      "sha256": "bff94c08bf145484b04577a9bcb18f2848170d9698cdd7e1c77db26e38af8a75",
+      "url": "https://github.com/Very12345/VerySH/releases/download/v0.7.21/LICENSE"
+    },
+    {
+      "filename": "AUTHORS.md",
+      "size": 2705,
+      "sha256": "50bdf46022458caba04e954af15933bf5bf085c33b37d89227d54ae9fb2aae8d",
+      "url": "https://github.com/Very12345/VerySH/releases/download/v0.7.21/AUTHORS.md"
+    },
+    {
+      "filename": "THIRD-PARTY-NOTICES.txt",
+      "size": 2803224,
+      "sha256": "6e70b113587231b5f690bd01ebbf8c6bd6017c49a2ed35c3fe79473365937ff6",
+      "url": "https://github.com/Very12345/VerySH/releases/download/v0.7.21/THIRD-PARTY-NOTICES.txt"
+    }
+  ]
+}
