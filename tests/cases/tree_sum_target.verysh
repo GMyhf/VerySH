@@ -1,0 +1,112 @@
+Prefix
+Do Call Load ( & "io" )
+
+Var Bool HasLook False
+Var Char LookChar Char 0
+
+Def Bool IsWhite ( Char C ) (
+    Var Int X Int C
+    If == X 32 ( Return True ) ()
+    If == X 10 ( Return True ) ()
+    If == X 13 ( Return True ) ()
+    If == X 9 ( Return True ) ()
+    Return False
+)
+
+Def Char NextNonSpace () (
+    Var Char C Char 0
+    Var Bool Ok True
+    While == 1 1 (
+        If HasLook (
+            Assign C LookChar
+            Assign HasLook False
+            Assign Ok True
+        ) (
+            Assign Ok Call TryReadChar ( C )
+        )
+        If Ok (
+            If Call IsWhite ( C ) (
+                Nop
+            ) (
+                Return C
+            )
+        ) (
+            Return Char 0
+        )
+    )
+    Return Char 0
+)
+
+Def Int ReadIntegerFrom ( Char First ) (
+    Var Int Sign 1
+    Var Int Value 0
+    Var Char C First
+    Var Int X 0
+    Var Int N 0
+    Var Bool Ok True
+    If == Int First 45 ( Assign Sign - 0 1 ) ()
+    While == 1 1 (
+        Assign X Int C
+        If && >= X 48 <= X 57 (
+            Assign Value + * Value 10 - X 48
+        ) ()
+        Assign Ok Call TryReadChar ( C )
+        If Ok (
+            Assign N Int C
+            If && >= N 48 <= N 57 (
+                Nop
+            ) (
+                Assign LookChar C
+                Assign HasLook True
+                Break
+            )
+        ) (
+            Assign HasLook False
+            Break
+        )
+    )
+    Return * Sign Value
+)
+
+Def List ParseTree ( Int Target Int CurSum ) (
+    Do Call NextNonSpace ()
+    Var Char First Call NextNonSpace ()
+    If == Int First 41 (
+        Var List E List ( True False )
+        Return E
+    ) ()
+    Var Int Value Call ReadIntegerFrom ( First )
+    Var Int NewSum + CurSum Value
+    Var List Left Call ParseTree ( Target NewSum )
+    Var List Right Call ParseTree ( Target NewSum )
+    Var Bool LeftEmpty ListGet Left 0
+    Var Bool RightEmpty ListGet Right 0
+    Var Bool LeftFound ListGet Left 1
+    Var Bool RightFound ListGet Right 1
+    Var Bool Found False
+    If LeftFound ( Assign Found True ) ()
+    If RightFound ( Assign Found True ) ()
+    If && LeftEmpty RightEmpty (
+        If == NewSum Target (
+            Assign Found True
+        ) ()
+    ) ()
+    Do Call NextNonSpace ()
+    Var List R List ( False Found )
+    Return R
+)
+
+While == 1 1 (
+    Var Char First Call NextNonSpace ()
+    If == Int First 0 (
+        Exit
+    ) ()
+    Var Int Target Call ReadIntegerFrom ( First )
+    Var List Result Call ParseTree ( Target 0 )
+    Var Bool Found ListGet Result 1
+    If Found (
+        Do Call EchoLine ( & "yes" )
+    ) (
+        Do Call EchoLine ( & "no" )
+    )
+)
